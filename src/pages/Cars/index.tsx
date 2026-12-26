@@ -18,6 +18,7 @@ import Modal from '@/components/common/Modal';
 
 const PRICE_MAX = 5000000;
 const PRICE_STEP = 50000;
+const TOP_BRANDS = 8;
 const ICE_FUELS: FuelType[] = ['Petrol', 'Diesel', 'CNG', 'Strong Hybrid'];
 const lakh = (v: number) => (v === 0 ? '₹0' : `₹${Math.round(v / 100000)}L`);
 
@@ -33,8 +34,8 @@ const FilterGroup: React.FC<{ title: string; defaultOpen?: boolean; children: Re
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }} className="overflow-hidden">
-            <div className="pb-4">{children}</div>
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }} className="-mx-1 overflow-hidden">
+            <div className="px-1 pb-4 pt-0.5">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -87,6 +88,19 @@ const CarsPage: React.FC = () => {
   const { filters, setFilters, sort, setSort, filteredCars, activeFilterCount } = f;
   const [page, setPage] = useState(1);
   const [drawer, setDrawer] = useState(false);
+  const [showAllBrands, setShowAllBrands] = useState(false);
+  const filterBrandCount = useMemo(() => brandIds.filter(id => (brandRepository.getModelCounts().get(id) ?? 0) > 0).length, [brandIds]);
+
+  // Collapsed: brands with the most models, plus any already selected. Expanded: all, A–Z.
+  const visibleBrandIds = useMemo(() => {
+    const counts = brandRepository.getModelCounts();
+    // Brands without any catalogue model are omitted; they would match nothing.
+    const withModels = brandIds.filter(id => (counts.get(id) ?? 0) > 0 || filters.brands.includes(id));
+    if (showAllBrands) return withModels;
+    const top = new Set([...withModels].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0)).slice(0, TOP_BRANDS));
+    filters.brands.forEach(id => top.add(id));
+    return withModels.filter(id => top.has(id));
+  }, [showAllBrands, brandIds, filters.brands]);
 
   useEffect(() => { setSort(initial.sort); }, [initial.sort, setSort]);
 
@@ -150,10 +164,14 @@ const CarsPage: React.FC = () => {
       </FilterGroup>
 
       <FilterGroup title="Brand">
-        <div className="max-h-56 overflow-y-auto pr-1">
-          <Checks items={brandIds} selected={filters.brands} onToggle={f.toggleBrand}
-            count={count<string>((c, v) => c.brandId === v)} label={id => brands.find(b => b.id === id)?.name ?? id} />
-        </div>
+        <Checks items={visibleBrandIds} selected={filters.brands} onToggle={f.toggleBrand}
+          count={count<string>((c, v) => c.brandId === v)} label={id => brands.find(b => b.id === id)?.name ?? id} />
+        {filterBrandCount > TOP_BRANDS && (
+          <button type="button" onClick={() => setShowAllBrands(s => !s)} aria-expanded={showAllBrands}
+            className="mt-2 text-xs font-semibold text-accent hover:underline">
+            {showAllBrands ? 'Show fewer brands' : `Show all ${filterBrandCount} brands`}
+          </button>
+        )}
       </FilterGroup>
 
       <FilterGroup title="Body type">

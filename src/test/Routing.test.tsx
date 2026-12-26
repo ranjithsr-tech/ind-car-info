@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
 import { compareStore } from '@/hooks/useCompareSelection';
+import { brandRepository } from '@/repositories/BrandRepository';
+
+const brandNames = new Set(brandRepository.getAllBrands().map(b => b.name));
 
 function renderAt(path: string) {
   return render(
@@ -75,6 +78,16 @@ describe('routing', () => {
 });
 
 describe('interactions', () => {
+  it('brand filter shows the top 8 brands and expands to the 18 brands that have models', async () => {
+    const user = userEvent.setup();
+    renderAt('/cars');
+    const sidebar = await screen.findByRole('complementary', { name: 'Filters' });
+    const brandCount = () => within(sidebar).getAllByRole('checkbox').filter(cb => brandNames.has(cb.closest('label')!.textContent!.replace(/\d+$/, ''))).length;
+    expect(brandCount()).toBe(8);
+    await user.click(within(sidebar).getByRole('button', { name: 'Show all 18 brands' }));
+    expect(brandCount()).toBe(18);
+  });
+
   it('adding a car to compare updates the shared compare tray', async () => {
     const user = userEvent.setup();
     renderAt('/brands/kia');
