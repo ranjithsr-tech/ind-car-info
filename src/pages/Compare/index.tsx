@@ -10,7 +10,7 @@ import { ComparisonTable } from '@/components/comparison/ComparisonTable';
 import { ComparisonSummary } from '@/components/comparison/ComparisonSummary';
 import { CarSelectorModal } from '@/components/comparison/CarSelectorModal';
 import DataNotice from '@/components/common/DataNotice';
-import { getCompareUrl, getFullModelName } from '@/utils/carHelpers';
+import { absoluteAppUrl, getCompareUrl, getFullModelName } from '@/utils/carHelpers';
 import { formatPrice } from '@/utils/format';
 import { MAX_COMPARE_CARS, MIN_COMPARE_CARS } from '@/constants';
 import type { ComparisonEntry } from '@/services/ComparisonService';
@@ -106,7 +106,7 @@ const ComparePage: React.FC = () => {
 
   const handleShare = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.origin + getCompareUrl(compareIds));
+      await navigator.clipboard.writeText(absoluteAppUrl(getCompareUrl(compareIds)));
       setCopied('ok');
     } catch {
       setCopied('fail');

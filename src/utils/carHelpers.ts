@@ -54,6 +54,12 @@ export function getCompareUrl(carIds: string[]): string {
   return `/compare?cars=${carIds.map(encodeURIComponent).join(',')}`;
 }
 
+/** Full shareable URL for an in-app path, including the deploy base path (e.g. GitHub Pages sub-path). */
+export function absoluteAppUrl(path: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return `${window.location.origin}${base}${path}`;
+}
+
 /** Counts how many key spec fields hold verified values; used to show data completeness. */
 export function countVerifiedSpecs(car: Car): { filled: number; total: number } {
   const s = car.specs;
