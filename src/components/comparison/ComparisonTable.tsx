@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { ComparisonRow, StructuredComparison } from '@/services/ComparisonService';
 import { getCarUrl, getFullModelName } from '@/utils/carHelpers';
 import { NOT_AVAILABLE, formatPrice } from '@/utils/format';
-import LazyImage from '@/components/common/LazyImage';
+import CarImage from '@/components/car/CarImage';
 
 interface ComparisonTableProps {
   comparison: StructuredComparison;
@@ -55,7 +55,7 @@ export function ComparisonTable({
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
-                  <LazyImage src={car.imageUrls[0] ?? null} alt={name} className="mb-2 aspect-video w-full rounded-lg" />
+                  <CarImage src={car.imageUrls[0] ?? null} bodyType={car.bodyType} alt={name} className="mb-2 aspect-video w-full rounded-lg" />
                   <Link to={getCarUrl(car)} className="block text-left text-sm font-bold leading-tight text-text-primary hover:text-accent">
                     <span className="block text-xs font-medium text-text-muted">{car.brandName}</span>
                     {car.model}

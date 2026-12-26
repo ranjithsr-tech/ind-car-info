@@ -9,7 +9,7 @@ import { formatDate, formatPriceRange } from '@/utils/format';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import DataNotice from '@/components/common/DataNotice';
 import EmptyState from '@/components/common/EmptyState';
-import LazyImage from '@/components/common/LazyImage';
+import CarImage from '@/components/car/CarImage';
 import FuelBadge from '@/components/car/FuelBadge';
 
 const ANNOUNCEMENT_TYPES: AnnouncementType[] = ['Confirmed', 'Media report', 'Estimate'];
@@ -27,7 +27,7 @@ const ANNOUNCEMENT_HELP: Record<AnnouncementType, string> = {
 const UpcomingCard: React.FC<{ car: UpcomingCar }> = ({ car }) => (
   <article className="flex flex-col overflow-hidden rounded-card border border-border bg-white shadow-card">
     <div className="relative" style={{ aspectRatio: '16 / 9' }}>
-      <LazyImage src={car.imageUrl} alt={`${car.brandName} ${car.model}`} className="absolute inset-0 h-full w-full" />
+      <CarImage src={car.imageUrl} bodyType={car.bodyType} alt={`${car.brandName} ${car.model}`} className="absolute inset-0 h-full w-full" />
       <span title={ANNOUNCEMENT_HELP[car.announcementType]} className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-xs font-semibold ${ANNOUNCEMENT_STYLE[car.announcementType]}`}>
         {car.announcementType}
       </span>

@@ -10,6 +10,8 @@ interface LazyImageProps {
   placeholderLabel?: string;
   /** Load immediately (e.g. above-the-fold hero image). */
   eager?: boolean;
+  /** Custom content for missing/broken images (e.g. a body-type illustration). */
+  fallback?: React.ReactNode;
 }
 
 type LoadState = 'idle' | 'loading' | 'loaded' | 'error';
@@ -24,6 +26,7 @@ const LazyImage: React.FC<LazyImageProps> = ({
   className = '',
   placeholderLabel = 'Image not available',
   eager = false,
+  fallback,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(eager);
@@ -75,10 +78,10 @@ const LazyImage: React.FC<LazyImageProps> = ({
       {state === 'error' && (
         <div
           {...(alt ? { role: 'img', 'aria-label': `${alt}${placeholderLabel ? ` — ${placeholderLabel.toLowerCase()}` : ''}` } : { 'aria-hidden': true })}
-          className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400"
+          className={fallback ? 'absolute inset-0' : 'absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400'}
         >
-          <Car className="h-10 w-10" strokeWidth={1.25} aria-hidden="true" />
-          <span className="mt-1.5 text-2xs font-medium uppercase tracking-wide">{placeholderLabel}</span>
+          {fallback ?? (<><Car className="h-10 w-10" strokeWidth={1.25} aria-hidden="true" />
+          <span className="mt-1.5 text-2xs font-medium uppercase tracking-wide">{placeholderLabel}</span></>)}
         </div>
       )}
     </div>

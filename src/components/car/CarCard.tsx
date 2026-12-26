@@ -7,7 +7,7 @@ import { formatPriceRange } from '@/utils/format';
 import { getMinPrice, getMaxPrice, getCarUrl, gearboxLabel, efficiencyLabel } from '@/utils/carHelpers';
 import { useFavourites } from '@/hooks/useFavourites';
 import { useCompareSelection } from '@/hooks/useCompareSelection';
-import LazyImage from '@/components/common/LazyImage';
+import CarImage from '@/components/car/CarImage';
 import FuelBadge from '@/components/car/FuelBadge';
 
 
@@ -46,7 +46,7 @@ const CarCard: React.FC<CarCardProps> = ({ car, footer }) => {
     >
       <Link to={href} className="flex flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label={`View ${name}`}>
         <div className="relative w-full" style={{ aspectRatio: '16 / 9' }}>
-          <LazyImage src={car.imageUrls[0] ?? null} alt={name} className="absolute inset-0 h-full w-full" />
+          <CarImage src={car.imageUrls[0] ?? null} bodyType={car.bodyType} alt={name} className="absolute inset-0 h-full w-full" />
           <div className="absolute bottom-2 left-2 flex flex-wrap gap-1">
             {car.fuelTypes.slice(0, 2).map(ft => <FuelBadge key={ft} fuelType={ft} size="sm" />)}
             {car.fuelTypes.length > 2 && (

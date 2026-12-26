@@ -47,6 +47,9 @@ describe('routing', () => {
     expect(screen.getByText('Sale status unverified')).toBeInTheDocument();
     expect(screen.getAllByText('Price not verified').length).toBeGreaterThan(0);
     expect(screen.getByRole('tab', { name: /Variants \(4\)/ })).toBeInTheDocument();
+    // No photo → body-type illustration instead of a generic icon
+    expect(screen.getAllByRole('img', { name: /Tata Motors Nexon.*photo coming soon/i }).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/image not available/i)).not.toBeInTheDocument();
   });
 
   it('unknown car shows a not-found state', async () => {

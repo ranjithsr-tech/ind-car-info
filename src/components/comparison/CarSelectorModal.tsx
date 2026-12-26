@@ -5,7 +5,7 @@ import type { Car } from '@/types';
 import { carRepository } from '@/repositories/CarRepository';
 import { getMinPrice, getMaxPrice } from '@/utils/carHelpers';
 import { formatPriceRange } from '@/utils/format';
-import LazyImage from '@/components/common/LazyImage';
+import CarImage from '@/components/car/CarImage';
 
 interface CarSelectorModalProps {
   isOpen: boolean;
@@ -154,7 +154,7 @@ export function CarSelectorModal({
                           ].join(' ')}
                         >
                           {/* Car image */}
-                          <LazyImage src={car.imageUrls[0] ?? null} alt="" className="h-10 w-14 shrink-0 rounded-md" placeholderLabel="" />
+                          <CarImage src={car.imageUrls[0] ?? null} bodyType={car.bodyType} alt="" className="h-10 w-14 shrink-0 rounded-md" compact />
 
                           {/* Info */}
                           <div className="flex-1 min-w-0">

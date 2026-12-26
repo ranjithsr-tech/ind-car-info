@@ -247,12 +247,15 @@ const CarDetailsPage: React.FC = () => {
     <div className="py-6 lg:py-8">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Cars', href: ROUTES.CARS }, { label: car.brandName, href: getBrandUrl(car.brandSlug) }, { label: car.model }]} />
 
-      <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div className="min-w-0 space-y-6">
-          <CarGallery images={car.imageUrls} alt={name} />
+      {/* Mobile order: gallery → price & actions → details. Desktop: sidebar spans both rows. */}
+      <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-8">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <CarGallery images={car.imageUrls} alt={name} bodyType={car.bodyType} />
+        </div>
+        <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2">
           {(car.saleStatus === 'unverified' || car.dataQuality.status === 'catalog-seed-only') && (
             <DataNotice title="Catalogue entry — details being verified">
-              Verified so far: {car.dataQuality.verifiedFields.join(', ') || 'none'}.
+              Verified so far: {car.dataQuality.verifiedFields.map(humanise).join(', ') || 'none'}.
               {' '}Price, specifications and current sale status are pending confirmation from official sources.
               {car.dataQuality.lastChecked && <> Last checked {formatDate(car.dataQuality.lastChecked)}.</>}
             </DataNotice>
@@ -260,7 +263,7 @@ const CarDetailsPage: React.FC = () => {
           <Tabs tabs={tabs} />
         </div>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Price and actions">
+        <aside className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start" aria-label="Price and actions">
           <div className="space-y-5 rounded-card border border-border bg-white p-5 shadow-card">
             <div>
               <Link to={getBrandUrl(car.brandSlug)} className="text-sm font-medium text-text-secondary hover:text-accent">{car.brandName}</Link>

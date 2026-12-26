@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import LazyImage from '@/components/common/LazyImage';
+import type { BodyType } from '@/types';
+import CarImage from '@/components/car/CarImage';
 
 interface CarGalleryProps {
   images: string[];
   alt: string;
+  bodyType: BodyType;
 }
 
-/** Main image + thumbnails. With no verified images, shows a single placeholder tile. */
-const CarGallery: React.FC<CarGalleryProps> = ({ images, alt }) => {
+/** Main image + thumbnails. With no photo, shows the body-type illustration. */
+const CarGallery: React.FC<CarGalleryProps> = ({ images, alt, bodyType }) => {
   const [active, setActive] = useState(0);
   const current = images[active] ?? null;
 
@@ -24,7 +26,7 @@ const CarGallery: React.FC<CarGalleryProps> = ({ images, alt }) => {
             transition={{ duration: 0.2 }}
             className="absolute inset-0"
           >
-            <LazyImage src={current} alt={`${alt} — image ${active + 1}`} className="h-full w-full" eager placeholderLabel="Verified image pending" />
+            <CarImage src={current} bodyType={bodyType} alt={`${alt} — image ${active + 1}`} className="h-full w-full" eager />
           </motion.div>
         </AnimatePresence>
         {images.length > 1 && (
@@ -47,7 +49,7 @@ const CarGallery: React.FC<CarGalleryProps> = ({ images, alt }) => {
                 i === active ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
               }`}
             >
-              <LazyImage src={src} alt="" className="h-full w-full" />
+              <CarImage src={src} bodyType={bodyType} alt="" className="h-full w-full" compact />
             </button>
           ))}
         </div>
