@@ -1,0 +1,116 @@
+[
+  {
+    "id": "dzire-vs-aura",
+    "title": "Maruti Suzuki Dzire vs Hyundai Aura",
+    "carIds": [
+      "maruti-suzuki-dzire",
+      "hyundai-aura"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "mileage",
+      "bootSpace",
+      "safety",
+      "rearSeatComfort",
+      "serviceNetwork"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "swift-vs-i20",
+    "title": "Maruti Suzuki Swift vs Hyundai i20",
+    "carIds": [
+      "maruti-suzuki-swift",
+      "hyundai-i20"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "fuelEfficiency",
+      "features",
+      "safety",
+      "maintenance"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "nexon-vs-venue",
+    "title": "Tata Nexon vs Hyundai Venue",
+    "carIds": [
+      "tata-nexon",
+      "hyundai-venue"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "engine",
+      "safety",
+      "features",
+      "space"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "creta-vs-seltos",
+    "title": "Hyundai Creta vs Kia Seltos",
+    "carIds": [
+      "hyundai-creta",
+      "kia-seltos"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "engine",
+      "features",
+      "comfort",
+      "safety",
+      "ownership"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "ertiga-vs-rumion",
+    "title": "Maruti Suzuki Ertiga vs Toyota Rumion",
+    "carIds": [
+      "maruti-suzuki-ertiga",
+      "toyota-rumion"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "seating",
+      "thirdRow",
+      "mileage",
+      "maintenance"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "punch-vs-exter",
+    "title": "Tata Punch vs Hyundai Exter",
+    "carIds": [
+      "tata-punch",
+      "hyundai-exter"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "safety",
+      "features",
+      "space",
+      "runningCost"
+    ],
+    "winnerByUseCase": {}
+  },
+  {
+    "id": "xuv-3xo-vs-brezza",
+    "title": "Mahindra XUV 3XO vs Maruti Suzuki Brezza",
+    "carIds": [
+      "mahindra-xuv-3xo",
+      "maruti-suzuki-brezza"
+    ],
+    "comparisonDimensions": [
+      "price",
+      "engine",
+      "features",
+      "safety",
+      "mileage"
+    ],
+    "winnerByUseCase": {}
+  }
+]

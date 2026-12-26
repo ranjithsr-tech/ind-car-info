@@ -1,0 +1,248 @@
+/**
+ * Domain model used by the UI, services and hooks.
+ * Built from raw JSON by src/repositories/mappers.ts.
+ *
+ * Convention: `null` = not verified / not available. Never render as 0.
+ */
+
+// ─── Enumerations (normalised from raw dataset strings) ───────────────────────
+
+export type FuelType = 'Petrol' | 'Diesel' | 'CNG' | 'Electric' | 'Strong Hybrid';
+
+/** Broad category used for filtering. The dataset's finer label is kept in `segmentLabel`. */
+export type BodyType = 'Hatchback' | 'Sedan' | 'SUV' | 'MUV' | 'Pickup';
+
+export type TransmissionType = 'Manual' | 'iMT' | 'AMT' | 'Automatic' | 'CVT' | 'IVT' | 'DCT';
+
+/** Manual vs automatic grouping. iMT has a manual gear lever, so it counts as manual. */
+export type TransmissionGroup = 'Manual' | 'Automatic';
+
+/** 'unverified' cars must never be shown as currently on sale. */
+export type SaleStatus = 'on-sale' | 'discontinued' | 'unverified';
+
+export type AnnouncementType = 'Confirmed' | 'Media report' | 'Estimate';
+
+export type BrandSegment = 'Mass market' | 'Premium' | 'Luxury' | 'EV' | 'EV premium' | 'Utility' | 'Other';
+
+// ─── Brand ────────────────────────────────────────────────────────────────────
+
+export interface Brand {
+  id: string;
+  slug: string;
+  name: string;
+  segment: BrandSegment;
+  officialWebsite: string | null;
+  logoUrl: string | null;
+  lineupVerified: boolean;
+}
+
+// ─── Car ──────────────────────────────────────────────────────────────────────
+
+export interface Verification {
+  sourceUrl: string | null;
+  verifiedAt: string | null;
+}
+
+export interface PriceInfo extends Verification {
+  /** Ex-showroom INR. On-road prices are city-specific and not part of this record. */
+  exShowroomMin: number | null;
+  exShowroomMax: number | null;
+  cityDependent: boolean;
+}
+
+export interface EngineSpec {
+  displacementCc: number | null;
+  configuration: string | null;
+  maxPowerBhp: number | null;
+  maxTorqueNm: number | null;
+}
+
+export interface DimensionSpec {
+  lengthMm: number | null;
+  widthMm: number | null;
+  heightMm: number | null;
+  wheelbaseMm: number | null;
+  groundClearanceMm: number | null;
+}
+
+export interface BatterySpec {
+  capacityKwh: number | null;
+  claimedRangeKm: number | null;
+  acCharging: string | null;
+  dcCharging: string | null;
+}
+
+export interface Specifications extends Verification {
+  engine: EngineSpec;
+  dimensions: DimensionSpec;
+  bootSpaceLitres: number | null;
+  fuelTankLitres: number | null;
+  /** Manufacturer/ARAI claimed km/l. Kept separate from real-world figures. */
+  claimedMileageKmpl: number | null;
+  realWorldMileageKmpl: number | null;
+  battery: BatterySpec;
+}
+
+export interface Variant {
+  id: string;
+  name: string;
+  fuel: FuelType | null;
+  transmission: TransmissionType | null;
+  exShowroomPrice: number | null;
+  priceVerifiedAt: string | null;
+  sourceUrl: string | null;
+}
+
+export interface NcapRating {
+  agency: string;
+  protocol: string | null;
+  adultRating: number | null;
+  childRating: number | null;
+  testedVariant: string | null;
+  testedAt: string | null;
+  sourceUrl: string;
+}
+
+export interface SafetyInfo {
+  airbags: number | null;
+  ncap: NcapRating | null;
+}
+
+export interface FeatureLists {
+  safety: string[];
+  infotainment: string[];
+  comfort: string[];
+  interior: string[];
+  exterior: string[];
+}
+
+export interface EditorialPoint {
+  text: string;
+  category: string | null;
+}
+
+export interface Editorial {
+  pros: EditorialPoint[];
+  cons: EditorialPoint[];
+  /** Only populated when the dataset provides a score with a methodology. */
+  familySuitability: { score: number | null; reasons: string[]; methodology: string | null };
+  bestFor: string[];
+}
+
+export interface DataQuality {
+  status: string;
+  verifiedFields: string[];
+  unverifiedFields: string[];
+  lastChecked: string | null;
+}
+
+export interface Car {
+  id: string;
+  brandId: string;
+  brandName: string;
+  brandSlug: string;
+  /** Model name, e.g. "Nexon". */
+  model: string;
+  slug: string;
+  modelYear: number | null;
+  saleStatus: SaleStatus;
+  bodyType: BodyType;
+  /** Human-readable dataset label, e.g. "Midsize SUV". */
+  segmentLabel: string;
+  seatingCapacity: number | null;
+  fuelTypes: FuelType[];
+  transmissions: TransmissionType[];
+  price: PriceInfo;
+  specs: Specifications;
+  /** Only variants with a verified name. Placeholder records are dropped. */
+  variants: Variant[];
+  /** Direct HTTPS image URLs only; index 0 is the primary image. */
+  imageUrls: string[];
+  officialModelPageUrl: string | null;
+  safety: SafetyInfo | null;
+  features: FeatureLists | null;
+  editorial: Editorial;
+  dataQuality: DataQuality;
+}
+
+// ─── Upcoming ─────────────────────────────────────────────────────────────────
+
+export interface UpcomingCar {
+  id: string;
+  brandId: string;
+  brandName: string;
+  brandSlug: string;
+  model: string;
+  bodyType: BodyType;
+  fuelTypes: FuelType[];
+  announcementType: AnnouncementType;
+  expectedLaunch: string | null;
+  expectedPriceMin: number | null;
+  expectedPriceMax: number | null;
+  imageUrl: string | null;
+  highlights: string[];
+  sourceUrl: string | null;
+  verifiedAt: string | null;
+}
+
+// ─── Comparisons & recommendations ───────────────────────────────────────────
+
+export interface ComparisonTemplate {
+  id: string;
+  title: string;
+  carIds: string[];
+  dimensions: string[];
+}
+
+export interface RecommendationCollection {
+  id: string;
+  title: string;
+  budgetMax: number | null;
+  carIds: string[];
+  criteria: string[];
+  note: string | null;
+}
+
+export interface DataSource {
+  id: string;
+  name: string;
+  url: string;
+  type: 'manufacturer' | 'secondary-reference' | 'other';
+  notes: string | null;
+}
+
+export interface DatasetInfo {
+  name: string;
+  schemaVersion: string;
+  generatedOn: string;
+  disclaimer: string;
+}
+
+// ─── Filter & search ─────────────────────────────────────────────────────────
+
+export interface CarFilters {
+  brands: string[];
+  bodyTypes: BodyType[];
+  fuelTypes: FuelType[];
+  transmissions: TransmissionType[];
+  transmissionGroups: TransmissionGroup[];
+  minPrice: number | null;
+  maxPrice: number | null;
+  minSeats: number | null;
+  searchQuery: string;
+}
+
+export type SortOption = 'name-asc' | 'name-desc' | 'price-asc' | 'price-desc' | 'seats-desc';
+
+export interface SearchSuggestion {
+  type: 'car' | 'brand';
+  label: string;
+  href: string;
+}
+
+export interface BudgetCategory {
+  id: string;
+  label: string;
+  min: number;
+  max: number | null;
+}

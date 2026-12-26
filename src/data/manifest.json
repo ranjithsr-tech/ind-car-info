@@ -1,0 +1,76 @@
+{
+  "datasetName": "Indian Car Website - JSON Starter Dataset",
+  "schemaVersion": "1.0.0",
+  "generatedOn": "2026-12-25",
+  "market": "India",
+  "importantDisclaimer": "This is a structured catalogue seed, not a fully verified live price/specification feed. Car lineups and variant names change frequently. Null means not yet verified; never display null as zero or infer a value.",
+  "coverage": {
+    "brands": 33,
+    "modelRecords": 104,
+    "variantDetail": "Exact variant-level details are seeded for selected models only; other models contain a pending placeholder and must be enriched from current official brochures.",
+    "scope": "Mass-market, premium, EV and luxury brand catalogue seed."
+  },
+  "dataRules": [
+    "Store prices as integer INR, not formatted strings.",
+    "Store claimed and real-world mileage separately, with units and source.",
+    "Use city-specific on-road prices in a separate cityPrice collection.",
+    "Store a source URL and verifiedAt timestamp for every volatile field.",
+    "Do not invent direct image URLs. Populate images.exteriorImageUrl with a direct, licensed HTTPS image asset.",
+    "Treat upcoming/unconfirmed launches separately from cars currently on sale.",
+    "Variant equipment and safety features must be variant-specific."
+  ],
+  "sources": [
+    {
+      "id": "official-hyundai",
+      "name": "Hyundai India official model lineup",
+      "url": "https://www.hyundai.com/in/en.html",
+      "type": "manufacturer",
+      "notes": "Use for current models, engine/transmission and official model pages."
+    },
+    {
+      "id": "official-toyota",
+      "name": "Toyota India official lineup",
+      "url": "https://www.toyotabharat.com/",
+      "type": "manufacturer",
+      "notes": "Use for current models and official pricing."
+    },
+    {
+      "id": "official-honda",
+      "name": "Honda Cars India",
+      "url": "https://www.hondacarindia.com/",
+      "type": "manufacturer"
+    },
+    {
+      "id": "official-maruti",
+      "name": "Maruti Suzuki India",
+      "url": "https://www.marutisuzuki.com/",
+      "type": "manufacturer"
+    },
+    {
+      "id": "official-tata",
+      "name": "Tata Motors Cars",
+      "url": "https://cars.tatamotors.com/",
+      "type": "manufacturer"
+    },
+    {
+      "id": "cardekho-catalog",
+      "name": "CarDekho new car catalogue",
+      "url": "https://www.cardekho.com/newCars",
+      "type": "secondary-reference",
+      "notes": "Cross-check market coverage; do not copy editorial text or images."
+    },
+    {
+      "id": "carwale-catalog",
+      "name": "CarWale new cars",
+      "url": "https://www.carwale.com/",
+      "type": "secondary-reference",
+      "notes": "Cross-check model names and compare coverage."
+    },
+    {
+      "id": "autocar-catalog",
+      "name": "Autocar India new cars",
+      "url": "https://www.autocarindia.com/new-cars",
+      "type": "secondary-reference"
+    }
+  ]
+}

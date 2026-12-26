@@ -1,0 +1,54 @@
+[
+  {
+    "id": "official-hyundai",
+    "name": "Hyundai India official model lineup",
+    "url": "https://www.hyundai.com/in/en.html",
+    "type": "manufacturer",
+    "notes": "Use for current models, engine/transmission and official model pages."
+  },
+  {
+    "id": "official-toyota",
+    "name": "Toyota India official lineup",
+    "url": "https://www.toyotabharat.com/",
+    "type": "manufacturer",
+    "notes": "Use for current models and official pricing."
+  },
+  {
+    "id": "official-honda",
+    "name": "Honda Cars India",
+    "url": "https://www.hondacarindia.com/",
+    "type": "manufacturer"
+  },
+  {
+    "id": "official-maruti",
+    "name": "Maruti Suzuki India",
+    "url": "https://www.marutisuzuki.com/",
+    "type": "manufacturer"
+  },
+  {
+    "id": "official-tata",
+    "name": "Tata Motors Cars",
+    "url": "https://cars.tatamotors.com/",
+    "type": "manufacturer"
+  },
+  {
+    "id": "cardekho-catalog",
+    "name": "CarDekho new car catalogue",
+    "url": "https://www.cardekho.com/newCars",
+    "type": "secondary-reference",
+    "notes": "Cross-check market coverage; do not copy editorial text or images."
+  },
+  {
+    "id": "carwale-catalog",
+    "name": "CarWale new cars",
+    "url": "https://www.carwale.com/",
+    "type": "secondary-reference",
+    "notes": "Cross-check model names and compare coverage."
+  },
+  {
+    "id": "autocar-catalog",
+    "name": "Autocar India new cars",
+    "url": "https://www.autocarindia.com/new-cars",
+    "type": "secondary-reference"
+  }
+]

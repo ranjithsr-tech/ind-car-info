@@ -1,0 +1,95 @@
+[
+  {
+    "id": "budget-family-under-8l",
+    "title": "Budget family cars under ₹8 lakh",
+    "budgetMaxINR": 800000,
+    "recommendedCarIds": [
+      "maruti-suzuki-dzire",
+      "maruti-suzuki-wagon-r",
+      "tata-punch",
+      "hyundai-exter",
+      "renault-triber"
+    ],
+    "criteria": [
+      "purchasePrice",
+      "safety",
+      "rearSeatSpace",
+      "bootSpace",
+      "fuelCost",
+      "serviceReach"
+    ],
+    "note": "Rank only after city-specific on-road price and variant safety equipment are verified."
+  },
+  {
+    "id": "family-7-seater",
+    "title": "Family 7-seater shortlist",
+    "recommendedCarIds": [
+      "maruti-suzuki-ertiga",
+      "toyota-rumion",
+      "kia-carens",
+      "toyota-innova-hycross",
+      "mahindra-scorpio-n"
+    ],
+    "criteria": [
+      "thirdRowUsability",
+      "airbags",
+      "bootSpaceWithAllRowsUp",
+      "comfort",
+      "runningCost"
+    ]
+  },
+  {
+    "id": "city-commute-cng",
+    "title": "Lower running-cost city commute",
+    "recommendedCarIds": [
+      "maruti-suzuki-wagon-r",
+      "maruti-suzuki-dzire",
+      "tata-tiago",
+      "hyundai-aura",
+      "maruti-suzuki-brezza"
+    ],
+    "criteria": [
+      "cngAvailability",
+      "fuelEfficiency",
+      "serviceNetwork",
+      "bootSpaceLossDueToCng"
+    ]
+  },
+  {
+    "id": "highway-travel",
+    "title": "Highway and long-distance use",
+    "recommendedCarIds": [
+      "hyundai-creta",
+      "mahindra-scorpio-n",
+      "toyota-innova-hycross",
+      "tata-harrier",
+      "mahindra-xuv700"
+    ],
+    "criteria": [
+      "highSpeedStability",
+      "seats",
+      "rideComfort",
+      "safety",
+      "fuelRange"
+    ]
+  },
+  {
+    "id": "electric-city",
+    "title": "Electric cars for city use",
+    "recommendedCarIds": [
+      "mg-comet-ev",
+      "tata-tiago-ev",
+      "tata-punch-ev",
+      "mg-windsor-ev",
+      "mahindra-be-6"
+    ],
+    "criteria": [
+      "usableBattery",
+      "realWorldRange",
+      "homeCharging",
+      "dcCharging",
+      "warranty",
+      "serviceNetwork"
+    ]
+  }
+]

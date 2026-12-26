@@ -1,0 +1,266 @@
+[
+  {
+    "id": "maruti-suzuki",
+    "name": "Maruti Suzuki",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.marutisuzuki.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "hyundai",
+    "name": "Hyundai",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.hyundai.com/in/en",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "tata",
+    "name": "Tata Motors",
+    "segment": "mass-market",
+    "officialWebsite": "https://cars.tatamotors.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "mahindra",
+    "name": "Mahindra",
+    "segment": "mass-market",
+    "officialWebsite": "https://auto.mahindra.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "kia",
+    "name": "Kia",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.kia.com/in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "toyota",
+    "name": "Toyota",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.toyotabharat.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "honda",
+    "name": "Honda",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.hondacarindia.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "mg",
+    "name": "JSW MG Motor",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.mgmotor.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "skoda",
+    "name": "Škoda",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.skoda-auto.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "volkswagen",
+    "name": "Volkswagen",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.volkswagen.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "renault",
+    "name": "Renault",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.renault.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "nissan",
+    "name": "Nissan",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.nissan.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "citroen",
+    "name": "Citroën",
+    "segment": "mass-market",
+    "officialWebsite": "https://www.citroen.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "jeep",
+    "name": "Jeep",
+    "segment": "premium",
+    "officialWebsite": "https://www.jeep-india.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "byd",
+    "name": "BYD",
+    "segment": "ev-premium",
+    "officialWebsite": "https://www.bydautoindia.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "vinfast",
+    "name": "VinFast",
+    "segment": "ev",
+    "officialWebsite": "https://vinfastauto.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "segment": "luxury",
+    "officialWebsite": "https://www.mercedes-benz.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "bmw",
+    "name": "BMW",
+    "segment": "luxury",
+    "officialWebsite": "https://www.bmw.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "audi",
+    "name": "Audi",
+    "segment": "luxury",
+    "officialWebsite": "https://www.audi.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "volvo",
+    "name": "Volvo",
+    "segment": "luxury",
+    "officialWebsite": "https://www.volvocars.com/in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "lexus",
+    "name": "Lexus",
+    "segment": "luxury",
+    "officialWebsite": "https://www.lexusindia.co.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "land-rover",
+    "name": "Land Rover",
+    "segment": "luxury",
+    "officialWebsite": "https://www.landrover.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "porsche",
+    "name": "Porsche",
+    "segment": "luxury",
+    "officialWebsite": "https://www.porsche.com/india/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "mini",
+    "name": "MINI",
+    "segment": "luxury",
+    "officialWebsite": "https://www.mini.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "isuzu",
+    "name": "Isuzu",
+    "segment": "utility",
+    "officialWebsite": "https://www.isuzu.in/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "force-motors",
+    "name": "Force Motors",
+    "segment": "utility",
+    "officialWebsite": "https://www.forcemotors.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "aston-martin",
+    "name": "Aston Martin",
+    "segment": "luxury",
+    "officialWebsite": "https://www.astonmartin.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "bentley",
+    "name": "Bentley",
+    "segment": "luxury",
+    "officialWebsite": "https://www.bentleymotors.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "segment": "luxury",
+    "officialWebsite": "https://www.ferrari.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "lamborghini",
+    "name": "Lamborghini",
+    "segment": "luxury",
+    "officialWebsite": "https://www.lamborghini.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "rolls-royce",
+    "name": "Rolls-Royce",
+    "segment": "luxury",
+    "officialWebsite": "https://www.rolls-roycemotorcars.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "maserati",
+    "name": "Maserati",
+    "segment": "luxury",
+    "officialWebsite": "https://www.maserati.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  },
+  {
+    "id": "tesla",
+    "name": "Tesla",
+    "segment": "ev",
+    "officialWebsite": "https://www.tesla.com/",
+    "market": "India",
+    "status": "verify-current-lineup"
+  }
+]
