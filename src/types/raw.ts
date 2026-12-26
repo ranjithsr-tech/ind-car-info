@@ -166,6 +166,12 @@ export interface RawSource {
   notes?: string;
 }
 
+/** src/data/image-overrides.json — temporary self-hosted images (paths relative to the site base). */
+export interface RawImageOverrides {
+  cars?: Record<string, { images?: string[]; credit?: string }>;
+  hero?: string[];
+}
+
 export interface RawUpcomingCar {
   id: string;
   brandId: string;

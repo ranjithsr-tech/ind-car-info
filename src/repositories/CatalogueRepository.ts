@@ -8,6 +8,8 @@ export interface ICatalogueRepository {
   getRecommendationCollection(id: string): RecommendationCollection | undefined;
   getSources(): DataSource[];
   getDatasetInfo(): DatasetInfo;
+  /** Decorative hero images. */
+  getHeroImages(): string[];
 }
 
 export const catalogueRepository: ICatalogueRepository = {
@@ -16,4 +18,5 @@ export const catalogueRepository: ICatalogueRepository = {
   getRecommendationCollection: id => dataset.recommendations.find(r => r.id === id),
   getSources: () => dataset.sources,
   getDatasetInfo: () => dataset.info,
+  getHeroImages: () => dataset.heroImages,
 };

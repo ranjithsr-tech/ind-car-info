@@ -97,6 +97,7 @@ export function buildFixture() {
     getRecommendationCollection: id => ds.recommendations.find(r => r.id === id),
     getSources: () => ds.sources,
     getDatasetInfo: () => ds.info,
+    getHeroImages: () => ds.heroImages,
   };
   const car = (id: string): Car => repo.getCarById(id)!;
   return { ds, repo, catalogue, car };

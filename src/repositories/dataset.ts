@@ -11,9 +11,10 @@ import recommendationsJson from '@/data/recommendations.json';
 import sourcesJson from '@/data/source-registry.json';
 import manifestJson from '@/data/manifest.json';
 import upcomingJson from '@/data/upcoming-cars.json';
-import type { RawBrand, RawCar, RawComparison, RawRecommendation, RawSource, RawUpcomingCar } from '@/types/raw';
+import imageOverridesJson from '@/data/image-overrides.json';
+import type { RawBrand, RawCar, RawComparison, RawImageOverrides, RawRecommendation, RawSource, RawUpcomingCar } from '@/types/raw';
 import type { Brand, Car, ComparisonTemplate, DataSource, DatasetInfo, RecommendationCollection, UpcomingCar } from '@/types';
-import { mapBrand, mapCar, mapComparison, mapRecommendation, mapSource, mapUpcomingCar } from './mappers';
+import { localImageUrl, mapBrand, mapCar, mapComparison, mapRecommendation, mapSource, mapUpcomingCar } from './mappers';
 
 export interface Dataset {
   brands: Brand[];
@@ -23,6 +24,8 @@ export interface Dataset {
   recommendations: RecommendationCollection[];
   sources: DataSource[];
   info: DatasetInfo;
+  /** Decorative images for the home hero (not tied to a specific model in the UI). */
+  heroImages: string[];
   /** Raw records rejected by the mappers (unknown brand or body type). */
   rejectedCarIds: string[];
 }
@@ -35,16 +38,29 @@ export function buildDataset(raw: {
   recommendations: RawRecommendation[];
   sources: RawSource[];
   manifest: { datasetName: string; schemaVersion: string; generatedOn: string; importantDisclaimer: string };
+  imageOverrides?: RawImageOverrides;
+  /** Site base path used to resolve self-hosted images. */
+  assetBase?: string;
 }): Dataset {
+  const base = raw.assetBase ?? '/';
+  const local = (paths: unknown) =>
+    (Array.isArray(paths) ? paths : []).map(p => localImageUrl(p, base)).filter((u): u is string => u !== null);
+
   const brands = raw.brands.map(mapBrand);
   const brandMap = new Map(brands.map(b => [b.id, b]));
+  const overrides = raw.imageOverrides?.cars ?? {};
 
   const cars: Car[] = [];
   const rejectedCarIds: string[] = [];
   for (const rc of raw.cars) {
     const car = mapCar(rc, brandMap);
-    if (car) cars.push(car);
-    else rejectedCarIds.push(rc.id);
+    if (!car) {
+      rejectedCarIds.push(rc.id);
+      continue;
+    }
+    // Dataset (licensed) URLs come first; temporary self-hosted images fill in after.
+    const extra = local(overrides[car.id]?.images).filter(u => !car.imageUrls.includes(u));
+    cars.push(extra.length ? { ...car, imageUrls: [...car.imageUrls, ...extra] } : car);
   }
   const carIds = new Set(cars.map(c => c.id));
   const onlyKnown = (ids: string[]) => ids.filter(id => carIds.has(id));
@@ -53,6 +69,7 @@ export function buildDataset(raw: {
     brands,
     cars,
     rejectedCarIds,
+    heroImages: local(raw.imageOverrides?.hero),
     upcomingCars: raw.upcoming
       .map(u => mapUpcomingCar(u, brandMap))
       .filter((u): u is UpcomingCar => u !== null),
@@ -81,4 +98,6 @@ export const dataset: Dataset = buildDataset({
   recommendations: recommendationsJson as RawRecommendation[],
   sources: sourcesJson as RawSource[],
   manifest: manifestJson,
+  imageOverrides: imageOverridesJson as RawImageOverrides,
+  assetBase: import.meta.env.BASE_URL,
 });

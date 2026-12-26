@@ -41,6 +41,18 @@ export function httpsUrl(v: unknown): string | null {
   }
 }
 
+const LOCAL_IMAGE = /^images\/[a-z0-9/_-]+\.(jpe?g|png|webp|avif)$/i;
+
+/**
+ * Self-hosted image under public/, e.g. "images/cars/x.jpg" → "/ind-car-info/images/cars/x.jpg".
+ * Only plain relative paths inside images/ are accepted (no "..", no absolute or protocol URLs).
+ */
+export function localImageUrl(v: unknown, base: string): string | null {
+  const s = str(v);
+  if (!s || !LOCAL_IMAGE.test(s) || s.includes('..')) return null;
+  return `${base.endsWith('/') ? base : `${base}/`}${s}`;
+}
+
 // ─── Enum normalisation ──────────────────────────────────────────────────────
 
 const FUEL_MAP: Record<string, FuelType> = {

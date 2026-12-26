@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { httpsUrl, mapBodyType, mapCar, mapFuel, mapSaleStatus, mapTransmission, num, posNum, humaniseLabel, mapBrand } from '@/repositories/mappers';
+import { httpsUrl, localImageUrl, mapBodyType, mapCar, mapFuel, mapSaleStatus, mapTransmission, num, posNum, humaniseLabel, mapBrand } from '@/repositories/mappers';
 import { buildFixture, rawBrands, rawCar } from './fixtures';
+import { buildDataset } from '@/repositories/dataset';
+import { carRepository } from '@/repositories/CarRepository';
 
 const brandMap = new Map(rawBrands.map(b => [b.id, mapBrand(b)]));
 
@@ -90,6 +92,37 @@ describe('mapCar', () => {
   it('rejects cars with unknown brand or body type', () => {
     expect(mapCar(rawCar('x', 'nobody'), brandMap)).toBeNull();
     expect(mapCar(rawCar('x', 'alpha', { bodyType: 'hovercraft' }), brandMap)).toBeNull();
+  });
+});
+
+describe('self-hosted image overrides', () => {
+  it('accepts only plain paths under images/', () => {
+    expect(localImageUrl('images/cars/a.jpg', '/')).toBe('/images/cars/a.jpg');
+    expect(localImageUrl('images/cars/a.webp', '/ind-car-info/')).toBe('/ind-car-info/images/cars/a.webp');
+    expect(localImageUrl('images/../secret.jpg', '/')).toBeNull();
+    expect(localImageUrl('/images/a.jpg', '/')).toBeNull();
+    expect(localImageUrl('https://evil.example/a.jpg', '/')).toBeNull();
+    expect(localImageUrl('images/cars/a.svg', '/')).toBeNull();
+  });
+
+  it('appends override images after dataset images and resolves the base path', () => {
+    const ds = buildDataset({
+      brands: rawBrands,
+      cars: [rawCar('city', 'alpha', { images: { exteriorImageUrl: 'https://cdn.example/x.jpg', interiorImageUrl: null, galleryImageUrls: [], officialModelPageUrl: null } }), rawCar('plain', 'alpha')],
+      upcoming: [], comparisons: [], recommendations: [], sources: [],
+      manifest: { datasetName: 'x', schemaVersion: '1', generatedOn: '2026-01-01', importantDisclaimer: '' },
+      imageOverrides: { cars: { 'alpha-city': { images: ['images/cars/city.jpg'] }, 'alpha-plain': { images: ['../bad.jpg'] } }, hero: ['images/cars/city.jpg'] },
+      assetBase: '/repo/',
+    });
+    expect(ds.cars[0].imageUrls).toEqual(['https://cdn.example/x.jpg', '/repo/images/cars/city.jpg']);
+    expect(ds.cars[1].imageUrls).toEqual([]);
+    expect(ds.heroImages).toEqual(['/repo/images/cars/city.jpg']);
+  });
+
+  it('real data: only the two matching models get the temporary photos', () => {
+    const withImages = carRepository.getAllCars().filter(c => c.imageUrls.length > 0).map(c => c.id).sort();
+    expect(withImages).toEqual(['jeep-compass', 'toyota-fortuner']);
+    expect(carRepository.getCarById('jeep-compass')!.imageUrls[0]).toBe('/images/cars/jeep-compass.jpg');
   });
 });
 

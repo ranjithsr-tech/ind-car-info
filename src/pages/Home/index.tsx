@@ -65,6 +65,7 @@ const HomePage: React.FC = () => {
     const compared = carRepository.getCarsByIds([...new Set(templates.flatMap(t => t.carIds))]).slice(0, 8);
     return {
       total: all.length,
+      heroImage: catalogueRepository.getHeroImages()[0] ?? null,
       brandCount: brandRepository.getAllBrands().length,
       evCount: carRepository.getCarsByFuelType('Electric').length,
       brands, counts, templates, compared,
@@ -84,7 +85,14 @@ const HomePage: React.FC = () => {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-hero-gradient px-4 py-14 sm:px-6 md:py-20">
+      <section className="relative isolate overflow-hidden bg-hero-gradient px-4 py-14 sm:px-6 md:py-24">
+        {data.heroImage && (
+          <>
+            <img src={data.heroImage} alt="" aria-hidden="true" decoding="async"
+              className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-900 via-primary-900/85 to-primary-900/40" />
+          </>
+        )}
         <div className="mx-auto grid max-w-container items-center gap-10 md:grid-cols-[1fr_auto]">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="flex flex-col gap-6">
             <div>
