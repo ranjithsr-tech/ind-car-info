@@ -4,6 +4,7 @@ A frontend web app for discovering and comparing cars sold in India: browse a ca
 
 - **Live site:** https://carloverz.in (GitHub Pages, custom domain registered at Hostinger; `www.carloverz.in` and the old `ranjithsr-tech.github.io/ind-car-info/` redirect here)
 - **Repository:** https://github.com/ranjithsr-tech/ind-car-info (public)
+- **Coming-soon mode is ON.** Visitors see a "launching soon" page. Open https://carloverz.in/?show=true once to see the full site on that device (`?show=false` hides it again). Switch: `VITE_COMING_SOON` in `.github/workflows/deploy-pages.yml`; local `npm run dev` always shows the full app.
 - **Status:** Version 1 — static JSON data, no backend. The catalogue is a *starter dataset*: 104 models and 33 brands, but prices, specifications and most images are not yet verified (see [Data status](#data-status)).
 
 ## Tech stack
@@ -51,7 +52,7 @@ The data lives in `src/data/*.json` and is the supplied starter dataset (`schema
 - 104 models, 33 brands (15 brands have no models yet).
 - **0** models have verified prices, engine specs, mileage, dimensions, safety ratings or features.
 - 5 models have variant names (Dzire, Creta, Nexon, XUV 3XO, Urban Cruiser Hyryder).
-- 2 models have photos (Jeep Compass, Toyota Fortuner — temporary free stock photos); all others show a body-type illustration.
+- No model has a photo; every car shows a neutral body-type illustration (final images will be AI-generated and labelled).
 - Every model's sale status is "unverified".
 - No upcoming launches are listed.
 

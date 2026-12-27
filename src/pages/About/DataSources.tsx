@@ -17,7 +17,7 @@ const RULES = [
   'Cars whose sale status is unverified are labelled and are never described as currently on sale.',
   'Crash-test ratings are only shown with the testing agency, protocol and a source link.',
   'Scores (safety, family suitability) are not published without a documented methodology.',
-  'Car images are shown only on the model they depict. A few models use temporary free stock photos until manufacturer images are added; all others show a neutral placeholder.',
+  'Car images are shown only on the model they depict. Until final images are ready, every model shows a neutral illustration of its body type.',
   'Upcoming launches are listed separately and labelled as confirmed, media report or estimate.',
 ];
 

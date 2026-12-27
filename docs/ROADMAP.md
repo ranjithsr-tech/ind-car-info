@@ -2,11 +2,18 @@
 
 Last updated after commit `4923a29`.
 
+## Launch checklist
+
+- [ ] Real data in place (prices, specs, images) — see *Blocked on data*.
+- [ ] Decide final name: app says "CarVista India", domain is carloverz.in.
+- [ ] Set `VITE_COMING_SOON: 'false'` in `.github/workflows/deploy-pages.yml` and push.
+
 ## Next up (small, ready to do)
+
+- [ ] **AI-generated images:** add an "AI-generated image" label in `CarImage`/gallery before adding any; user generates images (prompts in chat history: studio 3/4 front view, plain grey background, 16:9).
 
 - [ ] **Verify mobile car-details layout.** Gallery → price/actions → specs order was changed in `pages/CarDetails/index.tsx` but not yet checked in a screenshot at 390 px.
 - [ ] **Brands with no models** (15: Tesla + 14 luxury brands). Hidden from the brand filter already; still shown on `/brands` with "0 models". Decide: hide on `/brands` until data exists, or keep.
-- [ ] **Photo credits.** `image-overrides.json` `credit` says "platform and photographer not yet recorded" for both stock photos. Record source site + photographer.
 - [ ] **Enforce HTTPS** on repo Settings → Pages once GitHub has issued the certificate for carloverz.in.
 - [ ] **Manual responsive check** of all pages at 375 / 768 / 1280 px.
 - [ ] **Accessibility audit** (Lighthouse/axe). Semantic markup, labels, skip link and focus styles are in place but unaudited.
@@ -74,3 +81,5 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 | Temporary photos committed to `public/images/` via `image-overrides.json` | User wanted visuals now; override file keeps `cars.json` untouched and is easy to remove |
 | Photos only on the model they show; body-type SVG illustrations elsewhere | A Jeep photo on a Swift card would mislead users |
 | Brands without models omitted from the filter | Selecting them would always return 0 results |
+| Removed stock photos; illustrations everywhere | User plans AI-generated images; consistent placeholders until then |
+| Coming-soon gate via build flag + `?show=true` remembered in localStorage | Hide unfinished site from visitors while allowing previews; one-line launch switch |

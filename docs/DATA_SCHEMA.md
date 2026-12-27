@@ -81,7 +81,7 @@ Not present in the starter data. When you add them, the UI shows them without co
 
 `image-overrides.json` maps a car id to files in `public/images/` (paths like `images/cars/jeep-compass.jpg`, resolved against the deploy base path). Only plain `images/...` paths with jpg/png/webp/avif extensions are accepted. Images from `cars.json` always come first, so adding a licensed URL there takes precedence automatically. To retire a temporary photo, delete its entry and file.
 
-Current entries: `jeep-compass`, `toyota-fortuner` (free stock photos, resized to 1280 px, metadata stripped; record the platform and photographer in `credit`).
+Currently empty. The Jeep Compass and Toyota Fortuner stock photos were removed; all cars use body-type illustrations until final (AI-generated, labelled) images are ready.
 
 ## Units
 

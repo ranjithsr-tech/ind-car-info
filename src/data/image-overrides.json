@@ -1,14 +1,5 @@
 {
-  "_note": "Temporary images stored in public/images. Paths are relative to the site base. Remove an entry (and its file) once a licensed manufacturer/provider URL is set in cars.json.",
-  "cars": {
-    "jeep-compass": {
-      "images": ["images/cars/jeep-compass.jpg"],
-      "credit": "Free stock photo (platform and photographer not yet recorded)"
-    },
-    "toyota-fortuner": {
-      "images": ["images/cars/toyota-fortuner.jpg"],
-      "credit": "Free stock photo (platform and photographer not yet recorded)"
-    }
-  },
-  "hero": ["images/cars/toyota-fortuner.jpg", "images/cars/jeep-compass.jpg"]
+  "_note": "Temporary self-hosted images in public/images. Paths are relative to the site base, e.g. \"images/cars/<car-id>.jpg\". Currently empty: all cars use body-type illustrations until final images are ready.",
+  "cars": {},
+  "hero": []
 }

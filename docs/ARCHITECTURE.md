@@ -66,10 +66,17 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 
 ## Images
 
-- Car images come from `cars.json` (`images.*`, HTTPS only) and, temporarily, `src/data/image-overrides.json` → files in `public/images/cars/`.
+- Car images come from `cars.json` (`images.*`, HTTPS only) and `src/data/image-overrides.json` → files in `public/images/cars/` (currently empty; the two stock photos were removed).
 - Missing/broken images render `CarIllustration` — a neutral SVG per body type, never another model's photo.
 - `LazyImage` loads when near the viewport (IntersectionObserver) and handles errors.
 - Paths are resolved against `import.meta.env.BASE_URL`, so they work at `/` (carloverz.in) and under a sub-path.
+
+## Coming-soon gate
+
+- `main.tsx`: if `COMING_SOON` (build env `VITE_COMING_SOON=true`) and the visitor has no preview access, it renders `pages/ComingSoon` only; otherwise it dynamically imports `App` (so gated visitors don't download the app or data, ~58 kB gzip instead of ~111 kB).
+- `utils/previewAccess.ts`: `?show=true` stores `carvista_preview=1` in localStorage; `?show=false` removes it. Not security: code and data are public.
+- The coming-soon page adds `<meta name="robots" content="noindex, nofollow">`.
+- Launch: set `VITE_COMING_SOON` to `'false'` (or remove it) in the deploy workflow and push.
 
 ## Base path / deployment
 

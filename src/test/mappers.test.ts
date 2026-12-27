@@ -119,10 +119,8 @@ describe('self-hosted image overrides', () => {
     expect(ds.heroImages).toEqual(['/repo/images/cars/city.jpg']);
   });
 
-  it('real data: only the two matching models get the temporary photos', () => {
-    const withImages = carRepository.getAllCars().filter(c => c.imageUrls.length > 0).map(c => c.id).sort();
-    expect(withImages).toEqual(['jeep-compass', 'toyota-fortuner']);
-    expect(carRepository.getCarById('jeep-compass')!.imageUrls[0]).toBe('/images/cars/jeep-compass.jpg');
+  it('real data: no car has a photo yet (all use body-type illustrations)', () => {
+    expect(carRepository.getAllCars().filter(c => c.imageUrls.length > 0)).toEqual([]);
   });
 });
 

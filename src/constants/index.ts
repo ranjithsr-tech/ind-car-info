@@ -53,4 +53,13 @@ export const LOCALSTORAGE_KEYS = {
   RECENT_VIEWS: 'carvista_recent_views',
   RECENT_SEARCHES: 'carvista_recent_searches',
   COMPARE_SELECTION: 'carvista_compare',
+  PREVIEW_ACCESS: 'carvista_preview',
 } as const;
+
+/**
+ * Build-time switch. When true, visitors see the "coming soon" page unless they
+ * open the site once with ?show=true (remembered on that device; ?show=false clears it).
+ * Set by the deploy workflow; off for local dev and tests.
+ */
+export const COMING_SOON = import.meta.env.VITE_COMING_SOON === 'true';
+export const PREVIEW_PARAM = 'show';

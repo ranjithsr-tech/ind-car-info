@@ -12,6 +12,10 @@ Indian car discovery & comparison web app. React 18 + TypeScript (strict) + Vite
 
 Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/ROADMAP.md` (to-do list, known issues, decision log).
 
+## Coming-soon mode (currently ON)
+
+Live visitors see `pages/ComingSoon`; `?show=true` grants remembered preview access. Controlled by `VITE_COMING_SOON` in the deploy workflow; dev/tests are unaffected. To launch, set it to `'false'`.
+
 ## Non-negotiable data rules
 
 - Never invent or guess prices, specs, ratings, launch dates or images. Missing = `null` = "Not Available" / "Price not verified". Never show as 0.
@@ -19,8 +23,8 @@ Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SC
 - Unverified sale status must be labelled; never present such cars as on sale.
 - No safety/family scores without documented methodology + data.
 - Upcoming cars stay separate from the catalogue and carry Confirmed / Media report / Estimate labels.
-- Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No CarWale/CarDekho images. Temporary photos live in `public/images/cars/` + `src/data/image-overrides.json`.
-- The current dataset has 0 verified prices/specs; 5 models with variants; 2 with photos; 15 brands with no models.
+- Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No CarWale/CarDekho images. Self-hosted images go in `public/images/cars/` + `src/data/image-overrides.json` (currently empty).
+- The current dataset has 0 verified prices/specs; 5 models with variants; 0 with photos (all body-type illustrations; final images planned as AI-generated, must be labelled "AI-generated image"); 15 brands with no models.
 
 ## Architecture rules
 

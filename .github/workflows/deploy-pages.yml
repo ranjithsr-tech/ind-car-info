@@ -39,6 +39,9 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          # "true" = visitors see the coming-soon page; open the site once with ?show=true to preview.
+          # Set to "false" (or delete) at launch.
+          VITE_COMING_SOON: 'true'
 
       # SPA fallback: GitHub Pages serves 404.html for unknown paths, so deep links
       # such as /cars/tata/nexon still boot the app and the router takes over.
