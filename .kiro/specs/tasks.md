@@ -47,12 +47,25 @@
 
 ## Phase 6 — Quality
 
-- [x] T-51–T-55: 75 tests across mappers, repository, search, filtering, sorting, comparison, recommendations, missing-data formatting, URL params, storage, routing and interactions
+- [x] T-51–T-55: 79 tests (as of commit 4923a29) across mappers, repository, search, filtering, sorting, comparison, recommendations, missing-data formatting, URL params, storage, routing and interactions
 - [x] T-58: Per-page title, meta description, OG tags, canonical URL
 - [x] T-59: Route code splitting, lazy images
 - [x] T-60: `npm run build`, `tsc`, `eslint` clean
 - [ ] T-56: Manual responsive check in a browser at 375 / 768 / 1280 px
 - [ ] T-57: Accessibility audit with axe/Lighthouse (semantic markup, labels and skip link done in code)
+
+## Phase 7 — Deployment & polish (done)
+
+- [x] Git repo, `.gitignore`, pushed to https://github.com/ranjithsr-tech/ind-car-info (public)
+- [x] GitHub Pages workflow (lint → test → build with `VITE_BASE` → `404.html` fallback → deploy)
+- [x] Configurable base path (`VITE_BASE`, router basename, `absoluteAppUrl`)
+- [x] Temporary photos for Jeep Compass and Toyota Fortuner (`image-overrides.json`), home hero background
+- [x] Body-type SVG illustrations for cars without photos (`CarIllustration`, `CarImage`)
+- [x] Brand filter: top 8 + "Show all", brands with no models omitted; fixed clipped checkboxes
+- [x] Mobile car-details order: gallery → price/actions → specs
+- [x] Project docs: README, docs/ARCHITECTURE.md, docs/ROADMAP.md, steering file
+
+**The live to-do list is `docs/ROADMAP.md`.** Items below are kept for history.
 
 ## Blocked on data
 

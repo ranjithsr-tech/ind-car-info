@@ -1,0 +1,48 @@
+---
+inclusion: always
+---
+
+# Project context: CarVista India (ind-car-info)
+
+Indian car discovery & comparison web app. React 18 + TypeScript (strict) + Vite 5 + Tailwind 3 + React Router 6 + Framer Motion + Lucide; tests with Vitest + RTL. Static JSON data, no backend (V1).
+
+- Live: https://ranjithsr-tech.github.io/ind-car-info/ (GitHub Pages, deployed by `.github/workflows/deploy-pages.yml` on every push to `main`)
+- Repo: https://github.com/ranjithsr-tech/ind-car-info (public, branch `main`)
+- Local path: `d:\Projects\indian-car-website`
+
+Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/ROADMAP.md` (to-do list, known issues, decision log).
+
+## Non-negotiable data rules
+
+- Never invent or guess prices, specs, ratings, launch dates or images. Missing = `null` = "Not Available" / "Price not verified". Never show as 0.
+- Keep claimed vs real-world mileage, ex-showroom vs on-road price, model vs variant data separate.
+- Unverified sale status must be labelled; never present such cars as on sale.
+- No safety/family scores without documented methodology + data.
+- Upcoming cars stay separate from the catalogue and carry Confirmed / Media report / Estimate labels.
+- Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No CarWale/CarDekho images. Temporary photos live in `public/images/cars/` + `src/data/image-overrides.json`.
+- The current dataset has 0 verified prices/specs; 5 models with variants; 2 with photos; 15 brands with no models.
+
+## Architecture rules
+
+- Only `src/repositories/dataset.ts` imports JSON. Components → hooks/services → repositories → mappers.
+- All localStorage via `src/hooks/persistentIdStore.ts`.
+- Shared helpers go in `src/utils/`, not exported from component files.
+- Base-path aware: router uses `import.meta.env.BASE_URL`; absolute URLs via `absoluteAppUrl()`; self-hosted images via `localImageUrl()`.
+- Keep dependencies minimal; ask before adding packages.
+
+## Workflow the user expects
+
+- Implement in small steps; after each change run: `npx tsc -p tsconfig.app.json --noEmit`, `npx vitest run`, `npx eslint .`, and `npm run build` when relevant.
+- Then commit with a clear message and `git push` to `origin main` (credentials are stored in Windows Credential Manager; push works from the agent shell). Confirm local == `origin/main`.
+- Update `docs/ROADMAP.md` (and other docs) when finishing or discovering work.
+- Tests contain assertions about real dataset facts; update them deliberately when data changes.
+- Visual checks: `npm run build`, start `npx vite preview --port 4173 --strictPort` as a background process, screenshot with headless Chrome (`C:\Program Files\Google\Chrome\Application\chrome.exe --headless=new --screenshot=... --window-size=...`). For mobile widths, serve a wrapper HTML with a 390 px iframe from `dist/` (small `--window-size` alone renders blank). Stop the preview process afterwards.
+
+## Windows / PowerShell gotchas (learned the hard way)
+
+- Shell is Windows PowerShell 5.1: no `&&`, no `tail`; use `;` and `Select-Object -Last N`.
+- Files have CRLF line endings: multi-line `.Replace()` / regex edits in PowerShell often silently don't match. Prefer the `str_replace` tool, and verify each edit (e.g. count matches) — a bulk script once reported success while changing nothing.
+- `Set-Content`/`Get-Content -Raw` can corrupt UTF-8 (₹, —, …). Use `[IO.File]::ReadAllText/WriteAllText` with UTF-8 (no BOM), or the file tools.
+- `Invoke-WebRequest` hides 4xx bodies; use `curl.exe`.
+- `gh` CLI is not installed.
+- `npm create vite` is interactive and hangs; the project was scaffolded manually.

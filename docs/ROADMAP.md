@@ -1,0 +1,74 @@
+# Roadmap, known issues and decisions
+
+Last updated after commit `4923a29`.
+
+## Next up (small, ready to do)
+
+- [ ] **Verify mobile car-details layout.** Gallery → price/actions → specs order was changed in `pages/CarDetails/index.tsx` but not yet checked in a screenshot at 390 px.
+- [ ] **Brands with no models** (15: Tesla + 14 luxury brands). Hidden from the brand filter already; still shown on `/brands` with "0 models". Decide: hide on `/brands` until data exists, or keep.
+- [ ] **Photo credits.** `image-overrides.json` `credit` says "platform and photographer not yet recorded" for both stock photos. Record source site + photographer.
+- [ ] **Manual responsive check** of all pages at 375 / 768 / 1280 px.
+- [ ] **Accessibility audit** (Lighthouse/axe). Semantic markup, labels, skip link and focus styles are in place but unaudited.
+
+## Blocked on data
+
+The UI already reads these fields; adding them to JSON needs no code change (see `DATA_SCHEMA.md`):
+
+- [ ] Verified ex-showroom prices with `verifiedAt` + `sourceUrl` (budget pages and price filter are empty until then).
+- [ ] Engine, mileage (claimed & real-world), dimensions, boot, tank, battery/range per model.
+- [ ] Variant names for the other 99 models; variant-level prices.
+- [ ] Safety: airbags, Bharat/Global NCAP with protocol, tested variant and source URL.
+- [ ] Feature lists (safety, infotainment, comfort, interior, exterior).
+- [ ] Editorial pros/cons, family-suitability reasons (scores only with a methodology).
+- [ ] Licensed image URLs and brand logos (manufacturer media or licensed provider; not CarWale/CarDekho).
+- [ ] Upcoming launches in `upcoming-cars.json` with sources.
+- [ ] Current sale status per model (`marketStatus: "on-sale" | "discontinued"`).
+- [ ] Models for the 15 empty brands.
+
+When data lands, update the dataset-fact assertions in `src/test/CarRepository.test.ts`, `mappers.test.ts`, `RecommendationService.test.ts` and `Routing.test.tsx`.
+
+## Later features (not started)
+
+- [ ] City-wise on-road prices (separate `cityPrice` collection; never mixed with ex-showroom).
+- [ ] EMI calculator (user-entered rate; no live rates).
+- [ ] Latest automobile news — only with a verified source.
+- [ ] Backend: REST API + PostgreSQL behind the existing repository interfaces (make them async), admin dashboard for data entry, user accounts (move favourites/compare from localStorage).
+- [ ] Split `cars.json` out of the main bundle (dynamic import) — main JS is ~486 kB / 111 kB gzip, mostly the dataset.
+- [ ] Pre-render or server fallback so deep links return HTTP 200 (better SEO than the Pages `404.html` trick); `sitemap.xml`, `robots.txt`.
+- [ ] Coverage reporting (`@vitest/coverage-v8`) and a coverage gate in CI.
+
+## Hosting on own web server
+
+1. `npm run build` (no `VITE_BASE` → base `/`). If hosting in a sub-folder, set `VITE_BASE=/folder/`.
+2. Upload `dist/` contents.
+3. SPA fallback so every route serves `index.html` with status 200:
+   - Apache `.htaccess`: `RewriteEngine On`, `RewriteCond %{REQUEST_FILENAME} !-f`, `RewriteCond %{REQUEST_FILENAME} !-d`, `RewriteRule . /index.html [L]`
+   - Nginx: `location / { try_files $uri /index.html; }`
+4. Cache `assets/*` long-term (hashed names); don't cache `index.html`.
+5. Optionally add a deploy workflow (FTP/SSH/rsync) using GitHub secrets — never commit credentials.
+
+## Known issues / tech debt
+
+- GitHub Pages deep links render correctly but return HTTP 404 (see above).
+- Unused components: `components/car/PriceDisplay.tsx`, `components/common/Card.tsx`, `components/common/Badge.tsx`. Delete or adopt.
+- `npm run test:coverage` fails — coverage package not installed.
+- `npm audit` reports advisories in dev dependencies (vite 5 / vitest 1 era). Review before upgrading majors.
+- Routing tests pre-import lazy page chunks in `beforeAll` and set `asyncUtilTimeout: 5000` (cold transforms are slow on Windows).
+- jsdom stubs in `src/test/setup.ts`: IntersectionObserver, `scrollTo`, `scrollIntoView`.
+- Brand filter shows top 8 brands by model count with a "Show all" toggle; brands with 0 models are omitted.
+
+## Decision log
+
+| Decision | Why |
+|---|---|
+| Replaced hand-written sample data with the supplied dataset | Hand-written specs/prices were unverified and partly wrong; dataset is the single source of truth |
+| `null` → "Not Available"; 0/negative numbers treated as missing | Never show missing data as zero |
+| No synthetic safety/family scores | Requirement: no scores without methodology and data |
+| Mapper validates and normalises; rejected records are listed | Bad data can't crash the UI and isn't silently lost |
+| Shared localStorage store via `useSyncExternalStore` | Separate `useState` copies caused compare badge/tray to desync |
+| Filters in URL query params | Shareable, back-button friendly, SEO-friendly listing URLs |
+| Repo is **public** | GitHub Pages is free only for public repos |
+| `VITE_BASE` + router basename | Same build works on Pages (`/ind-car-info/`) and own server (`/`) |
+| Temporary photos committed to `public/images/` via `image-overrides.json` | User wanted visuals now; override file keeps `cars.json` untouched and is easy to remove |
+| Photos only on the model they show; body-type SVG illustrations elsewhere | A Jeep photo on a Swift card would mislead users |
+| Brands without models omitted from the filter | Selecting them would always return 0 results |

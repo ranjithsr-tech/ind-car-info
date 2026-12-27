@@ -23,7 +23,7 @@ A professional, frontend-only Indian automobile discovery platform that helps In
 - List all available cars with pagination or incremental loading.
 - Filter by: manufacturer, budget range, body type, fuel type, transmission, seating capacity.
 - Text search by car name or manufacturer.
-- Sort by: price (asc/desc), popularity, name.
+- Sort by: price (asc/desc), name (A–Z / Z–A), most seats. (Popularity sort dropped: the dataset has no popularity data.)
 - Clear individual or all filters.
 - Display active filter count.
 - Responsive filter sidebar (drawer on mobile).
