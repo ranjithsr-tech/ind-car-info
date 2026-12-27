@@ -8,6 +8,16 @@ Last updated after commit `4923a29`.
 - [x] Final name: **CarLoverz** (matches carloverz.in).
 - [ ] Set `VITE_COMING_SOON: 'false'` in `.github/workflows/deploy-pages.yml` and push.
 
+## Security
+
+Done in repo: history scanned (no secrets ever committed), `SECURITY.md`, Dependabot (`.github/dependabot.yml`), PR checks (`.github/workflows/ci.yml`), deploy workflow uses least-privilege per-job permissions, SHA-pinned actions, `persist-credentials: false`.
+
+- [ ] **Dependency upgrades (major versions).** `npm audit` (9 findings). Runtime: `react-router-dom` 6.30.6 → 7.x (open-redirect / ReDoS advisories; low real risk here — no SSR, no loaders, navigation targets aren't user-typed paths). Dev only (never shipped): `vite` 5 → 8, `vitest` 1 → 5, `jsdom` 24 → 28 (dev-server advisories; matters only when running `npm run dev`, never with `--host` on untrusted networks). Do as separate, tested upgrades.
+- [ ] Account/settings checklist (user): GitHub 2FA; Settings → Code security: Dependabot alerts + security updates, secret scanning + push protection, private vulnerability reporting, CodeQL default setup; Actions → workflow permissions read-only, require approval for outside-contributor workflows; ruleset on `main` blocking force-push and deletion; disable unused Wiki/Projects; verify `carloverz.in` under account Settings → Pages; Hostinger 2FA, domain transfer lock, WHOIS privacy.
+- [ ] When the repo goes **private** on a free plan: GitHub Pages, CodeQL and secret scanning stop (paid features for private repos); Dependabot keeps working. Move hosting first (see *Hosting on own web server*).
+- [ ] Optional: Content-Security-Policy `<meta>` in `index.html` (GitHub Pages can't set headers; set real headers on own hosting instead).
+- [ ] Optional: use the GitHub no-reply email for future commits (current commits show the personal address).
+
 ## Next up (small, ready to do)
 
 - [ ] **AI-generated images:** add an "AI-generated image" label in `CarImage`/gallery before adding any; user generates images (prompts in chat history: studio 3/4 front view, plain grey background, 16:9).

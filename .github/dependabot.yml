@@ -1,0 +1,25 @@
+# Dependabot opens pull requests for dependency updates; CI (ci.yml) checks each one.
+# Security fixes are raised regardless of this schedule once "Dependabot security
+# updates" is enabled in Settings → Code security.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for all non-breaking updates instead of one per package.
+      minor-and-patch:
+        update-types: [minor, patch]
+    labels: [dependencies]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    labels: [dependencies]
