@@ -2,7 +2,7 @@
 
 A frontend web app for discovering and comparing cars sold in India: browse a catalogue, filter by budget / body type / fuel / transmission / seating, compare up to four cars side by side, and get budget and family recommendations.
 
-- **Live site:** https://ranjithsr-tech.github.io/ind-car-info/
+- **Live site:** https://carloverz.in (GitHub Pages, custom domain registered at Hostinger; `www.carloverz.in` and the old `ranjithsr-tech.github.io/ind-car-info/` redirect here)
 - **Repository:** https://github.com/ranjithsr-tech/ind-car-info (public)
 - **Status:** Version 1 — static JSON data, no backend. The catalogue is a *starter dataset*: 104 models and 33 brands, but prices, specifications and most images are not yet verified (see [Data status](#data-status)).
 
@@ -59,7 +59,7 @@ The UI never invents values: missing data shows "Not Available" / "Price not ver
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy-pages.yml`: `npm ci` → lint → tests → build with `VITE_BASE=/<repo-name>/` → copy `index.html` to `404.html` → deploy to GitHub Pages. A failing lint or test blocks the deploy.
+Every push to `main` runs `.github/workflows/deploy-pages.yml`: `npm ci` → lint → tests → `configure-pages` (reports the base path: `/` for the custom domain) → build with that `VITE_BASE` → copy `index.html` to `404.html` → deploy to GitHub Pages. A failing lint or test blocks the deploy.
 
 To deploy to your own web server later: run `npm run build` (base defaults to `/`), upload `dist/`, and configure the server to serve `index.html` for unknown paths (Apache: `.htaccess` rewrite; Nginx: `try_files $uri /index.html;`). See [docs/ROADMAP.md](docs/ROADMAP.md#hosting-on-own-web-server).
 

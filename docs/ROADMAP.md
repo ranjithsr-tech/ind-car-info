@@ -7,6 +7,7 @@ Last updated after commit `4923a29`.
 - [ ] **Verify mobile car-details layout.** Gallery → price/actions → specs order was changed in `pages/CarDetails/index.tsx` but not yet checked in a screenshot at 390 px.
 - [ ] **Brands with no models** (15: Tesla + 14 luxury brands). Hidden from the brand filter already; still shown on `/brands` with "0 models". Decide: hide on `/brands` until data exists, or keep.
 - [ ] **Photo credits.** `image-overrides.json` `credit` says "platform and photographer not yet recorded" for both stock photos. Record source site + photographer.
+- [ ] **Enforce HTTPS** on repo Settings → Pages once GitHub has issued the certificate for carloverz.in.
 - [ ] **Manual responsive check** of all pages at 375 / 768 / 1280 px.
 - [ ] **Accessibility audit** (Lighthouse/axe). Semantic markup, labels, skip link and focus styles are in place but unaudited.
 
@@ -68,7 +69,8 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 | Shared localStorage store via `useSyncExternalStore` | Separate `useState` copies caused compare badge/tray to desync |
 | Filters in URL query params | Shareable, back-button friendly, SEO-friendly listing URLs |
 | Repo is **public** | GitHub Pages is free only for public repos |
-| `VITE_BASE` + router basename | Same build works on Pages (`/ind-car-info/`) and own server (`/`) |
+| `VITE_BASE` + router basename | Same build works at a sub-path or at the root |
+| Custom domain `carloverz.in` on GitHub Pages (DNS at Hostinger) | Own domain without paying for hosting; base path read from `configure-pages` so switching needs no code change |
 | Temporary photos committed to `public/images/` via `image-overrides.json` | User wanted visuals now; override file keeps `cars.json` untouched and is easy to remove |
 | Photos only on the model they show; body-type SVG illustrations elsewhere | A Jeep photo on a Swift card would mislead users |
 | Brands without models omitted from the filter | Selecting them would always return 0 results |

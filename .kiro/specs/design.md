@@ -51,7 +51,7 @@ Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280. Mobile-first.
 | `/about/data` | Data sources & methodology |
 | `*` | 404 |
 
-On GitHub Pages all routes are prefixed with `/ind-car-info`.
+Served at the root of https://carloverz.in (no path prefix).
 
 ## Data display conventions
 

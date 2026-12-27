@@ -6,7 +6,7 @@ inclusion: always
 
 Indian car discovery & comparison web app. React 18 + TypeScript (strict) + Vite 5 + Tailwind 3 + React Router 6 + Framer Motion + Lucide; tests with Vitest + RTL. Static JSON data, no backend (V1).
 
-- Live: https://ranjithsr-tech.github.io/ind-car-info/ (GitHub Pages, deployed by `.github/workflows/deploy-pages.yml` on every push to `main`)
+- Live: https://carloverz.in (GitHub Pages + custom domain; DNS at Hostinger: 4 A records `@` → 185.199.108–111.153, `www` CNAME → ranjithsr-tech.github.io). Deployed by `.github/workflows/deploy-pages.yml` on every push to `main`; base path comes from `actions/configure-pages`.
 - Repo: https://github.com/ranjithsr-tech/ind-car-info (public, branch `main`)
 - Local path: `d:\Projects\indian-car-website`
 

@@ -69,11 +69,11 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 - Car images come from `cars.json` (`images.*`, HTTPS only) and, temporarily, `src/data/image-overrides.json` → files in `public/images/cars/`.
 - Missing/broken images render `CarIllustration` — a neutral SVG per body type, never another model's photo.
 - `LazyImage` loads when near the viewport (IntersectionObserver) and handles errors.
-- Paths are resolved against `import.meta.env.BASE_URL`, so they work at `/` and `/ind-car-info/`.
+- Paths are resolved against `import.meta.env.BASE_URL`, so they work at `/` (carloverz.in) and under a sub-path.
 
 ## Base path / deployment
 
-- `vite.config.ts` reads `VITE_BASE` (default `/`). CI sets `/ind-car-info/` for GitHub Pages.
+- `vite.config.ts` reads `VITE_BASE` (default `/`). CI takes it from `actions/configure-pages` (`base_path`): `/` with the custom domain `carloverz.in`, `/ind-car-info/` if the custom domain is ever removed.
 - `main.tsx` passes the base to `BrowserRouter basename`.
 - In-app links use router paths (`/cars/...`); for absolute share URLs use `absoluteAppUrl()`.
 - GitHub Pages SPA fallback: CI copies `index.html` → `404.html` (deep links work but return HTTP 404).
