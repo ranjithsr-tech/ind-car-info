@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { GitCompare, IndianRupee, Users } from 'lucide-react';
 import { APP_NAME } from '@/constants';
 import CarIllustration from '@/components/car/CarIllustration';
+import Wordmark from '@/components/common/Wordmark';
 
 const HIGHLIGHTS = [
   { icon: GitCompare, text: 'Compare up to four cars side by side' },
@@ -21,14 +22,10 @@ const ComingSoon: React.FC = () => {
     return () => robots.remove();
   }, []);
 
-  const [first, second] = APP_NAME.split(' ');
-
   return (
     <main className="flex min-h-screen flex-col bg-hero-gradient text-white">
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="text-2xl font-extrabold tracking-tight">
-          {first} <span className="text-accent">{second}</span>
-        </p>
+        <p className="text-2xl font-extrabold tracking-tight"><Wordmark /></p>
 
         <div className="my-10 w-full max-w-sm overflow-hidden rounded-2xl opacity-90" style={{ aspectRatio: '16 / 9' }}>
           <CarIllustration bodyType="SUV" label="" />

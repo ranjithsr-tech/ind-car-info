@@ -74,7 +74,7 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 ## Coming-soon gate
 
 - `main.tsx`: if `COMING_SOON` (build env `VITE_COMING_SOON=true`) and the visitor has no preview access, it renders `pages/ComingSoon` only; otherwise it dynamically imports `App` (so gated visitors don't download the app or data, ~58 kB gzip instead of ~111 kB).
-- `utils/previewAccess.ts`: `?show=true` stores `carvista_preview=1` in localStorage; `?show=false` removes it. Not security: code and data are public.
+- `utils/previewAccess.ts`: `?show=true` stores `carvista_preview=1` (keys keep the pre-rename prefix) in localStorage; `?show=false` removes it. Not security: code and data are public.
 - The coming-soon page adds `<meta name="robots" content="noindex, nofollow">`.
 - Launch: set `VITE_COMING_SOON` to `'false'` (or remove it) in the deploy workflow and push.
 

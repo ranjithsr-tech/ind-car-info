@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Car } from 'lucide-react';
-import { ROUTES, APP_TAGLINE } from '@/constants';
+import { ROUTES, APP_NAME, APP_TAGLINE } from '@/constants';
+import Wordmark from '@/components/common/Wordmark';
 
 interface FooterLink {
   label: string;
@@ -66,14 +67,12 @@ export default function Footer() {
             <Link
               to={ROUTES.HOME}
               className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
-              aria-label="CarVista India home"
+              aria-label={`${APP_NAME} home`}
             >
               <span className="flex items-center justify-center rounded-md bg-accent p-1.5 text-white">
                 <Car size={18} strokeWidth={2.5} />
               </span>
-              <span className="text-lg font-extrabold tracking-tight">
-                CarVista <span className="text-accent">India</span>
-              </span>
+              <Wordmark className="text-lg font-extrabold tracking-tight" />
             </Link>
 
             <p className="mt-3 text-sm font-medium text-slate-300">{APP_TAGLINE}</p>
@@ -109,7 +108,7 @@ export default function Footer() {
       <div className="border-t border-primary-800">
         <div className="mx-auto max-w-container px-4 sm:px-6 py-4 flex flex-col items-center gap-1 sm:flex-row sm:justify-between">
           <p className="text-xs text-slate-500">
-            © {CURRENT_YEAR} CarVista India. All rights reserved.
+            © {CURRENT_YEAR} {APP_NAME}. All rights reserved.
           </p>
           <p className="text-xs text-slate-600">
             Prices shown are ex-showroom where verified. Catalogue details are being verified against official sources.

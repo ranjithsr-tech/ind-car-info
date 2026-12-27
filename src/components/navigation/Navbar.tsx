@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Car, Heart, GitCompare, Search, Menu } from 'lucide-react';
 import { ROUTES, APP_NAME } from '@/constants';
+import Wordmark from '@/components/common/Wordmark';
 import { useCompareSelection } from '@/hooks/useCompareSelection';
 import MobileMenu from './MobileMenu';
 import SearchBar from './SearchBar';
@@ -40,7 +41,6 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  const [brand, india] = APP_NAME.split(' ');
 
   return (
     <>
@@ -57,10 +57,7 @@ export default function Navbar() {
               <span className="flex items-center justify-center rounded-md bg-accent p-1.5 text-white">
                 <Car size={18} strokeWidth={2.5} />
               </span>
-              <span className="text-xl font-extrabold leading-none tracking-tight text-text-primary">
-                {brand}
-                <span className="text-accent ml-0.5">{india ? ` ${india}` : ''}</span>
-              </span>
+              <Wordmark className="text-xl font-extrabold leading-none tracking-tight text-text-primary" />
             </Link>
 
             {/* ── Desktop nav ── */}

@@ -1,4 +1,4 @@
-# CarVista India (ind-car-info)
+# CarLoverz (ind-car-info)
 
 A frontend web app for discovering and comparing cars sold in India: browse a catalogue, filter by budget / body type / fuel / transmission / seating, compare up to four cars side by side, and get budget and family recommendations.
 

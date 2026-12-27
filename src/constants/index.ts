@@ -24,7 +24,9 @@ export const SORT_OPTIONS: readonly { value: SortOption; label: string }[] = [
   { value: 'seats-desc', label: 'Most seats' },
 ];
 
-export const APP_NAME = 'CarVista India';
+/** Brand name (domain carloverz.in). Wordmark renders BRAND_PARTS with the second part in the accent colour. */
+export const APP_NAME = 'CarLoverz';
+export const BRAND_PARTS = ['Car', 'Loverz'] as const;
 export const APP_TAGLINE = 'Discover & Compare Cars in India';
 
 export const ROUTES = {
@@ -48,6 +50,8 @@ export const CARS_PER_PAGE = 12;
 export const RECENT_VIEWS_LIMIT = 6;
 export const RECENT_SEARCHES_LIMIT = 5;
 
+// Keys keep the old "carvista_" prefix on purpose: renaming them would wipe
+// visitors' saved cars, compare list and preview access.
 export const LOCALSTORAGE_KEYS = {
   FAVOURITES: 'carvista_favourites',
   RECENT_VIEWS: 'carvista_recent_views',

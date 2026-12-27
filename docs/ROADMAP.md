@@ -5,7 +5,7 @@ Last updated after commit `4923a29`.
 ## Launch checklist
 
 - [ ] Real data in place (prices, specs, images) — see *Blocked on data*.
-- [ ] Decide final name: app says "CarVista India", domain is carloverz.in.
+- [x] Final name: **CarLoverz** (matches carloverz.in).
 - [ ] Set `VITE_COMING_SOON: 'false'` in `.github/workflows/deploy-pages.yml` and push.
 
 ## Next up (small, ready to do)
@@ -81,5 +81,6 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 | Temporary photos committed to `public/images/` via `image-overrides.json` | User wanted visuals now; override file keeps `cars.json` untouched and is easy to remove |
 | Photos only on the model they show; body-type SVG illustrations elsewhere | A Jeep photo on a Swift card would mislead users |
 | Brands without models omitted from the filter | Selecting them would always return 0 results |
+| Renamed CarVista India → CarLoverz; localStorage keys keep `carvista_` prefix | Name matches the domain; keeping keys avoids wiping saved cars/preview access |
 | Removed stock photos; illustrations everywhere | User plans AI-generated images; consistent placeholders until then |
 | Coming-soon gate via build flag + `?show=true` remembered in localStorage | Hide unfinished site from visitors while allowing previews; one-line launch switch |

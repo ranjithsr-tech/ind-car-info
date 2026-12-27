@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Home, Car, Building2, GitCompare, CalendarClock, Heart , Sparkles } from 'lucide-react';
 import { ROUTES } from '@/constants';
+import Wordmark from '@/components/common/Wordmark';
 
 interface Props {
   isOpen: boolean;
@@ -106,7 +107,7 @@ export default function MobileMenu({ isOpen, onClose }: Props) {
 
             {/* Footer tag */}
             <div className="border-t border-border px-5 py-4">
-              <p className="text-xs text-text-muted">CarVista <span className="text-accent">India</span></p>
+              <p className="text-xs text-text-muted"><Wordmark /></p>
             </div>
           </motion.aside>
         </>

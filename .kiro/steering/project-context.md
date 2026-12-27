@@ -2,7 +2,9 @@
 inclusion: always
 ---
 
-# Project context: CarVista India (ind-car-info)
+# Project context: CarLoverz (ind-car-info)
+
+Brand: **CarLoverz** (domain carloverz.in; formerly "CarVista India"). Name lives in `APP_NAME` / `BRAND_PARTS` (`src/constants`) and the `Wordmark` component; `index.html` has the static title. localStorage keys intentionally keep the `carvista_` prefix.
 
 Indian car discovery & comparison web app. React 18 + TypeScript (strict) + Vite 5 + Tailwind 3 + React Router 6 + Framer Motion + Lucide; tests with Vitest + RTL. Static JSON data, no backend (V1).
 
