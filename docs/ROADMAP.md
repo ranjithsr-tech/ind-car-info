@@ -55,7 +55,7 @@ The UI already reads these fields; adding them to JSON needs no code change (see
 - [ ] Safety: airbags, Bharat/Global NCAP with protocol, tested variant and source URL.
 - [ ] Feature lists (safety, infotainment, comfort, interior, exterior).
 - [ ] Editorial pros/cons, family-suitability reasons (scores only with a methodology).
-- [ ] Licensed image URLs and brand logos (manufacturer media or licensed provider; not CarWale/CarDekho).
+- [ ] Licensed image URLs and brand logos (manufacturer media or licensed provider; not copied from other car portals).
 - [ ] Upcoming launches in `upcoming-cars.json` with sources.
 - [ ] Current sale status per model (`marketStatus: "on-sale" | "discontinued"`).
 - [ ] Models for the 15 empty brands.

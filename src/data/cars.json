@@ -624,11 +624,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3995,
+        "width": 1735,
+        "height": 1525,
+        "wheelbase": 2450,
+        "groundClearance": 163
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -641,42 +641,98 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "VDA",
+      "sourceUrl": "https://marutisuzuki.scene7.com/is/content/maruti/DZire-brochure_pdf",
+      "verifiedAt": "2026-12-29"
     },
     "variants": [
       {
-        "id": "dzire-lxi",
+        "id": "dzire-lxi-mt",
         "name": "LXi",
         "fuel": "petrol",
         "transmission": "manual",
+        "powertrainId": "dzire-petrol-mt",
         "priceExShowroomINR": null
       },
       {
-        "id": "dzire-vxi",
+        "id": "dzire-vxi-mt",
         "name": "VXi",
         "fuel": "petrol",
         "transmission": "manual",
+        "powertrainId": "dzire-petrol-mt",
         "priceExShowroomINR": null
       },
       {
         "id": "dzire-vxi-amt",
-        "name": "VXi AMT",
+        "name": "VXi",
         "fuel": "petrol",
         "transmission": "amt",
+        "powertrainId": "dzire-petrol-amt",
         "priceExShowroomINR": null
       },
       {
-        "id": "dzire-zxi",
+        "id": "dzire-zxi-mt",
         "name": "ZXi",
         "fuel": "petrol",
         "transmission": "manual",
+        "powertrainId": "dzire-petrol-mt",
         "priceExShowroomINR": null
       },
       {
-        "id": "dzire-zxi-plus",
+        "id": "dzire-zxi-amt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "dzire-petrol-amt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-zxi-plus-mt",
         "name": "ZXi+",
         "fuel": "petrol",
         "transmission": "manual",
+        "powertrainId": "dzire-petrol-mt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-zxi-plus-amt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "dzire-petrol-amt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "dzire-cng-mt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-vxi-cng-amt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "dzire-cng-amt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-zxi-cng-mt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "dzire-cng-mt",
+        "priceExShowroomINR": null
+      },
+      {
+        "id": "dzire-zxi-cng-amt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "dzire-cng-amt",
         "priceExShowroomINR": null
       }
     ],
@@ -697,26 +753,95 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "brochure-verified",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
         "seatingCapacity",
         "fuelTypes",
-        "transmissionTypes"
+        "transmissionTypes",
+        "engine output",
+        "torque",
+        "mileage",
+        "dimensions",
+        "boot space",
+        "fuel tank",
+        "variant list",
+        "airbags"
       ],
       "unverifiedFields": [
         "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2026-12-29",
+      "note": "Extracted from the official brochure (page 5) and reviewed manually."
+    },
+    "powertrains": [
+      {
+        "id": "dzire-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 61,
+        "maxPowerPs": 82.93,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 37,
+        "claimedMileage": 25.15,
+        "realWorldMileage": null
+      },
+      {
+        "id": "dzire-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 61,
+        "maxPowerPs": 82.93,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 37,
+        "claimedMileage": 26.13,
+        "realWorldMileage": null
+      },
+      {
+        "id": "dzire-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 51.3,
+        "maxPowerPs": 69.75,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "cngTankWaterLitres": 55,
+        "claimedMileage": 35.63,
+        "realWorldMileage": null
+      },
+      {
+        "id": "dzire-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 51.3,
+        "maxPowerPs": 69.75,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "cngTankWaterLitres": 55,
+        "claimedMileage": 36.47,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {

@@ -32,13 +32,6 @@
     "type": "manufacturer"
   },
   {
-    "id": "cardekho-catalog",
-    "name": "CarDekho new car catalogue",
-    "url": "https://www.cardekho.com/newCars",
-    "type": "secondary-reference",
-    "notes": "Cross-check market coverage; do not copy editorial text or images."
-  },
-  {
     "id": "carwale-catalog",
     "name": "CarWale new cars",
     "url": "https://www.carwale.com/",

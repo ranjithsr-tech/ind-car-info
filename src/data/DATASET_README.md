@@ -14,7 +14,7 @@ This is a **starter catalogue**, not a complete, fully verified 2026 variant/spe
 The first five models with explicit variant records are Dzire, Creta, Nexon, XUV 3XO and Urban Cruiser Hyryder. Variant labels themselves should be checked against each current official brochure before publishing.
 
 ## Image handling
-Use direct HTTPS image asset URLs in `images.exteriorImageUrl`, `images.interiorImageUrl` and `images.galleryImageUrls`. A model-page URL is not an image URL and cannot be rendered in an `<img>` element. Prefer manufacturer media assets or properly licensed image providers. Do not hotlink images from CarWale/CarDekho.
+Use direct HTTPS image asset URLs in `images.exteriorImageUrl`, `images.interiorImageUrl` and `images.galleryImageUrls`. A model-page URL is not an image URL and cannot be rendered in an `<img>` element. Prefer manufacturer media assets or properly licensed image providers. Do not hotlink images from other car portals.
 
 ## Recommended frontend data access
 Create a repository layer such as `src/data/repositories/carRepository.ts` with methods:

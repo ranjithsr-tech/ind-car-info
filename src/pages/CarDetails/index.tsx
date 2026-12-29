@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Heart, GitCompare, Users, Fuel, Settings2, ExternalLink, ShieldCheck, ClipboardList } from 'lucide-react';
+import { Heart, GitCompare, Users, Fuel, Settings2, ShieldCheck } from 'lucide-react';
 import type { Car } from '@/types';
 import { carRepository } from '@/repositories/CarRepository';
 import { catalogueRepository } from '@/repositories/CatalogueRepository';
@@ -312,17 +312,6 @@ const CarDetailsPage: React.FC = () => {
               <QuickFact icon={<Settings2 className="h-3.5 w-3.5" />} label="Gearbox" value={car.transmissions.join(', ') || null} />
               <QuickFact icon={<Fuel className="h-3.5 w-3.5" />} label={efficiencyTitle} value={efficiency?.text ?? null} />
               <QuickFact icon={<ShieldCheck className="h-3.5 w-3.5" />} label="Airbags" value={car.safety?.airbags ? String(car.safety.airbags) : null} />
-            </div>
-
-            <div className="space-y-2 border-t border-gray-100 pt-4 text-sm">
-              {car.officialModelPageUrl && (
-                <a href={car.officialModelPageUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-medium text-primary-600 hover:underline">
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />Official {car.brandName} website
-                </a>
-              )}
-              <Link to={ROUTES.DATA_SOURCES} className="flex items-center gap-1.5 text-text-secondary hover:text-accent">
-                <ClipboardList className="h-4 w-4" aria-hidden="true" />How we source this data
-              </Link>
             </div>
           </div>
         </aside>

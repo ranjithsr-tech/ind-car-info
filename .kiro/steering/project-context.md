@@ -26,7 +26,7 @@ Live visitors see `pages/ComingSoon` (name + "Launching soon" only; never add pr
 - Unverified sale status must be labelled; never present such cars as on sale.
 - No safety/family scores without documented methodology + data.
 - Upcoming cars stay separate from the catalogue and carry Confirmed / Media report / Estimate labels.
-- Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No CarWale/CarDekho images. Self-hosted images go in `public/images/cars/` + `src/data/image-overrides.json` (currently empty).
+- Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No images from other car portals. Self-hosted images go in `public/images/cars/` + `src/data/image-overrides.json` (currently empty).
 - The current dataset has 0 verified prices/specs; 5 models with variants; 0 with photos (all body-type illustrations; final images planned as AI-generated, must be labelled "AI-generated image"); 15 brands with no models.
 
 ## Architecture rules
