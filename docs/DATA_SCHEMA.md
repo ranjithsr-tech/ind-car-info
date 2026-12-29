@@ -90,8 +90,11 @@ A model usually has several engine + gearbox combinations, each with its own pow
     "fuel": "petrol",                      // petrol | diesel | cng | electric | strong-hybrid
     "transmission": "manual",              // manual | imt | amt | automatic | cvt | ivt | dct
     "displacementCc": 1199, "configuration": "3-cylinder turbo",
-    "maxPower": 120,                       // bhp
+    "maxPowerKw": 88.2, "maxPowerPs": 120, // as the brochure states them; enter only what is published, never convert
     "maxTorque": 170,                      // Nm
+    "bootSpaceLitres": 382,                // differs by fuel (CNG tanks use boot space); falls back to specifications.bootSpaceLitres
+    "fuelTankLitres": 44,                  // petrol / diesel tank
+    "cngTankWaterLitres": null,            // CNG tank is quoted as water-filling capacity
     "claimedMileage": 17.4,                // manufacturer / ARAI. km/l, or km/kg when fuel is cng
     "realWorldMileage": null,              // never copy a claimed figure here
     "batteryKwh": null, "claimedRangeKm": null, "charging": { "ac": null, "dc": null },
@@ -104,10 +107,12 @@ A model usually has several engine + gearbox combinations, each with its own pow
 
 How the app uses it:
 - **Details page:** an "Engine & gearbox options" table (only columns with data); the selected variant's engine is highlighted.
-- **Compare:** each car has an engine picker. With no engine chosen, figures show as a range (e.g. "99–113 bhp"), are marked "(some engines)" when only part of the range is known, and are **not** ranked. Choosing a variant or an engine gives exact figures, which are ranked and used in the summary.
+- **Compare:** each car has an engine picker. With no engine chosen, figures show as a range (e.g. "99–113 kW"), are marked "(some engines)" when only part of the range is known, and are **not** ranked. Choosing a variant or an engine gives exact figures, which are ranked and used in the summary.
 - **Mileage units:** CNG is km/kg and shown in its own rows; it is never mixed with km/l.
 - **Fuel cost estimator:** needs one engine with verified mileage; petrol/diesel only for now.
-- The older model-level fields (`specifications.engine`, `claimedMileage`, `realWorldMileage`, `battery`) still work: if any is filled in and there are no `powertrains`, they are read as one engine (fuel and gearbox are assumed only when the model lists exactly one of each, and mileage is assumed km/l). Prefer `powertrains` for new data.
+- **Power** is stored and shown in kW and PS exactly as published (no brand uses bhp). Compare has separate "Max power (kW)" and "Max power (PS)" rows, so a PS-only car is never converted into kW.
+- **Boot space and tanks** belong to the engine, because fuel changes them. `specifications.bootSpaceLitres` / `fuelTankLitres` are only defaults for engines that don't give their own. Record how boot space was measured in `specifications.bootSpaceMethod` ("VDA", "ISO V215", ...); compare warns when cars use different methods.
+- The older model-level fields in `specifications` (`engine`, `claimedMileage`, `realWorldMileage`, `battery`) are **not read** any more: they don't say which engine or unit they mean. Enter engine data as `powertrains`.
 - A `powertrainId` that matches no powertrain is dropped. Zero or negative figures count as missing.
 
 ## Sourcing rules for new data
@@ -126,4 +131,4 @@ Currently empty. The Jeep Compass and Toyota Fortuner stock photos were removed;
 
 ## Units
 
-Prices: integer INR, ex-showroom. Dimensions: mm. Boot/fuel tank: litres. Power: bhp. Torque: Nm. Mileage: km/l (claimed and real-world kept separate). Range: km. Battery: kWh.
+Prices: integer INR, ex-showroom. Dimensions: mm. Boot/fuel tank: litres (CNG tank: water-filling litres). Power: kW and PS as published (no bhp, no conversion). Torque: Nm. Mileage: km/l (claimed and real-world kept separate). Range: km. Battery: kWh.

@@ -59,7 +59,7 @@ describe('mapCar', () => {
     const car = mapCar(rawCar('x', 'alpha', { price: { exShowroomMin: 0 } }), brandMap)!;
     expect(car.price.exShowroomMin).toBeNull();
     expect(car.powertrains).toEqual([]);
-    expect(car.specs.bootSpaceLitres).toBeNull();
+    expect(car.specs.bootSpaceMethod).toBeNull();
   });
 
   it('marks unverified sale status and derives slug from id', () => {

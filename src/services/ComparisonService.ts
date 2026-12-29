@@ -145,7 +145,7 @@ export class ComparisonServiceImpl {
       entries,
       rows,
       summary: this.generateComparisonSummary(entries),
-      limitations: this.buildLimitations(rows),
+      limitations: [...this.buildLimitations(rows), ...this.bootMethodNote(entries, rows)],
     };
   }
 
@@ -208,7 +208,9 @@ export class ComparisonServiceImpl {
       textRow('Engine', 'Engine & gearbox', entries.map(enginesText)),
       metricRow('Engine', 'Displacement', metrics(p => p.displacementCc, r => formatRange(r, 'cc')), 'none'),
       textRow('Engine', 'Configuration', entries.map(configurationText)),
-      metricRow('Engine', 'Max power', metrics(p => p.maxPowerBhp, r => formatRange(r, 'bhp')), 'higher'),
+      // Brochures publish kW and/or PS (never bhp); each unit gets its own row, with no conversion.
+      metricRow('Engine', 'Max power (kW)', metrics(p => p.maxPowerKw, r => formatRange(r, 'kW')), 'higher'),
+      metricRow('Engine', 'Max power (PS)', metrics(p => p.maxPowerPs, r => formatRange(r, 'PS')), 'higher'),
       metricRow('Engine', 'Max torque', metrics(p => p.maxTorqueNm, r => formatRange(r, 'Nm')), 'higher'),
 
       metricRow('Efficiency', 'Claimed mileage', metrics(p => p.claimedMileage, r => `${formatRange(r, 'km/l')} (claimed)`, isLiquid), 'higher'),
@@ -223,8 +225,11 @@ export class ComparisonServiceImpl {
       numericRow('Dimensions', 'Height', c.map(car => car.specs.dimensions.heightMm), mm, 'none'),
       numericRow('Dimensions', 'Wheelbase', c.map(car => car.specs.dimensions.wheelbaseMm), mm, 'higher'),
       numericRow('Dimensions', 'Ground clearance', c.map(car => car.specs.dimensions.groundClearanceMm), mm, 'higher'),
-      numericRow('Dimensions', 'Boot space', c.map(car => car.specs.bootSpaceLitres), v => withUnit(v, 'L'), 'higher'),
-      numericRow('Dimensions', 'Fuel tank', c.map(car => car.specs.fuelTankLitres), v => withUnit(v, 'L'), 'none'),
+
+      // Capacity differs by fuel (CNG tanks use boot space), so it follows the chosen engine.
+      metricRow('Capacity', 'Boot space', metrics(p => p.bootSpaceLitres, r => formatRange(r, 'L')), 'higher'),
+      metricRow('Capacity', 'Fuel tank', metrics(p => p.fuelTankLitres, r => formatRange(r, 'L')), 'none'),
+      metricRow('Capacity', 'CNG tank (water capacity)', metrics(p => p.cngTankWaterLitres, r => formatRange(r, 'L')), 'none'),
 
       numericRow('Safety', 'Airbags', c.map(car => car.safety?.airbags ?? null), v => withUnit(v, 'airbags'), 'higher'),
       textRow('Safety', 'Crash test (adult)', c.map(car => {
@@ -264,8 +269,8 @@ export class ComparisonServiceImpl {
     leader(exact(p => p.claimedMileage, isLiquid), 'higher', (e, v) => `${name(e)} has the highest claimed mileage at ${v} km/l.`);
     leader(exact(p => p.claimedMileage, isCng), 'higher', (e, v) => `${name(e)} has the highest claimed CNG mileage at ${v} km/kg.`);
     leader(exact(p => p.claimedRangeKm), 'higher', (e, v) => `${name(e)} has the longest claimed range at ${v} km.`);
-    leader(exact(p => p.maxPowerBhp), 'higher', (e, v) => `${name(e)} makes the most power at ${v} bhp.`);
-    leader(e => e.car.specs.bootSpaceLitres, 'higher', (e, v) => `${name(e)} has the largest boot at ${v} litres.`);
+    leader(exact(p => p.maxPowerKw), 'higher', (e, v) => `${name(e)} makes the most power at ${v} kW.`);
+    leader(exact(p => p.bootSpaceLitres), 'higher', (e, v) => `${name(e)} has the largest boot at ${v} litres.`);
     leader(e => e.car.specs.dimensions.groundClearanceMm, 'higher', (e, v) => `${name(e)} has the most ground clearance at ${v} mm.`);
 
     // Seating (verified catalogue field)
@@ -290,6 +295,14 @@ export class ComparisonServiceImpl {
     }
 
     return out;
+  }
+
+  /** Boot space is measured by different standards (VDA, ISO V215, ...); warn when they are mixed. */
+  private bootMethodNote(entries: ComparisonEntry[], rows: ComparisonRow[]): string[] {
+    const boot = rows.find(r => r.label === 'Boot space');
+    const methods = [...new Set(entries.map(e => e.car.specs.bootSpaceMethod).filter((m): m is string => m !== null))];
+    if (!boot || boot.allMissing || methods.length < 2) return [];
+    return [`Boot space is measured by different methods (${methods.join(', ')}), so these figures are not directly comparable.`];
   }
 
   private buildLimitations(rows: ComparisonRow[]): string[] {

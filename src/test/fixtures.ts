@@ -55,14 +55,14 @@ export function rawCar(id: string, brandId: string, o: DeepPartial<RawCar> & { p
 export const rawCars: RawCar[] = [
   rawCar('city', 'alpha', {
     price: { exShowroomMin: 600000, exShowroomMax: 900000, priceLastVerified: '2026-12-01' },
-    specifications: { claimedMileage: 22, bootSpaceLitres: 300, engine: { maxPower: 80 } } as RawCar['specifications'],
+    powertrains: [{ id: 'city-p', fuel: 'petrol', transmission: 'manual', maxPowerKw: 80, claimedMileage: 22, bootSpaceLitres: 300 }],
     transmissionTypes: ['manual', 'amt'],
     fuelTypes: ['petrol', 'cng'],
   }),
   rawCar('cruiser', 'alpha', {
     bodyType: 'midsize-suv', seatingCapacity: 7,
     price: { exShowroomMin: 1500000, exShowroomMax: 2200000 },
-    specifications: { claimedMileage: 15, bootSpaceLitres: 450, engine: { maxPower: 150 } } as RawCar['specifications'],
+    powertrains: [{ id: 'cruiser-d', fuel: 'diesel', transmission: 'automatic', maxPowerKw: 150, claimedMileage: 15, bootSpaceLitres: 450 }],
     fuelTypes: ['diesel'], transmissionTypes: ['automatic'],
     variants: [
       { id: 'cruiser-base', name: 'Base', fuel: 'diesel', transmission: 'automatic', priceExShowroomINR: 1500000 },
@@ -71,7 +71,7 @@ export const rawCars: RawCar[] = [
   }),
   rawCar('volt', 'beta', {
     bodyType: 'electric-suv', fuelTypes: ['electric'], transmissionTypes: ['automatic'],
-    specifications: { battery: { capacityKwh: 40, claimedRangeKm: 450, charging: { ac: '7.2 kW', dc: '50 kW' } } } as RawCar['specifications'],
+    powertrains: [{ id: 'volt-e', fuel: 'electric', transmission: 'automatic', batteryKwh: 40, claimedRangeKm: 450, charging: { ac: '7.2 kW', dc: '50 kW' } }],
   }),
   rawCar('ghost', 'unknown-brand'),
   rawCar('odd', 'alpha', { bodyType: 'hovercraft' }),

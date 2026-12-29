@@ -8,7 +8,8 @@ Source: official brochures + official price list (facts only, never copied wordi
 
 - [x] Per-engine schema (`powertrains`, variant `powertrainId`): types, mapper, details table, compare engine picker, tests.
 - [x] Brochure scan (`tools/pipeline/scan.mjs`): 25 brochures (Maruti, Tata, Mahindra, Hyundai) inventoried; findings in `docs/DATA_PIPELINE.md`.
-- [ ] **Schema changes confirmed by the scan:** power as kW + PS (no brand uses bhp), boot space and tank per fuel with the measuring method, variants as trim x gearbox x fuel, per-variant feature states, bi-fuel petrol/CNG-mode figures.
+- [x] **Schema changes confirmed by the scan, part 1:** power as kW + PS (no brand uses bhp), boot space and tank per engine, boot-space measuring method with a compare warning, model-level legacy engine fields no longer read.
+- [ ] **Schema changes, part 2:** per-variant feature states (with the catalogue below), variants entered as trim x gearbox x fuel (no schema change needed, a data convention), bi-fuel petrol-mode figures (decide whether needed).
 - [ ] **Feature catalogue** (`src/data/feature-catalogue.json`) and compare labels Yes / Not fitted / Not listed (see `DATA_PIPELINE.md`).
 - [ ] **Vision approach** on the pilot models (Dzire, Nexon, XUV 3XO) and the localhost review page.
 - [ ] After approaches are compared: delete rejected approach code (see cleanup rule in `DATA_PIPELINE.md`).

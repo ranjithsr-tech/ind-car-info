@@ -45,8 +45,14 @@ export function hasIce(car: Car): boolean {
 
 /** True when an engine option has at least one verified figure (not just a fuel and gearbox). */
 export function hasPowertrainFigures(p: Powertrain): boolean {
-  return [p.displacementCc, p.maxPowerBhp, p.maxTorqueNm, p.claimedMileage, p.realWorldMileage,
-    p.claimedRangeKm, p.batteryKwh, p.acCharging, p.dcCharging].some(v => v !== null);
+  return [p.displacementCc, p.maxPowerKw, p.maxPowerPs, p.maxTorqueNm, p.claimedMileage, p.realWorldMileage,
+    p.claimedRangeKm, p.batteryKwh, p.acCharging, p.dcCharging, p.bootSpaceLitres, p.fuelTankLitres, p.cngTankWaterLitres]
+    .some(v => v !== null);
+}
+
+/** Smallest and largest boot space across the car's engines (it differs by fuel). */
+export function bootSpaceRange(car: Car): NumberRange | null {
+  return metricRange(car.powertrains, p => p.bootSpaceLitres);
 }
 
 export function getCarUrl(car: Pick<Car, 'brandSlug' | 'slug'>): string {

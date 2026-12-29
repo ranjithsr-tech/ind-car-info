@@ -11,7 +11,7 @@
 import type { BodyType, Car, RecommendationCollection } from '@/types';
 import { carRepository, type ICarRepository } from '@/repositories/CarRepository';
 import { catalogueRepository, type ICatalogueRepository } from '@/repositories/CatalogueRepository';
-import { claimedEfficiency, getMinPrice, getFullModelName, hasTransmissionGroup } from '@/utils/carHelpers';
+import { bootSpaceRange, claimedEfficiency, formatRange, getMinPrice, getFullModelName, hasTransmissionGroup } from '@/utils/carHelpers';
 import { formatPrice } from '@/utils/format';
 
 export interface RecommendedCar {
@@ -49,7 +49,8 @@ export function factualReasons(car: Car): string[] {
   const n = car.safety?.ncap;
   if (n && n.adultRating !== null) r.push(`${n.adultRating}/5 adult rating (${n.agency})`);
   if (car.safety?.airbags) r.push(`${car.safety.airbags} airbags`);
-  if (car.specs.bootSpaceLitres !== null) r.push(`${car.specs.bootSpaceLitres} L boot`);
+  const boot = bootSpaceRange(car);
+  if (boot) r.push(`${formatRange(boot, 'L')} boot`);
   const eff = claimedEfficiency(car);
   if (eff) r.push(eff.kind === 'range' ? `${eff.text} claimed range` : `${eff.text} claimed`);
   return r;
@@ -63,7 +64,7 @@ export function orderByVerifiedPracticality(cars: Car[]): Car[] {
   return [...cars].sort((a, b) =>
     nullsLastDesc(a.safety?.ncap?.adultRating ?? null, b.safety?.ncap?.adultRating ?? null) ||
     nullsLastDesc(a.safety?.airbags ?? null, b.safety?.airbags ?? null) ||
-    nullsLastDesc(a.specs.bootSpaceLitres, b.specs.bootSpaceLitres) ||
+    nullsLastDesc(bootSpaceRange(a)?.max ?? null, bootSpaceRange(b)?.max ?? null) ||
     getFullModelName(a).localeCompare(getFullModelName(b)),
   );
 }

@@ -74,8 +74,16 @@ export interface Powertrain extends Verification {
   transmission: TransmissionType | null;
   displacementCc: number | null;
   configuration: string | null;
-  maxPowerBhp: number | null;
+  /** Power as published: brochures give kW and/or PS (never bhp). No conversion between them. */
+  maxPowerKw: number | null;
+  maxPowerPs: number | null;
   maxTorqueNm: number | null;
+  /** Boot space and tank differ by fuel (CNG tanks use boot space), so they live here. */
+  bootSpaceLitres: number | null;
+  /** Petrol or diesel tank. */
+  fuelTankLitres: number | null;
+  /** CNG tank, quoted as water-filling capacity rather than fuel litres. */
+  cngTankWaterLitres: number | null;
   /** Manufacturer / ARAI claimed figure in `mileageUnit`. Kept separate from real-world. */
   claimedMileage: number | null;
   realWorldMileage: number | null;
@@ -89,8 +97,8 @@ export interface Powertrain extends Verification {
 /** Model-level specifications shared by every engine and variant. */
 export interface Specifications extends Verification {
   dimensions: DimensionSpec;
-  bootSpaceLitres: number | null;
-  fuelTankLitres: number | null;
+  /** How boot space was measured (e.g. "VDA", "ISO V215"). Methods differ between brands. */
+  bootSpaceMethod: string | null;
 }
 
 export interface Variant {

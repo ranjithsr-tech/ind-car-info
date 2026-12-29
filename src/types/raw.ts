@@ -34,12 +34,14 @@ export interface RawPrice extends RawSourceRef {
 }
 
 export interface RawSpecifications extends RawSourceRef {
+  /**
+   * The starter dataset's model-level engine, mileage and battery fields are NOT read: they
+   * don't say which unit or engine they refer to. Use `powertrains` on the car instead.
+   */
   engine: {
     displacementCc: number | null;
     configuration: string | null;
-    /** bhp */
     maxPower: number | null;
-    /** Nm */
     maxTorque: number | null;
   };
   dimensionsMm: {
@@ -49,8 +51,11 @@ export interface RawSpecifications extends RawSourceRef {
     wheelbase: number | null;
     groundClearance: number | null;
   };
+  /** Default for every powertrain that doesn't give its own value. */
   bootSpaceLitres: number | null;
   fuelTankLitres: number | null;
+  /** "VDA", "ISO V215", ... as stated in the brochure footnote. */
+  bootSpaceMethod?: string | null;
   /** km/l (petrol/diesel/hybrid) */
   claimedMileage: number | null;
   /** km/l */
@@ -64,8 +69,7 @@ export interface RawSpecifications extends RawSourceRef {
 
 /**
  * One engine + gearbox combination (a row of a manufacturer's specification table).
- * Optional in the dataset: the starter data only has the model-level fields in
- * `specifications`, which the mapper treats as a single powertrain when filled in.
+ * Not in the starter dataset; added as data is entered.
  */
 export interface RawPowertrain extends RawSourceRef {
   id: string;
@@ -75,10 +79,17 @@ export interface RawPowertrain extends RawSourceRef {
   transmission: string | null;
   displacementCc?: number | null;
   configuration?: string | null;
-  /** bhp */
-  maxPower?: number | null;
+  /** As published: kW and/or PS. Enter only what the brochure states; no conversion. */
+  maxPowerKw?: number | null;
+  maxPowerPs?: number | null;
   /** Nm */
   maxTorque?: number | null;
+  /** Litres. Own value, else the model-level default in `specifications`. */
+  bootSpaceLitres?: number | null;
+  /** Petrol or diesel tank, litres. */
+  fuelTankLitres?: number | null;
+  /** CNG tank, water-filling capacity in litres. */
+  cngTankWaterLitres?: number | null;
   /** km/l, or km/kg for CNG. */
   claimedMileage?: number | null;
   realWorldMileage?: number | null;

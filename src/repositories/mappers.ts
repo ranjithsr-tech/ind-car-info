@@ -182,7 +182,13 @@ export function buildPowertrainLabel(p: {
   return [engine, p.transmission].filter(Boolean).join(' · ') || 'Engine details';
 }
 
-export function mapPowertrain(raw: RawPowertrain): Powertrain | null {
+/** Model-level fallbacks for values an engine doesn't give itself. */
+interface PowertrainDefaults {
+  bootSpaceLitres: number | null;
+  fuelTankLitres: number | null;
+}
+
+export function mapPowertrain(raw: RawPowertrain, defaults?: PowertrainDefaults): Powertrain | null {
   const id = str(raw.id);
   if (!id) return null;
   const fuel = mapFuel(raw.fuel);
@@ -198,8 +204,12 @@ export function mapPowertrain(raw: RawPowertrain): Powertrain | null {
     label: buildPowertrainLabel({ name: str(raw.name), ...fields }),
     ...fields,
     configuration: str(raw.configuration),
-    maxPowerBhp: posNum(raw.maxPower),
+    maxPowerKw: posNum(raw.maxPowerKw),
+    maxPowerPs: posNum(raw.maxPowerPs),
     maxTorqueNm: posNum(raw.maxTorque),
+    bootSpaceLitres: posNum(raw.bootSpaceLitres) ?? defaults?.bootSpaceLitres ?? null,
+    fuelTankLitres: posNum(raw.fuelTankLitres) ?? defaults?.fuelTankLitres ?? null,
+    cngTankWaterLitres: posNum(raw.cngTankWaterLitres),
     claimedMileage: posNum(raw.claimedMileage),
     realWorldMileage: posNum(raw.realWorldMileage),
     mileageUnit: fuel === 'CNG' ? 'km/kg' : 'km/l',
@@ -211,48 +221,13 @@ export function mapPowertrain(raw: RawPowertrain): Powertrain | null {
   };
 }
 
-function hasPowertrainData(p: Powertrain): boolean {
-  return [p.displacementCc, p.configuration, p.maxPowerBhp, p.maxTorqueNm, p.claimedMileage, p.realWorldMileage,
-    p.batteryKwh, p.claimedRangeKm, p.acCharging, p.dcCharging].some(v => v !== null);
-}
-
-/**
- * The starter dataset keeps engine, mileage and battery at model level. If any of those is
- * filled in, treat it as one powertrain so older data keeps working. Fuel and gearbox are
- * only assumed when the model lists exactly one of each.
- */
-function legacyPowertrain(raw: RawCar): Powertrain | null {
-  const s = raw.specifications;
-  const only = (list: string[] | undefined) => (list && new Set(list).size === 1 ? list[0] : null);
-  const p = mapPowertrain({
-    id: `${raw.id}-model-level`,
-    fuel: only(raw.fuelTypes),
-    transmission: only(raw.transmissionTypes),
-    displacementCc: s.engine?.displacementCc,
-    configuration: s.engine?.configuration,
-    maxPower: s.engine?.maxPower,
-    maxTorque: s.engine?.maxTorque,
-    claimedMileage: s.claimedMileage,
-    realWorldMileage: s.realWorldMileage,
-    batteryKwh: s.battery?.capacityKwh,
-    claimedRangeKm: s.battery?.claimedRangeKm,
-    charging: s.battery?.charging,
-    sourceUrl: s.sourceUrl,
-    verifiedAt: s.verifiedAt,
-  });
-  return p && hasPowertrainData(p) ? p : null;
-}
-
 function mapPowertrains(raw: RawCar): Powertrain[] {
-  const explicit = (raw.powertrains ?? [])
-    .map(p => mapPowertrain(p))
+  const defaults = { bootSpaceLitres: posNum(raw.specifications.bootSpaceLitres), fuelTankLitres: posNum(raw.specifications.fuelTankLitres) };
+  return (raw.powertrains ?? [])
+    .map(p => mapPowertrain(p, defaults))
     .filter((p): p is Powertrain => p !== null)
     .filter((p, i, all) => all.findIndex(q => q.id === p.id) === i);
-  if (explicit.length > 0) return explicit;
-  const legacy = legacyPowertrain(raw);
-  return legacy ? [legacy] : [];
 }
-
 function mapVariant(raw: RawVariant, powertrainIds: Set<string>): Variant | null {
   const name = str(raw.name);
   if (!name) return null; // placeholder "variant-data-pending" records
@@ -361,8 +336,7 @@ export function mapCar(raw: RawCar, brands: Map<string, Brand>): Car | null {
         wheelbaseMm: posNum(s.dimensionsMm.wheelbase),
         groundClearanceMm: posNum(s.dimensionsMm.groundClearance),
       },
-      bootSpaceLitres: posNum(s.bootSpaceLitres),
-      fuelTankLitres: posNum(s.fuelTankLitres),
+      bootSpaceMethod: str(s.bootSpaceMethod),
       sourceUrl: httpsUrl(s.sourceUrl),
       verifiedAt: str(s.verifiedAt),
     },

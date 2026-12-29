@@ -27,6 +27,14 @@ export function formatMileage(kmpl: number | null, kind: 'claimed' | 'real-world
   return kind === 'claimed' ? `${kmpl} km/l (claimed)` : `~${kmpl} km/l (real-world)`;
 }
 
+/** Power as published: "88.2 kW (120 PS)", "88.2 kW" or "120 PS". Null when neither is known. No bhp conversion. */
+export function formatPower(kw: number | null, ps: number | null): string | null {
+  if (kw !== null && ps !== null) return `${kw} kW (${ps} PS)`;
+  if (kw !== null) return `${kw} kW`;
+  if (ps !== null) return `${ps} PS`;
+  return null;
+}
+
 export function textOrNA(v: string | null | undefined): string {
   return v && v.trim() ? v : NOT_AVAILABLE;
 }

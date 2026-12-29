@@ -19,7 +19,7 @@ import ProsConsList from '@/components/car/ProsConsList';
 import SimilarCarsRow from '@/components/car/SimilarCarsRow';
 import FuelBadge from '@/components/car/FuelBadge';
 import {
-  claimedEfficiency, getMinPrice, getMaxPrice, getFullModelName, getBrandUrl, isElectric, gearboxLabel,
+  bootSpaceRange, claimedEfficiency, formatRange, getMinPrice, getMaxPrice, getFullModelName, getBrandUrl, isElectric, gearboxLabel,
   hasPowertrainFigures, resolvePowertrain,
 } from '@/utils/carHelpers';
 import { formatPrice, formatPriceRange, formatDate, NOT_AVAILABLE } from '@/utils/format';
@@ -34,15 +34,13 @@ function specSections(car: Car): { title: string; rows: SpecRows }[] {
   const d = s.dimensions;
   return [
     {
-      title: 'Dimensions & capacity',
+      title: 'Dimensions',
       rows: [
         { label: 'Length', value: d.lengthMm, unit: 'mm' },
         { label: 'Width', value: d.widthMm, unit: 'mm' },
         { label: 'Height', value: d.heightMm, unit: 'mm' },
         { label: 'Wheelbase', value: d.wheelbaseMm, unit: 'mm' },
         { label: 'Ground clearance', value: d.groundClearanceMm, unit: 'mm' },
-        { label: 'Boot space', value: s.bootSpaceLitres, unit: 'L' },
-        { label: 'Fuel tank', value: s.fuelTankLitres, unit: 'L' },
       ],
     },
   ];
@@ -126,7 +124,7 @@ const CarDetailsPage: React.FC = () => {
       label: 'Specifications',
       content: (
         <div className="space-y-6">
-          <PowertrainTable powertrains={car.powertrains} selectedId={selectedPowertrain?.id ?? null} />
+          <PowertrainTable powertrains={car.powertrains} selectedId={selectedPowertrain?.id ?? null} bootMethod={car.specs.bootSpaceMethod} />
           {filledSections.map(s => <SpecTable key={s.title} title={s.title} specs={s.rows} />)}
           {pendingSections.length > 0 && (
             <DataNotice title="Awaiting verification" tone="info">
@@ -213,7 +211,7 @@ const CarDetailsPage: React.FC = () => {
           <ul className="space-y-1.5">
             <li><strong>Seating:</strong> {car.seatingCapacity !== null ? `${car.seatingCapacity} seats` : NOT_AVAILABLE}</li>
             <li><strong>Body type:</strong> {car.segmentLabel}</li>
-            <li><strong>Boot space:</strong> {car.specs.bootSpaceLitres !== null ? `${car.specs.bootSpaceLitres} L` : NOT_AVAILABLE}</li>
+            <li><strong>Boot space:</strong> {formatRange(bootSpaceRange(car), 'L')}</li>
             <li><strong>Automatic option:</strong> {gearboxLabel(car)?.includes('Auto') ? 'Yes' : gearboxLabel(car) ? 'No' : NOT_AVAILABLE}</li>
           </ul>
           {fs.score !== null && fs.methodology && (

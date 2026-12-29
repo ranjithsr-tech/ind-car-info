@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { formatPrice, formatPriceRange, formatMileage, withUnit, textOrNA, NOT_AVAILABLE, PRICE_NOT_VERIFIED } from '@/utils/format';
+import { formatPrice, formatPriceRange, formatMileage, formatPower, withUnit, textOrNA, NOT_AVAILABLE, PRICE_NOT_VERIFIED } from '@/utils/format';
 import { parseFilterParams, serializeFilterParams } from '@/utils/filterParams';
 import { DEFAULT_FILTERS } from '@/hooks/useCarFilters';
 import { createIdStore } from '@/hooks/persistentIdStore';
@@ -64,5 +64,14 @@ describe('persistent id store', () => {
   it('survives corrupt storage', () => {
     localStorage.setItem('k3', '{not json');
     expect(createIdStore('k3', () => true).get()).toEqual([]);
+  });
+});
+
+describe('power formatting', () => {
+  it('shows kW and PS as published and never converts', () => {
+    expect(formatPower(88.2, 120)).toBe('88.2 kW (120 PS)');
+    expect(formatPower(88.2, null)).toBe('88.2 kW');
+    expect(formatPower(null, 120)).toBe('120 PS');
+    expect(formatPower(null, null)).toBeNull();
   });
 });

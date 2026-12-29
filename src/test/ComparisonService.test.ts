@@ -15,13 +15,13 @@ describe('ComparisonService', () => {
   it('highlights the best value only when at least two cars have data', () => {
     const c = svc.compareCars(['alpha-city', 'alpha-cruiser', 'beta-volt']);
     expect(row(c, 'Ex-showroom price').bestIndex).toBe(0);          // cheaper
-    expect(row(c, 'Max power').bestIndex).toBe(1);                  // more power
+    expect(row(c, 'Max power (kW)').bestIndex).toBe(1);                  // more power
     expect(row(c, 'Claimed range').bestIndex).toBe(-1);             // only one car has range
   });
 
   it('shows Not Available for missing values and flags all-missing rows', () => {
     const c = svc.compareCars(['alpha-city', 'beta-volt']);
-    expect(row(c, 'Max power').values).toEqual(['80 bhp', NOT_AVAILABLE]);
+    expect(row(c, 'Max power (kW)').values).toEqual(['80 kW', NOT_AVAILABLE]);
     expect(row(c, 'Wheelbase').allMissing).toBe(true);
     expect(row(c, 'Wheelbase').values).toEqual([NOT_AVAILABLE, NOT_AVAILABLE]);
   });

@@ -2,7 +2,9 @@
 
 Turns official brochures into reviewed, structured facts for `src/data/*.json`. Dev-only: nothing here ships with the website.
 
-**Status:** step 1 (scan) is built. Extraction, validation and the localhost review page are next. See `docs/ROADMAP.md`.
+**Status:** step 1 (scan) is built. The engine, power (kW/PS) and boot/tank schema is done. The feature catalogue, extraction (page images), validation and the localhost review page are next. See `docs/ROADMAP.md`.
+
+**Decided with the user:** feature states Yes / Not fitted / Not listed (for now); power shown as kW with PS where published, no bhp conversion (for now). The Hyundai brochures are only samples; more models and brands will be added later.
 
 ## Rules
 

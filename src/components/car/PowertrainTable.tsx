@@ -1,12 +1,14 @@
 import React from 'react';
 import type { Powertrain } from '@/types';
-import { NOT_AVAILABLE, formatDate } from '@/utils/format';
+import { NOT_AVAILABLE, formatDate, formatPower } from '@/utils/format';
 import { hasPowertrainFigures } from '@/utils/carHelpers';
 
 interface Props {
   powertrains: Powertrain[];
   /** Highlighted row, e.g. the engine of the selected variant. */
   selectedId?: string | null;
+  /** How boot space was measured; shown under the table when boot figures are listed. */
+  bootMethod?: string | null;
 }
 
 interface Column {
@@ -17,7 +19,7 @@ interface Column {
 }
 
 const COLUMNS: Column[] = [
-  { key: 'power', header: 'Power', cell: p => (p.maxPowerBhp !== null ? `${p.maxPowerBhp} bhp` : null) },
+  { key: 'power', header: 'Power', cell: p => formatPower(p.maxPowerKw, p.maxPowerPs) },
   { key: 'torque', header: 'Torque', cell: p => (p.maxTorqueNm !== null ? `${p.maxTorqueNm} Nm` : null) },
   {
     key: 'claimed', header: 'Claimed mileage', tip: 'Manufacturer / ARAI test figure',
@@ -36,13 +38,19 @@ const COLUMNS: Column[] = [
       return parts.length ? parts.join(', ') : null;
     },
   },
+  { key: 'boot', header: 'Boot space', cell: p => (p.bootSpaceLitres !== null ? `${p.bootSpaceLitres} L` : null) },
+  { key: 'tank', header: 'Fuel tank', cell: p => (p.fuelTankLitres !== null ? `${p.fuelTankLitres} L` : null) },
+  {
+    key: 'cng-tank', header: 'CNG tank', tip: 'Water-filling capacity, not litres of fuel',
+    cell: p => (p.cngTankWaterLitres !== null ? `${p.cngTankWaterLitres} L (water)` : null),
+  },
 ];
 
 /**
  * Engine and gearbox options with their own figures. Only columns that have data are shown,
  * and an option with no verified figures is left out. Renders nothing if there is nothing to show.
  */
-const PowertrainTable: React.FC<Props> = ({ powertrains, selectedId = null }) => {
+const PowertrainTable: React.FC<Props> = ({ powertrains, selectedId = null, bootMethod = null }) => {
   const rows = powertrains.filter(hasPowertrainFigures);
   if (rows.length === 0) return null;
   const columns = COLUMNS.filter(c => rows.some(p => c.cell(p) !== null));
@@ -86,6 +94,9 @@ const PowertrainTable: React.FC<Props> = ({ powertrains, selectedId = null }) =>
           </tbody>
         </table>
       </div>
+      {bootMethod && columns.some(c => c.key === 'boot') && (
+        <p className="mt-2 text-xs text-text-muted">Boot space measured by {bootMethod}. Methods differ between brands, so compare across brands with care.</p>
+      )}
       {(verifiedAt || source) && (
         <p className="mt-2 text-xs text-text-muted">
           {verifiedAt && <>Verified {formatDate(verifiedAt)}</>}
