@@ -20,6 +20,7 @@ Live visitors see `pages/ComingSoon`; `?show=true` grants remembered preview acc
 
 ## Non-negotiable data rules
 
+- Data entry: facts only (numbers, short feature names) from official sources. Never copy brochure/website wording or photos; keep source PDFs out of the repo; every changing fact gets `sourceUrl` + `verifiedAt`. Engine figures go in `powertrains` (one entry per engine + gearbox; CNG mileage is km/kg). See `docs/DATA_SCHEMA.md`.
 - Never invent or guess prices, specs, ratings, launch dates or images. Missing = `null` = "Not Available" / "Price not verified". Never show as 0.
 - Keep claimed vs real-world mileage, ex-showroom vs on-road price, model vs variant data separate.
 - Unverified sale status must be labelled; never present such cars as on sale.

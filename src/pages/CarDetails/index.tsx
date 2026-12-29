@@ -18,8 +18,12 @@ import VariantSelector from '@/components/car/VariantSelector';
 import ProsConsList from '@/components/car/ProsConsList';
 import SimilarCarsRow from '@/components/car/SimilarCarsRow';
 import FuelBadge from '@/components/car/FuelBadge';
-import { getMinPrice, getMaxPrice, getFullModelName, getBrandUrl, isElectric, gearboxLabel } from '@/utils/carHelpers';
-import { formatPrice, formatPriceRange, formatMileage, formatDate, NOT_AVAILABLE } from '@/utils/format';
+import {
+  claimedEfficiency, getMinPrice, getMaxPrice, getFullModelName, getBrandUrl, isElectric, gearboxLabel,
+  hasPowertrainFigures, resolvePowertrain,
+} from '@/utils/carHelpers';
+import { formatPrice, formatPriceRange, formatDate, NOT_AVAILABLE } from '@/utils/format';
+import PowertrainTable from '@/components/car/PowertrainTable';
 import { humanise } from '@/services/RecommendationService';
 import { ROUTES } from '@/constants';
 
@@ -29,26 +33,6 @@ function specSections(car: Car): { title: string; rows: SpecRows }[] {
   const s = car.specs;
   const d = s.dimensions;
   return [
-    {
-      title: 'Engine & performance',
-      rows: [
-        { label: 'Displacement', value: s.engine.displacementCc, unit: 'cc' },
-        { label: 'Configuration', value: s.engine.configuration },
-        { label: 'Max power', value: s.engine.maxPowerBhp, unit: 'bhp' },
-        { label: 'Max torque', value: s.engine.maxTorqueNm, unit: 'Nm' },
-      ],
-    },
-    {
-      title: 'Mileage & range',
-      rows: [
-        { label: 'Claimed mileage', value: s.claimedMileageKmpl !== null ? formatMileage(s.claimedMileageKmpl, 'claimed') : null, tooltip: 'Manufacturer / ARAI test figure' },
-        { label: 'Real-world mileage', value: s.realWorldMileageKmpl !== null ? formatMileage(s.realWorldMileageKmpl, 'real-world') : null, tooltip: 'Typical figure in mixed driving; varies with conditions' },
-        { label: 'Battery capacity', value: s.battery.capacityKwh, unit: 'kWh' },
-        { label: 'Claimed range', value: s.battery.claimedRangeKm, unit: 'km' },
-        { label: 'AC charging', value: s.battery.acCharging },
-        { label: 'DC fast charging', value: s.battery.dcCharging },
-      ],
-    },
     {
       title: 'Dimensions & capacity',
       rows: [
@@ -119,7 +103,14 @@ const CarDetailsPage: React.FC = () => {
   const minPrice = getMinPrice(car);
   const sections = specSections(car);
   const filledSections = sections.filter(s => s.rows.some(r => r.value !== null));
-  const pendingSections = sections.filter(s => !s.rows.some(r => r.value !== null)).map(s => s.title);
+  const pendingSections = [
+    ...(car.powertrains.some(hasPowertrainFigures) ? [] : ['Engine, mileage & range']),
+    ...sections.filter(s => !s.rows.some(r => r.value !== null)).map(s => s.title),
+  ];
+  const selectedPowertrain = resolvePowertrain(car, null, variant);
+  const efficiency = claimedEfficiency(car, selectedPowertrain);
+  const efficiencyTitle = efficiency?.kind === 'range' || (!efficiency && isElectric(car)) ? 'Claimed range' : 'Claimed mileage';
+  const showEngineColumn = car.variants.some(v => v.powertrainId !== null);
   const shortlists = catalogueRepository.getRecommendationCollections().filter(r => r.carIds.includes(car.id));
   const f = car.features;
   const hasSafety = car.safety !== null || (f?.safety.length ?? 0) > 0;
@@ -135,6 +126,7 @@ const CarDetailsPage: React.FC = () => {
       label: 'Specifications',
       content: (
         <div className="space-y-6">
+          <PowertrainTable powertrains={car.powertrains} selectedId={selectedPowertrain?.id ?? null} />
           {filledSections.map(s => <SpecTable key={s.title} title={s.title} specs={s.rows} />)}
           {pendingSections.length > 0 && (
             <DataNotice title="Awaiting verification" tone="info">
@@ -157,7 +149,7 @@ const CarDetailsPage: React.FC = () => {
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase tracking-wide text-text-muted">
-              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th><th className="px-4 py-2.5 text-right">Ex-showroom</th></tr>
+              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th>{showEngineColumn && <th className="px-4 py-2.5">Engine</th>}<th className="px-4 py-2.5 text-right">Ex-showroom</th></tr>
             </thead>
             <tbody>
               {car.variants.map(v => (
@@ -165,6 +157,11 @@ const CarDetailsPage: React.FC = () => {
                   <th scope="row" className="px-4 py-2.5 text-left font-semibold">{v.name}</th>
                   <td className="px-4 py-2.5">{v.fuel ?? <span className="italic text-text-muted">{NOT_AVAILABLE}</span>}</td>
                   <td className="px-4 py-2.5">{v.transmission ?? <span className="italic text-text-muted">{NOT_AVAILABLE}</span>}</td>
+                  {showEngineColumn && (
+                    <td className="px-4 py-2.5">
+                      {car.powertrains.find(p => p.id === v.powertrainId)?.label ?? <span className="italic text-text-muted">{NOT_AVAILABLE}</span>}
+                    </td>
+                  )}
                   <td className={`px-4 py-2.5 text-right ${v.exShowroomPrice === null ? 'italic text-text-muted' : 'font-medium'}`}>{formatPrice(v.exShowroomPrice)}</td>
                 </tr>
               ))}
@@ -315,7 +312,7 @@ const CarDetailsPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <QuickFact icon={<Users className="h-3.5 w-3.5" />} label="Seating" value={car.seatingCapacity !== null ? `${car.seatingCapacity} seats` : null} />
               <QuickFact icon={<Settings2 className="h-3.5 w-3.5" />} label="Gearbox" value={car.transmissions.join(', ') || null} />
-              <QuickFact icon={<Fuel className="h-3.5 w-3.5" />} label={isElectric(car) ? 'Claimed range' : 'Claimed mileage'} value={isElectric(car) ? (car.specs.battery.claimedRangeKm ? `${car.specs.battery.claimedRangeKm} km` : null) : (car.specs.claimedMileageKmpl ? `${car.specs.claimedMileageKmpl} km/l` : null)} />
+              <QuickFact icon={<Fuel className="h-3.5 w-3.5" />} label={efficiencyTitle} value={efficiency?.text ?? null} />
               <QuickFact icon={<ShieldCheck className="h-3.5 w-3.5" />} label="Airbags" value={car.safety?.airbags ? String(car.safety.airbags) : null} />
             </div>
 

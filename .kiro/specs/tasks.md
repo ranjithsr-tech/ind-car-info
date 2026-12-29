@@ -64,6 +64,8 @@
 - [x] Brand filter: top 8 + "Show all", brands with no models omitted; fixed clipped checkboxes
 - [x] Mobile car-details order: gallery → price/actions → specs
 - [x] Project docs: README, docs/ARCHITECTURE.md, docs/ROADMAP.md, steering file
+- [x] Per-engine data model (`powertrains`, variant `powertrainId`): mapper, details table, compare engine picker, fuel-cost reasons; 104 tests
+- [x] Security hardening: SECURITY.md, Dependabot, PR CI, least-privilege SHA-pinned deploy workflow
 
 **The live to-do list is `docs/ROADMAP.md`.** Items below are kept for history.
 

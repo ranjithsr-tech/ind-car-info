@@ -11,7 +11,7 @@
 import type { BodyType, Car, RecommendationCollection } from '@/types';
 import { carRepository, type ICarRepository } from '@/repositories/CarRepository';
 import { catalogueRepository, type ICatalogueRepository } from '@/repositories/CatalogueRepository';
-import { getMinPrice, getFullModelName, hasTransmissionGroup } from '@/utils/carHelpers';
+import { claimedEfficiency, getMinPrice, getFullModelName, hasTransmissionGroup } from '@/utils/carHelpers';
 import { formatPrice } from '@/utils/format';
 
 export interface RecommendedCar {
@@ -50,8 +50,8 @@ export function factualReasons(car: Car): string[] {
   if (n && n.adultRating !== null) r.push(`${n.adultRating}/5 adult rating (${n.agency})`);
   if (car.safety?.airbags) r.push(`${car.safety.airbags} airbags`);
   if (car.specs.bootSpaceLitres !== null) r.push(`${car.specs.bootSpaceLitres} L boot`);
-  if (car.specs.claimedMileageKmpl !== null) r.push(`${car.specs.claimedMileageKmpl} km/l claimed`);
-  if (car.specs.battery.claimedRangeKm !== null) r.push(`${car.specs.battery.claimedRangeKm} km claimed range`);
+  const eff = claimedEfficiency(car);
+  if (eff) r.push(eff.kind === 'range' ? `${eff.text} claimed range` : `${eff.text} claimed`);
   return r;
 }
 

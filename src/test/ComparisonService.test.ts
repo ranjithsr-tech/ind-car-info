@@ -57,8 +57,9 @@ describe('ComparisonService', () => {
   it('fuel cost estimate needs verified mileage and user inputs', () => {
     const { entries } = svc.compareCars(['alpha-city', 'beta-volt']);
     const [city, volt] = svc.estimateFuelCost(entries, 1100, 100);
-    expect(city).toEqual({ carId: 'alpha-city', monthlyCost: 5000, basis: 'claimed' });
+    expect(city).toEqual({ carId: 'alpha-city', monthlyCost: 5000, basis: 'claimed', reason: null });
     expect(volt.monthlyCost).toBeNull();
+    expect(volt.reason).toMatch(/electric/i);
     expect(svc.estimateFuelCost(entries, 1000, 0)[0].monthlyCost).toBeNull();
   });
 });

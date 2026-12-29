@@ -104,7 +104,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, defaultTab, onChange }) => {
           id={`tabpanel-${activeTab.id}`}
           aria-labelledby={`tab-${activeTab.id}`}
           tabIndex={0}
-          className="focus:outline-none"
+          className="pt-5 focus:outline-none"
         >
           {activeTab.content}
         </div>

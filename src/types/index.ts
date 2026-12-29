@@ -50,13 +50,6 @@ export interface PriceInfo extends Verification {
   cityDependent: boolean;
 }
 
-export interface EngineSpec {
-  displacementCc: number | null;
-  configuration: string | null;
-  maxPowerBhp: number | null;
-  maxTorqueNm: number | null;
-}
-
 export interface DimensionSpec {
   lengthMm: number | null;
   widthMm: number | null;
@@ -65,22 +58,39 @@ export interface DimensionSpec {
   groundClearanceMm: number | null;
 }
 
-export interface BatterySpec {
-  capacityKwh: number | null;
+/** CNG mileage is quoted per kg, everything else per litre. Never mix the two. */
+export type MileageUnit = 'km/l' | 'km/kg';
+
+/**
+ * One engine + gearbox combination, as listed in a manufacturer's specification table.
+ * A model usually has several (e.g. petrol manual, petrol automatic, diesel, CNG), and
+ * power, torque and mileage differ between them.
+ */
+export interface Powertrain extends Verification {
+  id: string;
+  /** Short display name, e.g. "1.2L Petrol · Manual". Supplied, or built from the fields. */
+  label: string;
+  fuel: FuelType | null;
+  transmission: TransmissionType | null;
+  displacementCc: number | null;
+  configuration: string | null;
+  maxPowerBhp: number | null;
+  maxTorqueNm: number | null;
+  /** Manufacturer / ARAI claimed figure in `mileageUnit`. Kept separate from real-world. */
+  claimedMileage: number | null;
+  realWorldMileage: number | null;
+  mileageUnit: MileageUnit;
+  batteryKwh: number | null;
   claimedRangeKm: number | null;
   acCharging: string | null;
   dcCharging: string | null;
 }
 
+/** Model-level specifications shared by every engine and variant. */
 export interface Specifications extends Verification {
-  engine: EngineSpec;
   dimensions: DimensionSpec;
   bootSpaceLitres: number | null;
   fuelTankLitres: number | null;
-  /** Manufacturer/ARAI claimed km/l. Kept separate from real-world figures. */
-  claimedMileageKmpl: number | null;
-  realWorldMileageKmpl: number | null;
-  battery: BatterySpec;
 }
 
 export interface Variant {
@@ -91,6 +101,8 @@ export interface Variant {
   exShowroomPrice: number | null;
   priceVerifiedAt: string | null;
   sourceUrl: string | null;
+  /** Engine + gearbox this variant is sold with, when the data says so. */
+  powertrainId: string | null;
 }
 
 export interface NcapRating {
@@ -156,6 +168,8 @@ export interface Car {
   specs: Specifications;
   /** Only variants with a verified name. Placeholder records are dropped. */
   variants: Variant[];
+  /** Engine and gearbox options with their own power, torque and mileage. */
+  powertrains: Powertrain[];
   /** Direct HTTPS image URLs only; index 0 is the primary image. */
   imageUrls: string[];
   officialModelPageUrl: string | null;

@@ -9,6 +9,7 @@ interface ComparisonTableProps {
   comparison: StructuredComparison;
   onRemoveCar: (carId: string) => void;
   onChangeVariant: (carId: string, variantId: string | undefined) => void;
+  onChangePowertrain: (carId: string, powertrainId: string | undefined) => void;
   onlyDifferences?: boolean;
   hideEmptyRows?: boolean;
 }
@@ -26,6 +27,7 @@ export function ComparisonTable({
   comparison,
   onRemoveCar,
   onChangeVariant,
+  onChangePowertrain,
   onlyDifferences = false,
   hideEmptyRows = true,
 }: ComparisonTableProps) {
@@ -43,7 +45,7 @@ export function ComparisonTable({
             <th scope="col" className="sticky left-0 z-20 w-32 min-w-[8rem] border-r border-border bg-white px-3 py-3 text-left text-2xs font-semibold uppercase tracking-wider text-text-muted sm:w-48 sm:min-w-[12rem]">
               Specification
             </th>
-            {entries.map(({ car, variant }) => {
+            {entries.map(({ car, variant, powertrain }) => {
               const name = getFullModelName(car);
               return (
                 <th key={car.id} scope="col" className="relative min-w-[10.5rem] border-r border-gray-100 px-3 py-3 align-top last:border-r-0">
@@ -73,6 +75,17 @@ export function ComparisonTable({
                           {v.name}{v.exShowroomPrice !== null ? ` — ${formatPrice(v.exShowroomPrice)}` : ''}
                         </option>
                       ))}
+                    </select>
+                  )}
+                  {car.powertrains.length > 1 && (
+                    <select
+                      value={powertrain?.id ?? ''}
+                      onChange={e => onChangePowertrain(car.id, e.target.value || undefined)}
+                      aria-label={`Engine and gearbox for ${name}`}
+                      className="mt-2 w-full rounded-lg border border-border bg-surface-muted px-2 py-1.5 text-xs font-normal text-text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+                    >
+                      <option value="">All engines (shows ranges)</option>
+                      {car.powertrains.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
                     </select>
                   )}
                 </th>

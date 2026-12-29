@@ -62,11 +62,38 @@ export interface RawSpecifications extends RawSourceRef {
   };
 }
 
+/**
+ * One engine + gearbox combination (a row of a manufacturer's specification table).
+ * Optional in the dataset: the starter data only has the model-level fields in
+ * `specifications`, which the mapper treats as a single powertrain when filled in.
+ */
+export interface RawPowertrain extends RawSourceRef {
+  id: string;
+  /** Optional display name; otherwise built from fuel, displacement and gearbox. */
+  name?: string | null;
+  fuel: string | null;
+  transmission: string | null;
+  displacementCc?: number | null;
+  configuration?: string | null;
+  /** bhp */
+  maxPower?: number | null;
+  /** Nm */
+  maxTorque?: number | null;
+  /** km/l, or km/kg for CNG. */
+  claimedMileage?: number | null;
+  realWorldMileage?: number | null;
+  batteryKwh?: number | null;
+  claimedRangeKm?: number | null;
+  charging?: { ac: string | null; dc: string | null };
+}
+
 export interface RawVariant {
   id: string;
   name: string | null;
   fuel: string | null;
   transmission: string | null;
+  /** Id of an entry in the car's `powertrains`. */
+  powertrainId?: string | null;
   priceExShowroomINR: number | null;
   dataStatus?: string;
   priceVerifiedAt?: string | null;
@@ -134,6 +161,7 @@ export interface RawCar {
   price: RawPrice;
   specifications: RawSpecifications;
   variants: RawVariant[];
+  powertrains?: RawPowertrain[];
   images: RawImages;
   editorial: RawEditorial;
   dataQuality: RawDataQuality;

@@ -40,7 +40,7 @@ src/pages/*, src/components/*       UI
 To use a backend later: implement the same interfaces with fetch calls (and make them async) or replace `dataset.ts`.
 
 ### Services (`src/services/`)
-- **ComparisonService** — `compareCars(ids, variantIds)` → rows grouped by category with `bestIndex` (only when ≥2 cars have data and values differ), `hasDifference`, `allMissing`; `generateComparisonSummary` (facts only); `getSpecificationDifferences`; `estimateFuelCost` (needs verified mileage + user inputs).
+- **ComparisonService** — `compareCars(ids, variantIds, powertrainIds)` (an engine comes from an explicit pick, else the variant; with none chosen, engine figures are ranges and never ranked) → rows grouped by category with `bestIndex` (only when ≥2 cars have data and values differ), `hasDifference`, `allMissing`; `generateComparisonSummary` (facts only); `getSpecificationDifferences`; `estimateFuelCost` (needs verified mileage + user inputs).
 - **RecommendationService** — budget (verified prices only), family categories (`family-of-4`, `family-of-5`, `seven-seater`, `budget-family`, `family-suv`), city / highway / electric. Combines editorial shortlists from `recommendations.json` with transparent filters. **No synthetic scores**; ordering = crash rating → airbags → boot space → name.
 
 Both classes take repositories in the constructor (defaults to the singletons), which is how tests inject fixtures.
@@ -53,12 +53,12 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 
 ### Utilities (`src/utils/`)
 - `format.ts` — `formatPrice` (₹ lakh/crore), `formatPriceRange`, `withUnit`, `formatMileage`, `NOT_AVAILABLE`, `PRICE_NOT_VERIFIED`.
-- `carHelpers.ts` — `getMinPrice/getMaxPrice`, URLs (`getCarUrl`, `getCompareUrl`, `absoluteAppUrl` — base-path aware), `gearboxLabel`, `efficiencyLabel`, `monogram`, transmission grouping (iMT counts as manual).
+- `carHelpers.ts` — `getMinPrice/getMaxPrice`, URLs (`getCarUrl`, `getCompareUrl`, `absoluteAppUrl` — base-path aware), `gearboxLabel`, `efficiencyLabel`, `claimedEfficiency`, `monogram`, transmission grouping (iMT counts as manual), and the engine helpers `metricRange`, `formatRange`, `resolvePowertrain`, `hasPowertrainFigures`.
 - `filterParams.ts` — URL ⇄ filter state for `/cars`.
 
 ### UI
 - `layouts/PageLayout.tsx` — skip link, Navbar, animated `<main>`, Footer, scroll-to-top; `/` renders full-bleed, other routes get a centred container.
-- `components/car/` — `CarCard`, `CarImage` (photo or `CarIllustration` fallback), `CarGallery`, `SpecTable` (hides null rows), `VariantSelector`, `ProsConsList`, `SimilarCarsRow`, `BrandTile`/`BrandMark` (logo or monogram), `FuelBadge`.
+- `components/car/` — `CarCard`, `CarImage` (photo or `CarIllustration` fallback), `CarGallery`, `SpecTable` (hides null rows), `PowertrainTable` (engine and gearbox options), `VariantSelector`, `ProsConsList`, `SimilarCarsRow`, `BrandTile`/`BrandMark` (logo or monogram), `FuelBadge`.
 - `components/comparison/` — `ComparisonTable` (sticky label column, horizontal scroll on mobile), `ComparisonBar` (sticky tray), `CarSelectorModal`, `ComparisonSummary`.
 - `components/recommendation/RecommendationGroupView.tsx` — titled list + criteria + ordering + cards with reasons.
 - `components/common/` — `Modal`, `Tabs`, `RangeSlider`, `EmptyState`, `DataNotice`, `LazyImage`, `Breadcrumb`, `Skeleton`, `Tooltip`, `Button`.

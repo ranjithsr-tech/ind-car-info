@@ -2,6 +2,17 @@
 
 Last updated after commit `4923a29`.
 
+## Data entry pipeline (planned order)
+
+Source: official brochures + official price list (facts only, never copied wording; PDFs stay out of the repo).
+
+- [x] Per-engine schema (`powertrains`, variant `powertrainId`): types, mapper, details table, compare engine picker, tests.
+- [ ] **Staging format**: one file per model, every extracted value with page number and the quoted source text (kept outside the repo or git-ignored), converted to `cars.json` entries only after review.
+- [ ] **Validation script** (`npm run validate:data`): types and units, ranges (power/torque/dimension sanity), CNG in km/kg, variant and engine ids resolve, no zeros, `sourceUrl` + `verifiedAt` present for every verified value.
+- [ ] **Variant-level equipment and airbags**: features and airbag count currently live at model level; brochures list them per variant. Add `variants[].features` / `variants[].airbags` before entering feature data.
+- [ ] Pilot with 10–15 popular models (e.g. Swift, Creta, Nexon, Punch, Seltos, Fortuner), then update the dataset-fact assertions in the tests.
+- [ ] Prices separately, from the official price list, with `verifiedAt` (they change often).
+
 ## Launch checklist
 
 - [ ] Real data in place (prices, specs, images) — see *Blocked on data*.
@@ -33,8 +44,8 @@ Done in repo: history scanned (no secrets ever committed), `SECURITY.md`, Depend
 The UI already reads these fields; adding them to JSON needs no code change (see `DATA_SCHEMA.md`):
 
 - [ ] Verified ex-showroom prices with `verifiedAt` + `sourceUrl` (budget pages and price filter are empty until then).
-- [ ] Engine, mileage (claimed & real-world), dimensions, boot, tank, battery/range per model.
-- [ ] Variant names for the other 99 models; variant-level prices.
+- [ ] Engine and gearbox options (`powertrains`: power, torque, claimed & real-world mileage, battery/range) per model; dimensions, boot, tank. Schema is ready, see `DATA_SCHEMA.md`.
+- [ ] Variant names for the other 99 models; variant-level prices and `powertrainId` links.
 - [ ] Safety: airbags, Bharat/Global NCAP with protocol, tested variant and source URL.
 - [ ] Feature lists (safety, infotainment, comfort, interior, exterior).
 - [ ] Editorial pros/cons, family-suitability reasons (scores only with a methodology).

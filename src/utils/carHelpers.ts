@@ -1,4 +1,5 @@
-import type { Car, TransmissionGroup, TransmissionType, Variant } from '@/types';
+import type { Car, Powertrain, TransmissionGroup, TransmissionType, Variant } from '@/types';
+import { NOT_AVAILABLE } from '@/utils/format';
 
 function variantPrices(car: Car): number[] {
   return car.variants.map(v => v.exShowroomPrice).filter((p): p is number => p !== null);
@@ -42,6 +43,12 @@ export function hasIce(car: Car): boolean {
   return car.fuelTypes.some(f => f !== 'Electric');
 }
 
+/** True when an engine option has at least one verified figure (not just a fuel and gearbox). */
+export function hasPowertrainFigures(p: Powertrain): boolean {
+  return [p.displacementCc, p.maxPowerBhp, p.maxTorqueNm, p.claimedMileage, p.realWorldMileage,
+    p.claimedRangeKm, p.batteryKwh, p.acCharging, p.dcCharging].some(v => v !== null);
+}
+
 export function getCarUrl(car: Pick<Car, 'brandSlug' | 'slug'>): string {
   return `/cars/${car.brandSlug}/${car.slug}`;
 }
@@ -60,15 +67,52 @@ export function absoluteAppUrl(path: string): string {
   return `${window.location.origin}${base}${path}`;
 }
 
-/** Counts how many key spec fields hold verified values; used to show data completeness. */
-export function countVerifiedSpecs(car: Car): { filled: number; total: number } {
-  const s = car.specs;
-  const values = [
-    getMinPrice(car), s.engine.displacementCc, s.engine.maxPowerBhp, s.engine.maxTorqueNm,
-    s.dimensions.lengthMm, s.dimensions.widthMm, s.dimensions.heightMm, s.dimensions.wheelbaseMm,
-    s.dimensions.groundClearanceMm, s.bootSpaceLitres, isElectric(car) ? s.battery.claimedRangeKm : s.claimedMileageKmpl,
-  ];
-  return { filled: values.filter(v => v !== null).length, total: values.length };
+// ─── Powertrains (engine + gearbox options) ───────────────────────────────────
+
+export interface NumberRange {
+  min: number;
+  max: number;
+}
+
+/** Smallest and largest known value of a metric across powertrains; null when none is known. */
+export function metricRange(list: Powertrain[], pick: (p: Powertrain) => number | null): NumberRange | null {
+  const values = list.map(pick).filter((v): v is number => v !== null);
+  return values.length ? { min: Math.min(...values), max: Math.max(...values) } : null;
+}
+
+/** "81 bhp" or "81–118 bhp"; "Not Available" for null. */
+export function formatRange(range: NumberRange | null, unit: string): string {
+  if (!range) return NOT_AVAILABLE;
+  return range.min === range.max ? `${range.min} ${unit}` : `${range.min}–${range.max} ${unit}`;
+}
+
+/**
+ * The powertrain a visitor has picked: an explicit choice wins, then the one linked to the
+ * selected variant. Null means "no single engine chosen", so figures are shown as ranges.
+ */
+export function resolvePowertrain(car: Car, powertrainId?: string | null, variant?: Variant | null): Powertrain | null {
+  const id = powertrainId ?? variant?.powertrainId ?? null;
+  return id ? car.powertrains.find(p => p.id === id) ?? null : null;
+}
+
+export interface ClaimedEfficiency {
+  text: string;
+  kind: 'mileage' | 'range';
+}
+
+/**
+ * Claimed efficiency across the car's powertrains (or just the selected one): petrol/diesel
+ * mileage first, then CNG mileage, then EV range. Null when nothing is verified.
+ * Claimed figures only; real-world figures are always shown separately.
+ */
+export function claimedEfficiency(car: Car, selected: Powertrain | null = null): ClaimedEfficiency | null {
+  const list = selected ? [selected] : car.powertrains;
+  const kmpl = metricRange(list.filter(p => p.mileageUnit === 'km/l'), p => p.claimedMileage);
+  if (kmpl) return { text: formatRange(kmpl, 'km/l'), kind: 'mileage' };
+  const kmkg = metricRange(list.filter(p => p.mileageUnit === 'km/kg'), p => p.claimedMileage);
+  if (kmkg) return { text: formatRange(kmkg, 'km/kg'), kind: 'mileage' };
+  const range = metricRange(list, p => p.claimedRangeKm);
+  return range ? { text: formatRange(range, 'km'), kind: 'range' } : null;
 }
 
 /** "Manual & Auto" / "Automatic" / "Manual", or null when no transmission is listed. */
@@ -81,14 +125,14 @@ export function gearboxLabel(car: Car): string | null {
   return null;
 }
 
-/** Claimed range (EV) or claimed mileage, falling back to the fuel list. */
-export function efficiencyLabel(car: Car): string | null {
-  if (isElectric(car) && car.specs.battery.claimedRangeKm !== null) return ` km range`;
-  if (car.specs.claimedMileageKmpl !== null) return ` km/l`;
+/** Claimed mileage or range, falling back to the fuel list when nothing is verified. */
+export function efficiencyLabel(car: Car, selected: Powertrain | null = null): string | null {
+  const e = claimedEfficiency(car, selected);
+  if (e) return e.kind === 'range' ? `${e.text} range` : e.text;
   return car.fuelTypes.length ? car.fuelTypes.join(' / ') : null;
 }
 
-/** Two-letter monogram, e.g. "Maruti Suzuki" ? "MS", "Kia" ? "KI". */
+/** Two-letter monogram, e.g. "Maruti Suzuki" → "MS", "Kia" → "KI". */
 export function monogram(name: string): string {
   const words = name.replace(/[^A-Za-z\s-]/g, '').split(/[\s-]+/).filter(Boolean);
   return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();

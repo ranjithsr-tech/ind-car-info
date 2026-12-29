@@ -58,8 +58,8 @@ describe('mapCar', () => {
   it('keeps nulls as null — never zero', () => {
     const car = mapCar(rawCar('x', 'alpha', { price: { exShowroomMin: 0 } }), brandMap)!;
     expect(car.price.exShowroomMin).toBeNull();
-    expect(car.specs.engine.maxPowerBhp).toBeNull();
-    expect(car.specs.claimedMileageKmpl).toBeNull();
+    expect(car.powertrains).toEqual([]);
+    expect(car.specs.bootSpaceLitres).toBeNull();
   });
 
   it('marks unverified sale status and derives slug from id', () => {

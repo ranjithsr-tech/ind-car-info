@@ -34,7 +34,7 @@ const DataSourcesPage: React.FC = () => {
       { label: 'Models', value: String(cars.length) },
       { label: 'Models with verified prices', value: pct(cars.filter(c => getMinPrice(c) !== null).length) },
       { label: 'Models with variant lists', value: pct(cars.filter(c => c.variants.length > 0).length) },
-      { label: 'Models with engine specs', value: pct(cars.filter(c => c.specs.engine.maxPowerBhp !== null).length) },
+      { label: 'Models with engine specs', value: pct(cars.filter(c => c.powertrains.some(p => p.maxPowerBhp !== null)).length) },
       { label: 'Models with images', value: pct(cars.filter(c => c.imageUrls.length > 0).length) },
     ];
   }, []);

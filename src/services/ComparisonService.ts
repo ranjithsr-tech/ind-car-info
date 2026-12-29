@@ -1,12 +1,17 @@
-import type { Car, Variant } from '@/types';
+import type { Car, Powertrain, Variant } from '@/types';
 import { carRepository, type ICarRepository } from '@/repositories/CarRepository';
-import { getMinPrice, getMaxPrice, getFullModelName, hasTransmissionGroup, getVariantById } from '@/utils/carHelpers';
-import { formatPrice, formatPriceRange, withUnit, formatMileage, textOrNA, NOT_AVAILABLE } from '@/utils/format';
+import {
+  formatRange, getFullModelName, getMaxPrice, getMinPrice, getVariantById, hasTransmissionGroup,
+  metricRange, resolvePowertrain, type NumberRange,
+} from '@/utils/carHelpers';
+import { formatPrice, formatPriceRange, NOT_AVAILABLE, textOrNA, withUnit } from '@/utils/format';
 
 export interface ComparisonEntry {
   car: Car;
   /** Selected variant, when the car has verified variant records. */
   variant: Variant | null;
+  /** Engine + gearbox picked directly or via the variant. Null: figures are shown as ranges. */
+  powertrain: Powertrain | null;
 }
 
 export interface ComparisonRow {
@@ -32,29 +37,37 @@ export interface FuelCostEstimate {
   monthlyCost: number | null;
   /** Which mileage figure was used. */
   basis: 'real-world' | 'claimed' | null;
+  /** Why no cost could be worked out. */
+  reason: string | null;
 }
 
 type Better = 'higher' | 'lower' | 'none';
 
-function numericRow(
-  category: string,
-  label: string,
-  raw: (number | null)[],
-  display: (v: number | null) => string,
-  better: Better,
-): ComparisonRow {
-  const values = raw.map(display);
-  const known = raw.map((v, i) => ({ v, i })).filter((x): x is { v: number; i: number } => x.v !== null);
-  const distinct = new Set(known.map(k => k.v));
+/** One table cell. `value` is set only when the figure is exact for this car (safe to rank). */
+interface Metric {
+  display: string;
+  value: number | null;
+}
+
+const MISSING: Metric = { display: NOT_AVAILABLE, value: null };
+
+function metricRow(category: string, label: string, metrics: Metric[], better: Better): ComparisonRow {
+  const values = metrics.map(m => m.display);
+  const known = metrics.map((m, i) => ({ v: m.value, i })).filter((x): x is { v: number; i: number } => x.v !== null);
   let bestIndex = -1;
-  if (better !== 'none' && known.length >= 2 && distinct.size > 1) {
+  if (better !== 'none' && known.length >= 2 && new Set(known.map(k => k.v)).size > 1) {
     bestIndex = known.reduce((a, b) => (better === 'higher' ? (b.v > a.v ? b : a) : (b.v < a.v ? b : a))).i;
   }
   return {
     category, label, values, bestIndex,
     hasDifference: new Set(values).size > 1,
-    allMissing: known.length === 0,
+    allMissing: metrics.every(m => m.display === NOT_AVAILABLE),
   };
+}
+
+/** Row for model-level numbers that are always exact (price, seats, dimensions). */
+function numericRow(category: string, label: string, raw: (number | null)[], display: (v: number | null) => string, better: Better): ComparisonRow {
+  return metricRow(category, label, raw.map(v => ({ display: display(v), value: v })), better);
 }
 
 function textRow(category: string, label: string, raw: (string | null)[]): ComparisonRow {
@@ -73,15 +86,59 @@ function entryPrice(e: ComparisonEntry): number | null {
   return e.variant?.exShowroomPrice ?? getMinPrice(e.car);
 }
 
+const entryPowertrains = (e: ComparisonEntry): Powertrain[] => (e.powertrain ? [e.powertrain] : e.car.powertrains);
+
+/**
+ * A metric across an entry's engine options. With one engine chosen (or all engines agreeing)
+ * the figure is exact. Otherwise it is shown as a range with no ranking value, and marked
+ * when some engines have no data, so a partial range is never mistaken for the whole model.
+ */
+function powertrainMetric(
+  e: ComparisonEntry,
+  pick: (p: Powertrain) => number | null,
+  render: (r: NumberRange) => string,
+  filter: (p: Powertrain) => boolean = () => true,
+): Metric {
+  const list = entryPowertrains(e).filter(filter);
+  const range = metricRange(list, pick);
+  if (!range) return MISSING;
+  const complete = list.every(p => pick(p) !== null);
+  const partial = !complete && list.length > 1;
+  return {
+    display: render(range) + (partial ? ' (some engines)' : ''),
+    value: complete && range.min === range.max ? range.min : null,
+  };
+}
+
+const isLiquid = (p: Powertrain) => p.mileageUnit === 'km/l';
+const isCng = (p: Powertrain) => p.mileageUnit === 'km/kg';
+
+function enginesText(e: ComparisonEntry): string | null {
+  if (e.powertrain) return e.powertrain.label;
+  const labels = e.car.powertrains.map(p => p.label);
+  if (labels.length === 0) return null;
+  return labels.length <= 3 ? labels.join('; ') : `${labels.length} engine and gearbox options`;
+}
+
+function configurationText(e: ComparisonEntry): string | null {
+  const unique = [...new Set(entryPowertrains(e).map(p => p.configuration).filter((c): c is string => c !== null))];
+  return unique.length ? unique.join(' / ') : null;
+}
+
 export class ComparisonServiceImpl {
   constructor(private readonly repo: ICarRepository = carRepository) {}
 
   /** Build a comparison for 2–4 car ids. Unknown ids throw. */
-  compareCars(carIds: string[], variantIds: Record<string, string | undefined> = {}): StructuredComparison {
+  compareCars(
+    carIds: string[],
+    variantIds: Record<string, string | undefined> = {},
+    powertrainIds: Record<string, string | undefined> = {},
+  ): StructuredComparison {
     const entries: ComparisonEntry[] = carIds.map(id => {
       const car = this.repo.getCarById(id);
       if (!car) throw new Error(`Car not found: ${id}`);
-      return { car, variant: getVariantById(car, variantIds[id]) ?? null };
+      const variant = getVariantById(car, variantIds[id]) ?? null;
+      return { car, variant, powertrain: resolvePowertrain(car, powertrainIds[id], variant) };
     });
     const rows = this.buildRows(entries);
     return {
@@ -96,16 +153,26 @@ export class ComparisonServiceImpl {
     return comparison.rows.filter(r => r.hasDifference && !r.allMissing);
   }
 
-  /** Fuel cost per month from user-supplied distance and fuel price. Null when mileage is unverified. */
+  /**
+   * Monthly petrol/diesel cost from the user's distance and fuel price. Needs one engine
+   * (chosen, or the only one listed) with verified mileage; says why when it can't.
+   */
   estimateFuelCost(entries: ComparisonEntry[], kmPerMonth: number, pricePerLitre: number): FuelCostEstimate[] {
-    return entries.map(({ car }) => {
-      const real = car.specs.realWorldMileageKmpl;
-      const claimed = car.specs.claimedMileageKmpl;
-      const kmpl = real ?? claimed;
-      if (kmpl === null || kmPerMonth <= 0 || pricePerLitre <= 0 || !car.fuelTypes.some(f => f !== 'Electric')) {
-        return { carId: car.id, monthlyCost: null, basis: null };
-      }
-      return { carId: car.id, monthlyCost: Math.round((kmPerMonth / kmpl) * pricePerLitre), basis: real !== null ? 'real-world' : 'claimed' };
+    return entries.map(({ car, powertrain }) => {
+      const none = (reason: string): FuelCostEstimate => ({ carId: car.id, monthlyCost: null, basis: null, reason });
+      if (kmPerMonth <= 0 || pricePerLitre <= 0) return none('Enter distance and fuel price');
+      const pt = powertrain ?? (car.powertrains.length === 1 ? car.powertrains[0] : null);
+      if (!pt) return none(car.powertrains.length > 1 ? 'Choose an engine and gearbox' : 'Mileage not available');
+      if (pt.fuel === 'Electric') return none('Electric cars are not supported yet');
+      if (isCng(pt)) return none('CNG needs a price per kg, which is not supported yet');
+      const kmpl = pt.realWorldMileage ?? pt.claimedMileage;
+      if (kmpl === null) return none('Mileage not available');
+      return {
+        carId: car.id,
+        monthlyCost: Math.round((kmPerMonth / kmpl) * pricePerLitre),
+        basis: pt.realWorldMileage !== null ? 'real-world' : 'claimed',
+        reason: null,
+      };
     });
   }
 
@@ -113,6 +180,9 @@ export class ComparisonServiceImpl {
     const c = entries.map(e => e.car);
     const hasVariants = entries.some(e => e.variant !== null);
     const mm = (v: number | null) => withUnit(v, 'mm');
+    const metrics = (pick: (p: Powertrain) => number | null, render: (r: NumberRange) => string, filter?: (p: Powertrain) => boolean) =>
+      entries.map(e => powertrainMetric(e, pick, render, filter));
+
     const rows: ComparisonRow[] = [
       numericRow('Price', 'Ex-showroom price', entries.map(entryPrice), formatPrice, 'lower'),
       textRow('Price', 'Ex-showroom range', c.map(car => {
@@ -135,15 +205,18 @@ export class ComparisonServiceImpl {
     }
 
     rows.push(
-      numericRow('Engine', 'Displacement', c.map(car => car.specs.engine.displacementCc), v => withUnit(v, 'cc'), 'none'),
-      textRow('Engine', 'Configuration', c.map(car => car.specs.engine.configuration)),
-      numericRow('Engine', 'Max power', c.map(car => car.specs.engine.maxPowerBhp), v => withUnit(v, 'bhp'), 'higher'),
-      numericRow('Engine', 'Max torque', c.map(car => car.specs.engine.maxTorqueNm), v => withUnit(v, 'Nm'), 'higher'),
+      textRow('Engine', 'Engine & gearbox', entries.map(enginesText)),
+      metricRow('Engine', 'Displacement', metrics(p => p.displacementCc, r => formatRange(r, 'cc')), 'none'),
+      textRow('Engine', 'Configuration', entries.map(configurationText)),
+      metricRow('Engine', 'Max power', metrics(p => p.maxPowerBhp, r => formatRange(r, 'bhp')), 'higher'),
+      metricRow('Engine', 'Max torque', metrics(p => p.maxTorqueNm, r => formatRange(r, 'Nm')), 'higher'),
 
-      numericRow('Efficiency', 'Claimed mileage', c.map(car => car.specs.claimedMileageKmpl), v => formatMileage(v, 'claimed'), 'higher'),
-      numericRow('Efficiency', 'Real-world mileage', c.map(car => car.specs.realWorldMileageKmpl), v => formatMileage(v, 'real-world'), 'higher'),
-      numericRow('Efficiency', 'Battery capacity', c.map(car => car.specs.battery.capacityKwh), v => withUnit(v, 'kWh'), 'higher'),
-      numericRow('Efficiency', 'Claimed range', c.map(car => car.specs.battery.claimedRangeKm), v => withUnit(v, 'km'), 'higher'),
+      metricRow('Efficiency', 'Claimed mileage', metrics(p => p.claimedMileage, r => `${formatRange(r, 'km/l')} (claimed)`, isLiquid), 'higher'),
+      metricRow('Efficiency', 'Claimed mileage (CNG)', metrics(p => p.claimedMileage, r => `${formatRange(r, 'km/kg')} (claimed)`, isCng), 'higher'),
+      metricRow('Efficiency', 'Real-world mileage', metrics(p => p.realWorldMileage, r => `~${formatRange(r, 'km/l')} (real-world)`, isLiquid), 'higher'),
+      metricRow('Efficiency', 'Real-world mileage (CNG)', metrics(p => p.realWorldMileage, r => `~${formatRange(r, 'km/kg')} (real-world)`, isCng), 'higher'),
+      metricRow('Efficiency', 'Battery capacity', metrics(p => p.batteryKwh, r => formatRange(r, 'kWh')), 'higher'),
+      metricRow('Efficiency', 'Claimed range', metrics(p => p.claimedRangeKm, r => formatRange(r, 'km')), 'higher'),
 
       numericRow('Dimensions', 'Length', c.map(car => car.specs.dimensions.lengthMm), mm, 'none'),
       numericRow('Dimensions', 'Width', c.map(car => car.specs.dimensions.widthMm), mm, 'none'),
@@ -168,7 +241,7 @@ export class ComparisonServiceImpl {
     return rows;
   }
 
-  /** Factual statements derived only from verified fields. No invented conclusions. */
+  /** Factual statements derived only from exact verified figures. No invented conclusions. */
   generateComparisonSummary(entries: ComparisonEntry[]): string[] {
     const out: string[] = [];
     const name = (e: ComparisonEntry) => getFullModelName(e.car);
@@ -183,11 +256,15 @@ export class ComparisonServiceImpl {
       const best = known.reduce((a, b) => (better === 'higher' ? (b.v > a.v ? b : a) : (b.v < a.v ? b : a)));
       out.push(sentence(best.e, best.v));
     };
+    // Engine figures only count once an engine is chosen (or all of a car's engines agree).
+    const exact = (pick: (p: Powertrain) => number | null, filter?: (p: Powertrain) => boolean) =>
+      (e: ComparisonEntry) => powertrainMetric(e, pick, () => '', filter).value;
 
     leader(entryPrice, 'lower', (e, v) => `${name(e)} has the lowest verified ex-showroom price at ${formatPrice(v)}.`);
-    leader(e => e.car.specs.claimedMileageKmpl, 'higher', (e, v) => `${name(e)} has the highest claimed mileage at ${v} km/l.`);
-    leader(e => e.car.specs.battery.claimedRangeKm, 'higher', (e, v) => `${name(e)} has the longest claimed range at ${v} km.`);
-    leader(e => e.car.specs.engine.maxPowerBhp, 'higher', (e, v) => `${name(e)} makes the most power at ${v} bhp.`);
+    leader(exact(p => p.claimedMileage, isLiquid), 'higher', (e, v) => `${name(e)} has the highest claimed mileage at ${v} km/l.`);
+    leader(exact(p => p.claimedMileage, isCng), 'higher', (e, v) => `${name(e)} has the highest claimed CNG mileage at ${v} km/kg.`);
+    leader(exact(p => p.claimedRangeKm), 'higher', (e, v) => `${name(e)} has the longest claimed range at ${v} km.`);
+    leader(exact(p => p.maxPowerBhp), 'higher', (e, v) => `${name(e)} makes the most power at ${v} bhp.`);
     leader(e => e.car.specs.bootSpaceLitres, 'higher', (e, v) => `${name(e)} has the largest boot at ${v} litres.`);
     leader(e => e.car.specs.dimensions.groundClearanceMm, 'higher', (e, v) => `${name(e)} has the most ground clearance at ${v} mm.`);
 

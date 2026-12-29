@@ -40,6 +40,7 @@ Raw types live in `src/types/raw.ts`.
 - `marketStatus` other than `on-sale`/`available`/`discontinued` → `saleStatus: 'unverified'` (shown with a label, never as on sale).
 - `bodyType` is mapped to a filter category (Hatchback, Sedan, SUV, MUV, Pickup); the original label is kept as `segmentLabel` (e.g. "Midsize SUV").
 - Fuel: `petrol, diesel, cng, electric, strong-hybrid`. Transmission: `manual, imt, amt, automatic, cvt, ivt, dct`. iMT counts as *manual* for the manual/automatic filter.
+- `powertrains` entries need an `id`; duplicates are dropped. CNG gets mileage unit km/kg, everything else km/l.
 - A family-suitability `score` is discarded unless `methodology` is also provided.
 - An NCAP rating is discarded unless it has an `agency` and an https `sourceUrl`.
 - Cars with an unknown `brandId` or `bodyType` are rejected and listed in `dataset.rejectedCarIds` (the test suite asserts this list is empty for the real data).
@@ -76,6 +77,46 @@ Not present in the starter data. When you add them, the UI shows them without co
   "imageUrl": null, "highlights": [], "sourceUrl": "https://…", "verifiedAt": "2027-01-10"
 }
 ```
+
+## Engine and gearbox options (`powertrains`)
+
+A model usually has several engine + gearbox combinations, each with its own power, torque and mileage (for example petrol manual, petrol automatic, diesel, CNG). Add them as `powertrains` on the car, one entry per row of the manufacturer's specification table:
+
+```jsonc
+"powertrains": [
+  {
+    "id": "nexon-1.2-petrol-mt",          // unique within the car
+    "name": null,                          // optional display name; otherwise built, e.g. "1.2L Petrol · Manual"
+    "fuel": "petrol",                      // petrol | diesel | cng | electric | strong-hybrid
+    "transmission": "manual",              // manual | imt | amt | automatic | cvt | ivt | dct
+    "displacementCc": 1199, "configuration": "3-cylinder turbo",
+    "maxPower": 120,                       // bhp
+    "maxTorque": 170,                      // Nm
+    "claimedMileage": 17.4,                // manufacturer / ARAI. km/l, or km/kg when fuel is cng
+    "realWorldMileage": null,              // never copy a claimed figure here
+    "batteryKwh": null, "claimedRangeKm": null, "charging": { "ac": null, "dc": null },
+    "sourceUrl": "https://…", "verifiedAt": "2027-01-10"
+  }
+]
+// and, on a variant, the engine it is sold with:
+"variants": [{ "id": "…", "name": "…", "fuel": "petrol", "transmission": "manual", "powertrainId": "nexon-1.2-petrol-mt", "priceExShowroomINR": null }]
+```
+
+How the app uses it:
+- **Details page:** an "Engine & gearbox options" table (only columns with data); the selected variant's engine is highlighted.
+- **Compare:** each car has an engine picker. With no engine chosen, figures show as a range (e.g. "99–113 bhp"), are marked "(some engines)" when only part of the range is known, and are **not** ranked. Choosing a variant or an engine gives exact figures, which are ranked and used in the summary.
+- **Mileage units:** CNG is km/kg and shown in its own rows; it is never mixed with km/l.
+- **Fuel cost estimator:** needs one engine with verified mileage; petrol/diesel only for now.
+- The older model-level fields (`specifications.engine`, `claimedMileage`, `realWorldMileage`, `battery`) still work: if any is filled in and there are no `powertrains`, they are read as one engine (fuel and gearbox are assumed only when the model lists exactly one of each, and mileage is assumed km/l). Prefer `powertrains` for new data.
+- A `powertrainId` that matches no powertrain is dropped. Zero or negative figures count as missing.
+
+## Sourcing rules for new data
+
+- **Facts only.** Enter numbers, names and yes/no features that are publicly available (from an official brochure, price list or website). Short factual labels such as "Sunroof" or "6 airbags" are fine.
+- **Never copy wording.** Don't paste sentences, marketing descriptions or editorial text from brochures or other sites. Don't use brochure photos. Write any descriptive text yourself and label it editorial.
+- **Cite and date.** Every changing fact (price, specs, ratings) needs a `sourceUrl` and `verifiedAt`. Prices come from the official price list, crash ratings from the official Bharat/Global NCAP site, not from brochures.
+- **Missing means `null`.** Never estimate, never use 0.
+- **Keep source PDFs out of the repository** (copyright and size); store only the extracted values and the link.
 
 ## Temporary images
 

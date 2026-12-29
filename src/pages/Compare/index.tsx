@@ -20,7 +20,7 @@ const FuelCostEstimator: React.FC<{ entries: ComparisonEntry[] }> = ({ entries }
   const [price, setPrice] = useState('');
   const pricePerLitre = Number(price);
   const estimates = comparisonService.estimateFuelCost(entries, km, pricePerLitre);
-  const anyMileage = entries.some(e => e.car.specs.claimedMileageKmpl !== null || e.car.specs.realWorldMileageKmpl !== null);
+  const anyMileage = entries.some(e => e.car.powertrains.some(p => p.claimedMileage !== null || p.realWorldMileage !== null));
 
   return (
     <section aria-labelledby="fuel-cost-heading" className="rounded-card border border-border bg-white p-5 shadow-card">
@@ -51,7 +51,7 @@ const FuelCostEstimator: React.FC<{ entries: ComparisonEntry[] }> = ({ entries }
                     <p className="font-semibold">{getFullModelName(car)}</p>
                     {est.monthlyCost !== null
                       ? <p>{formatPrice(est.monthlyCost)} / month <span className="text-xs text-text-muted">({est.basis} mileage)</span></p>
-                      : <p className="italic text-text-muted">Mileage not available</p>}
+                      : <p className="italic text-text-muted">{est.reason ?? 'Mileage not available'}</p>}
                   </li>
                 );
               })}
@@ -67,6 +67,7 @@ const ComparePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { compareIds, addToCompare, removeFromCompare, clearCompare, setCompare, canAdd } = useCompareSelection();
   const [variantMap, setVariantMap] = useState<Record<string, string | undefined>>({});
+  const [powertrainMap, setPowertrainMap] = useState<Record<string, string | undefined>>({});
   const [modalOpen, setModalOpen] = useState(false);
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [showEmptyRows, setShowEmptyRows] = useState(false);
@@ -91,8 +92,8 @@ const ComparePage: React.FC = () => {
 
   const cars = useMemo(() => carRepository.getCarsByIds(compareIds), [compareIds]);
   const comparison = useMemo(
-    () => (cars.length >= MIN_COMPARE_CARS ? comparisonService.compareCars(compareIds, variantMap) : null),
-    [cars.length, compareIds, variantMap],
+    () => (cars.length >= MIN_COMPARE_CARS ? comparisonService.compareCars(compareIds, variantMap, powertrainMap) : null),
+    [cars.length, compareIds, variantMap, powertrainMap],
   );
 
   usePageMeta(
@@ -100,8 +101,20 @@ const ComparePage: React.FC = () => {
     'Compare up to four cars side by side on price, specifications, safety and features using verified data.',
   );
 
+  // Picking a variant lets its own engine apply, so any separate engine pick is cleared.
   const handleChangeVariant = useCallback((carId: string, variantId: string | undefined) => {
     setVariantMap(prev => ({ ...prev, [carId]: variantId }));
+    setPowertrainMap(prev => ({ ...prev, [carId]: undefined }));
+  }, []);
+
+  // A variant tied to a different engine would contradict the pick, so it is cleared.
+  const handleChangePowertrain = useCallback((carId: string, powertrainId: string | undefined) => {
+    setPowertrainMap(prev => ({ ...prev, [carId]: powertrainId }));
+    setVariantMap(prev => {
+      const car = carRepository.getCarById(carId);
+      const current = car?.variants.find(v => v.id === prev[carId]);
+      return current?.powertrainId && current.powertrainId !== powertrainId ? { ...prev, [carId]: undefined } : prev;
+    });
   }, []);
 
   const handleShare = async () => {
@@ -172,6 +185,7 @@ const ComparePage: React.FC = () => {
             comparison={comparison}
             onRemoveCar={removeFromCompare}
             onChangeVariant={handleChangeVariant}
+            onChangePowertrain={handleChangePowertrain}
             onlyDifferences={onlyDifferences}
             hideEmptyRows={!showEmptyRows}
           />
