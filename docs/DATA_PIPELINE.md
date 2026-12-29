@@ -20,6 +20,7 @@ Turns official brochures into reviewed, structured facts for `src/data/*.json`. 
 tools/pipeline/
   core/pdf-text.mjs     shared PDF text reader
   scan.mjs              step 1: inventory of a brochure folder
+  render-pages.mjs     renders chosen PDF pages (optionally in tiles) to PNG for reading
   approaches/<name>/    (planned) one folder per extraction approach
 work/                   git-ignored: extracted text, page images, staging, inventory.json
 ```
@@ -38,6 +39,14 @@ node tools/pipeline/scan.mjs --src "C:\path\to\Car-brochures" [--force]
 Expects one sub-folder per brand. Writes `work/inventory.json` and `work/text/<brand>/<file>/pNN.txt`. Results are cached by file size and modified time; `--force` re-reads everything. A spec page is a page with many measurement lines; a feature page is one dense with feature words. Both are guesses to point a reader at the right pages, not data.
 
 Requires Node 22.13 or newer for `pdfjs-dist` 5.x (npm prints an engine warning on 22.12, but it works).
+
+## Render pages
+
+```powershell
+node tools/pipeline/render-pages.mjs --pdf "<file.pdf>" --pages 5 --scale 3.5 --tiles 2x3
+```
+
+Writes PNGs to `work/pages/<name>/pNN[_rRcC].png` (git-ignored). Tiles keep small print legible when the page is read as an image.
 
 ## What the first scan found (25 brochures: Maruti 6, Tata 10, Mahindra 5, Hyundai 4)
 

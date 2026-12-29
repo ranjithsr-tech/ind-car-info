@@ -72,7 +72,7 @@ export function ComparisonTable({
                       <option value="">All variants (model data)</option>
                       {car.variants.map(v => (
                         <option key={v.id} value={v.id}>
-                          {v.name}{v.exShowroomPrice !== null ? ` — ${formatPrice(v.exShowroomPrice)}` : ''}
+                          {v.name}{v.transmission ? ` · ${v.transmission}` : ''}{v.exShowroomPrice !== null ? ` — ${formatPrice(v.exShowroomPrice)}` : ''}
                         </option>
                       ))}
                     </select>
