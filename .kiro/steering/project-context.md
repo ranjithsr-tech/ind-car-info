@@ -16,7 +16,7 @@ Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SC
 
 ## Coming-soon mode (currently ON)
 
-Live visitors see `pages/ComingSoon`; `?show=true` grants remembered preview access. Controlled by `VITE_COMING_SOON` in the deploy workflow; dev/tests are unaffected. To launch, set it to `'false'`.
+Live visitors see `pages/ComingSoon` (name + "Launching soon" only; never add product text, and keep the gate importing `constants/brand.ts`, not `constants/index.ts`); `?show=true` grants remembered preview access. Controlled by `VITE_COMING_SOON` in the deploy workflow; dev/tests are unaffected. To launch, set it to `'false'`.
 
 ## Non-negotiable data rules
 

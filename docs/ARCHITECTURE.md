@@ -73,7 +73,10 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 
 ## Coming-soon gate
 
-- `main.tsx`: if `COMING_SOON` (build env `VITE_COMING_SOON=true`) and the visitor has no preview access, it renders `pages/ComingSoon` only; otherwise it dynamically imports `App` (so gated visitors don't download the app or data, ~58 kB gzip instead of ~111 kB).
+- `main.tsx`: if `COMING_SOON` (build env `VITE_COMING_SOON=true`) and the visitor has no preview access, it renders `pages/ComingSoon` only; otherwise it dynamically imports `App` and the router (so gated visitors don't download the app or data).
+- **The page shows only the name and "Launching soon".** Nothing describes the product, to give competitors no context. To keep that true, the entry bundle must not contain product text: the gate imports only `src/constants/brand.ts` (name, flag, preview key), never `constants/index.ts` (routes, taglines, labels). `constants/index.ts` re-exports from `brand.ts`. After changing the gate, build with `VITE_COMING_SOON=true` and search `dist/assets/index-*.js` for words like "Discover", "budget", "/cars".
+- `vite.config.ts` swaps the static `<title>` for "CarLoverz — Launching soon" and drops the meta description in coming-soon builds only (they are visible in search results and view-source). Dev and launch builds keep the full ones.
+- Limit: this hides nothing from someone who looks for it. The GitHub repo is public and the app files are normal static files, so a determined competitor can read them. For real secrecy use a private repo and different hosting (see ROADMAP).
 - `utils/previewAccess.ts`: `?show=true` stores `carvista_preview=1` (keys keep the pre-rename prefix) in localStorage; `?show=false` removes it. Not security: code and data are public.
 - The coming-soon page adds `<meta name="robots" content="noindex, nofollow">`.
 - Launch: set `VITE_COMING_SOON` to `'false'` (or remove it) in the deploy workflow and push.

@@ -24,9 +24,8 @@ export const SORT_OPTIONS: readonly { value: SortOption; label: string }[] = [
   { value: 'seats-desc', label: 'Most seats' },
 ];
 
-/** Brand name (domain carloverz.in). Wordmark renders BRAND_PARTS with the second part in the accent colour. */
-export const APP_NAME = 'CarLoverz';
-export const BRAND_PARTS = ['Car', 'Loverz'] as const;
+// Brand name and the coming-soon gate live in ./brand so the visitor bundle stays free of product text.
+export { APP_NAME, BRAND_PARTS, COMING_SOON, PREVIEW_PARAM } from './brand';
 export const APP_TAGLINE = 'Discover & Compare Cars in India';
 
 export const ROUTES = {
@@ -57,13 +56,4 @@ export const LOCALSTORAGE_KEYS = {
   RECENT_VIEWS: 'carvista_recent_views',
   RECENT_SEARCHES: 'carvista_recent_searches',
   COMPARE_SELECTION: 'carvista_compare',
-  PREVIEW_ACCESS: 'carvista_preview',
 } as const;
-
-/**
- * Build-time switch. When true, visitors see the "coming soon" page unless they
- * open the site once with ?show=true (remembered on that device; ?show=false clears it).
- * Set by the deploy workflow; off for local dev and tests.
- */
-export const COMING_SOON = import.meta.env.VITE_COMING_SOON === 'true';
-export const PREVIEW_PARAM = 'show';

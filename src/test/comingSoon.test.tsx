@@ -31,10 +31,11 @@ describe('preview access', () => {
 });
 
 describe('coming soon page', () => {
-  it('shows the launch message and asks search engines not to index', () => {
-    const { unmount } = render(<ComingSoon />);
-    expect(screen.getByRole('heading', { level: 1, name: /getting things ready/i })).toBeInTheDocument();
-    expect(screen.getByText('Launching soon')).toBeInTheDocument();
+  it('shows only the name and "Launching soon", nothing about the product', () => {
+    const { container, unmount } = render(<ComingSoon />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Launching soon' })).toBeInTheDocument();
+    expect(container.textContent).toBe('CarLoverzLaunching soon');
+    expect(container.querySelector('a, button, img, svg, ul, input')).toBeNull();
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
     unmount();
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
