@@ -16,6 +16,8 @@ Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SC
 
 ## Coming-soon mode (currently ON)
 
+**Standing rule: the public site shows only "Launching soon" until the user explicitly confirms the launch.** Never set `VITE_COMING_SOON` to `'false'`, and never add product words, data or links to the gate page, title or meta tags, on your own initiative.
+
 Live visitors see `pages/ComingSoon` (name + "Launching soon" only; never add product text, and keep the gate importing `constants/brand.ts`, not `constants/index.ts`); `?show=true` grants remembered preview access. Controlled by `VITE_COMING_SOON` in the deploy workflow; dev/tests are unaffected. To launch, set it to `'false'`.
 
 ## Non-negotiable data rules
