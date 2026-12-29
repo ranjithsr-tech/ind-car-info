@@ -70,6 +70,7 @@ To deploy to your own web server later: run `npm run build` (base defaults to `/
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, data flow, key modules, conventions, how to extend |
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | JSON files, mapping rules, optional fields, units, temporary images |
+| [docs/DATA_PIPELINE.md](docs/DATA_PIPELINE.md) | Brochure-to-JSON pipeline: rules, scan tool, findings, approach log |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | To-do list, known issues, tech debt, decision log |
 | [.kiro/specs/](.kiro/specs/) | Original requirements, design and task list |
 | [.kiro/steering/project-context.md](.kiro/steering/project-context.md) | Working rules for AI-assisted development (loaded automatically by Kiro) |

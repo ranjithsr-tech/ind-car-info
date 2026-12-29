@@ -7,6 +7,11 @@ Last updated after commit `4923a29`.
 Source: official brochures + official price list (facts only, never copied wording; PDFs stay out of the repo).
 
 - [x] Per-engine schema (`powertrains`, variant `powertrainId`): types, mapper, details table, compare engine picker, tests.
+- [x] Brochure scan (`tools/pipeline/scan.mjs`): 25 brochures (Maruti, Tata, Mahindra, Hyundai) inventoried; findings in `docs/DATA_PIPELINE.md`.
+- [ ] **Schema changes confirmed by the scan:** power as kW + PS (no brand uses bhp), boot space and tank per fuel with the measuring method, variants as trim x gearbox x fuel, per-variant feature states, bi-fuel petrol/CNG-mode figures.
+- [ ] **Feature catalogue** (`src/data/feature-catalogue.json`) and compare labels Yes / Not fitted / Not listed (see `DATA_PIPELINE.md`).
+- [ ] **Vision approach** on the pilot models (Dzire, Nexon, XUV 3XO) and the localhost review page.
+- [ ] After approaches are compared: delete rejected approach code (see cleanup rule in `DATA_PIPELINE.md`).
 - [ ] **Staging format**: one file per model, every extracted value with page number and the quoted source text (kept outside the repo or git-ignored), converted to `cars.json` entries only after review.
 - [ ] **Validation script** (`npm run validate:data`): types and units, ranges (power/torque/dimension sanity), CNG in km/kg, variant and engine ids resolve, no zeros, `sourceUrl` + `verifiedAt` present for every verified value.
 - [ ] **Variant-level equipment and airbags**: features and airbag count currently live at model level; brochures list them per variant. Add `variants[].features` / `variants[].airbags` before entering feature data.

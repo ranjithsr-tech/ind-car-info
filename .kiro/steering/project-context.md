@@ -37,6 +37,13 @@ Live visitors see `pages/ComingSoon`; `?show=true` grants remembered preview acc
 - Base-path aware: router uses `import.meta.env.BASE_URL`; absolute URLs via `absoluteAppUrl()`; self-hosted images via `localImageUrl()`.
 - Keep dependencies minimal; ask before adding packages.
 
+## Data pipeline (dev-only, see docs/DATA_PIPELINE.md)
+
+- Brochures live outside the repo (`C:\Users\Ranjithkumar\Downloads\Car-brochures\<brand>`). Extracted text, page images and staging go in `work/` (git-ignored; copyrighted material, never commit).
+- `tools/pipeline/` is not part of the website. Approaches are pluggable; delete rejected ones and their helpers once compared. Log decisions in `docs/DATA_PIPELINE.md`.
+- Run the scan with `node tools/pipeline/scan.mjs --src <folder>` (npm script args break in PowerShell).
+- Brochure power is kW/PS (never bhp); feature state absent means "Not listed", not "No".
+
 ## Workflow the user expects
 
 - Implement in small steps; after each change run: `npx tsc -p tsconfig.app.json --noEmit`, `npx vitest run`, `npx eslint .`, and `npm run build` when relevant.
