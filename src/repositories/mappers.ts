@@ -216,7 +216,6 @@ export function mapPowertrain(raw: RawPowertrain, defaults?: PowertrainDefaults)
     claimedRangeKm: posNum(raw.claimedRangeKm),
     acCharging: str(raw.charging?.ac),
     dcCharging: str(raw.charging?.dc),
-    sourceUrl: httpsUrl(raw.sourceUrl),
     verifiedAt: str(raw.verifiedAt),
   };
 }
@@ -239,7 +238,6 @@ function mapVariant(raw: RawVariant, powertrainIds: Set<string>): Variant | null
     transmission: mapTransmission(raw.transmission),
     exShowroomPrice: posNum(raw.priceExShowroomINR),
     priceVerifiedAt: str(raw.priceVerifiedAt),
-    sourceUrl: httpsUrl(raw.sourceUrl),
     // A link to an unknown powertrain is dropped rather than guessed.
     powertrainId: powertrainId && powertrainIds.has(powertrainId) ? powertrainId : null,
   };
@@ -326,7 +324,6 @@ export function mapCar(raw: RawCar, brands: Map<string, Brand>): Car | null {
       exShowroomMax: posNum(raw.price.exShowroomMax),
       cityDependent: raw.price.cityDependent !== false,
       verifiedAt: str(raw.price.priceLastVerified) ?? str(raw.price.verifiedAt),
-      sourceUrl: httpsUrl(raw.price.sourceUrl),
     },
     specs: {
       dimensions: {
@@ -337,7 +334,6 @@ export function mapCar(raw: RawCar, brands: Map<string, Brand>): Car | null {
         groundClearanceMm: posNum(s.dimensionsMm.groundClearance),
       },
       bootSpaceMethod: str(s.bootSpaceMethod),
-      sourceUrl: httpsUrl(s.sourceUrl),
       verifiedAt: str(s.verifiedAt),
     },
     variants,

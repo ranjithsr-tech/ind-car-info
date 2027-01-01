@@ -10,7 +10,7 @@ Turns official brochures into reviewed, structured facts for `src/data/*.json`. 
 
 - **Facts only.** Numbers, units and short labels (e.g. "Sunroof"). Never copy sentences, descriptions, footnote text or photos.
 - **Source material stays local.** Brochure PDFs, extracted text and page images live in `work/` (git-ignored) or on your disk. Never commit them.
-- **Every fact is traceable:** brochure, page and the value as printed, plus `sourceUrl` + `verifiedAt` once it reaches `cars.json`.
+- **Every fact is traceable:** brochure, page and the value as printed, plus `verifiedAt` once it reaches `cars.json`. Brochure and page stay in `work/` only; `cars.json` has no `sourceUrl`.
 - **Nothing is guessed.** Missing stays `null`. A person approves every fact on the review page before it can be merged.
 - **Approaches are pluggable and temporary.** Each extraction approach is a separate module under `tools/pipeline/approaches/<name>/` producing the same staging format. When an approach is rejected its folder is deleted, and the pipeline keeps only what the chosen approach(es) need. The decision and the reason go in the log below.
 

@@ -54,7 +54,6 @@ const PowertrainTable: React.FC<Props> = ({ powertrains, selectedId = null, boot
   const rows = powertrains.filter(hasPowertrainFigures);
   if (rows.length === 0) return null;
   const columns = COLUMNS.filter(c => rows.some(p => c.cell(p) !== null));
-  const source = rows.find(p => p.sourceUrl)?.sourceUrl ?? null;
   const verifiedAt = rows.find(p => p.verifiedAt)?.verifiedAt ?? null;
 
   return (
@@ -97,13 +96,7 @@ const PowertrainTable: React.FC<Props> = ({ powertrains, selectedId = null, boot
       {bootMethod && columns.some(c => c.key === 'boot') && (
         <p className="mt-2 text-xs text-text-muted">Boot space measured by {bootMethod}. Methods differ between brands, so compare across brands with care.</p>
       )}
-      {(verifiedAt || source) && (
-        <p className="mt-2 text-xs text-text-muted">
-          {verifiedAt && <>Verified {formatDate(verifiedAt)}</>}
-          {verifiedAt && source && ' · '}
-          {source && <a className="underline" href={source} target="_blank" rel="noopener noreferrer">source</a>}
-        </p>
-      )}
+      {verifiedAt && <p className="mt-2 text-xs text-text-muted">Verified {formatDate(verifiedAt)}</p>}
     </div>
   );
 };

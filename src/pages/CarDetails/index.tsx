@@ -128,13 +128,12 @@ const CarDetailsPage: React.FC = () => {
           {filledSections.map(s => <SpecTable key={s.title} title={s.title} specs={s.rows} />)}
           {pendingSections.length > 0 && (
             <DataNotice title="Awaiting verification" tone="info">
-              {pendingSections.join(', ')} for the {car.model} {pendingSections.length === 1 ? 'is' : 'are'} not yet verified from the official brochure, so {pendingSections.length === 1 ? 'it is' : 'they are'} not shown.
+              {pendingSections.join(', ')} for the {car.model} {pendingSections.length === 1 ? 'is' : 'are'} not yet verified, so {pendingSections.length === 1 ? 'it is' : 'they are'} not shown.
             </DataNotice>
           )}
           {car.specs.verifiedAt && (
             <p className="text-xs text-text-muted">
               Specifications verified {formatDate(car.specs.verifiedAt)}
-              {car.specs.sourceUrl && <> · <a className="underline" href={car.specs.sourceUrl} target="_blank" rel="noopener noreferrer">source</a></>}
             </p>
           )}
         </div>

@@ -119,7 +119,7 @@ How the app uses it:
 
 - **Facts only.** Enter numbers, names and yes/no features that are publicly available (from an official brochure, price list or website). Short factual labels such as "Sunroof" or "6 airbags" are fine.
 - **Never copy wording.** Don't paste sentences, marketing descriptions or editorial text from brochures or other sites. Don't use brochure photos. Write any descriptive text yourself and label it editorial.
-- **Cite and date.** Every changing fact (price, specs, ratings) needs a `sourceUrl` and `verifiedAt`. Prices come from the official price list, crash ratings from the official Bharat/Global NCAP site, not from brochures.
+- **Cite and date.** Changing facts (price, specs) carry `verifiedAt`. Car data has no `sourceUrl` (decision: source websites are not named in the repo). Crash ratings keep their official result link. Values come from official brochures first, cross-checked against other car websites; where no official information exists, the value from those sites is used.
 - **Missing means `null`.** Never estimate, never use 0.
 - **Keep source PDFs out of the repository** (copyright and size); store only the extracted values and the link.
 

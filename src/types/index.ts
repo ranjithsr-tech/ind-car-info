@@ -39,7 +39,6 @@ export interface Brand {
 // ─── Car ──────────────────────────────────────────────────────────────────────
 
 export interface Verification {
-  sourceUrl: string | null;
   verifiedAt: string | null;
 }
 
@@ -108,7 +107,6 @@ export interface Variant {
   transmission: TransmissionType | null;
   exShowroomPrice: number | null;
   priceVerifiedAt: string | null;
-  sourceUrl: string | null;
   /** Engine + gearbox this variant is sold with, when the data says so. */
   powertrainId: string | null;
 }

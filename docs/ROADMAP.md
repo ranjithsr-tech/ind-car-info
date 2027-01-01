@@ -49,7 +49,7 @@ Done in repo: history scanned (no secrets ever committed), `SECURITY.md`, Depend
 
 The UI already reads these fields; adding them to JSON needs no code change (see `DATA_SCHEMA.md`):
 
-- [ ] Verified ex-showroom prices with `verifiedAt` + `sourceUrl` (budget pages and price filter are empty until then).
+- [ ] Verified ex-showroom prices with `verifiedAt` (budget pages and price filter are empty until then).
 - [ ] Engine and gearbox options (`powertrains`: power, torque, claimed & real-world mileage, battery/range) per model; dimensions, boot, tank. Schema is ready, see `DATA_SCHEMA.md`.
 - [ ] Variant names for the other 99 models; variant-level prices and `powertrainId` links.
 - [ ] Safety: airbags, Bharat/Global NCAP with protocol, tested variant and source URL.

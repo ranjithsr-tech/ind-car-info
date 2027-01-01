@@ -21,7 +21,6 @@ export interface RawBrand {
 }
 
 export interface RawSourceRef {
-  sourceUrl?: string | null;
   verifiedAt?: string | null;
 }
 
@@ -108,7 +107,6 @@ export interface RawVariant {
   priceExShowroomINR: number | null;
   dataStatus?: string;
   priceVerifiedAt?: string | null;
-  sourceUrl?: string | null;
 }
 
 export interface RawImages {
