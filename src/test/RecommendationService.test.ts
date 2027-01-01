@@ -34,7 +34,7 @@ describe('budget recommendations', () => {
   });
 
   it('budget matches on the real dataset only include priced models', () => {
-    expect(recommendationService.getBestCarsByBudget(2500000).length).toBe(24);
+    expect(recommendationService.getBestCarsByBudget(2500000).length).toBe(27);
     expect(recommendationService.getBestCarsByBudget(340000)).toEqual([]);
   });
 });

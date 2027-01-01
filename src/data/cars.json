@@ -3732,7 +3732,7 @@
         "transmission": "automatic",
         "powertrainId": "e-vitara-49kwh",
         "priceExShowroomINR": 1619000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 1708575
       },
       {
         "id": "e-vitara-zeta-ev",
@@ -3741,7 +3741,7 @@
         "transmission": "automatic",
         "powertrainId": "e-vitara-61kwh",
         "priceExShowroomINR": 1794000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 1891585
       },
       {
         "id": "e-vitara-alpha-ev",
@@ -3750,7 +3750,7 @@
         "transmission": "automatic",
         "powertrainId": "e-vitara-61kwh",
         "priceExShowroomINR": 1999000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 2105968
       }
     ],
     "images": {
@@ -3785,7 +3785,7 @@
         "images"
       ],
       "lastChecked": "2027-01-01",
-      "note": "Specs: other car websites (no brochure; sheet had none). On-road prices not published."
+      "note": "Specs: other car websites (no brochure; sheet had none)."
     },
     "powertrains": [
       {
@@ -7772,7 +7772,7 @@
         "transmission": "automatic",
         "powertrainId": "tiago-ev-19kwh",
         "priceExShowroomINR": 699000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 734153
       },
       {
         "id": "tiago-ev-pure-plus-mr-ev",
@@ -7781,7 +7781,7 @@
         "transmission": "automatic",
         "powertrainId": "tiago-ev-19kwh",
         "priceExShowroomINR": 874000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 915115
       },
       {
         "id": "tiago-ev-pure-plus-lr-ev",
@@ -7790,7 +7790,7 @@
         "transmission": "automatic",
         "powertrainId": "tiago-ev-24kwh",
         "priceExShowroomINR": 974000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 1018522
       },
       {
         "id": "tiago-ev-creative-plus-lr-ev",
@@ -7799,7 +7799,7 @@
         "transmission": "automatic",
         "powertrainId": "tiago-ev-24kwh",
         "priceExShowroomINR": 1019000,
-        "priceOnRoadINR": null
+        "priceOnRoadINR": 1075245
       }
     ],
     "images": {
@@ -7834,7 +7834,7 @@
         "images"
       ],
       "lastChecked": "2027-01-01",
-      "note": "Specs: other car websites (sheet listed the previous model). Motor power only published in bhp. On-road prices not published."
+      "note": "Specs: other car websites (sheet listed the previous model). Motor power only published in bhp."
     },
     "powertrains": [
       {
@@ -7886,7 +7886,7 @@
     "brandId": "tata",
     "name": "Nexon EV",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "electric-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -7897,8 +7897,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1249000,
+      "exShowroomMax": 1779000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -7910,11 +7910,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3995,
+        "width": 1802,
+        "height": 1625,
+        "wheelbase": 2498,
+        "groundClearance": 190
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -7927,16 +7927,64 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-nexon-ev-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "nexon-ev-creative-plus-mr-ev",
+        "name": "Creative+ MR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-30kwh",
+        "priceExShowroomINR": 1249000,
+        "priceOnRoadINR": 1321640
+      },
+      {
+        "id": "nexon-ev-fearless-mr-ev",
+        "name": "Fearless MR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-30kwh",
+        "priceExShowroomINR": 1329000,
+        "priceOnRoadINR": 1405301
+      },
+      {
+        "id": "nexon-ev-creative-45-ev",
+        "name": "Creative 45",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-45kwh",
+        "priceExShowroomINR": 1444000,
+        "priceOnRoadINR": 1525565
+      },
+      {
+        "id": "nexon-ev-fearless-45-ev",
+        "name": "Fearless 45",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-45kwh",
+        "priceExShowroomINR": 1544000,
+        "priceOnRoadINR": 1630142
+      },
+      {
+        "id": "nexon-ev-empowered-45-ev",
+        "name": "Empowered 45",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-45kwh",
+        "priceExShowroomINR": 1644000,
+        "priceOnRoadINR": 1734719
+      },
+      {
+        "id": "nexon-ev-empowered-plus-a-45-ev",
+        "name": "Empowered+ A 45",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "nexon-ev-45kwh",
+        "priceExShowroomINR": 1779000,
+        "priceOnRoadINR": 1875898
       }
     ],
     "images": {
@@ -7956,26 +8004,66 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites and supplied sheet (no brochure). 30 kWh motor output only published in bhp."
+    },
+    "powertrains": [
+      {
+        "id": "nexon-ev-30kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 350,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "30 kWh (MR)",
+        "batteryKwh": 30,
+        "claimedRangeKm": 275
+      },
+      {
+        "id": "nexon-ev-45kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": 106,
+        "maxPowerPs": null,
+        "maxTorque": 215,
+        "bootSpaceLitres": 350,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "45 kWh",
+        "batteryKwh": 45,
+        "claimedRangeKm": 489,
+        "charging": {
+          "ac": "7.2 kW, 6 h 36 min (10-100%)",
+          "dc": "60 kW, 40 min (10-80%)"
+        }
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -7983,7 +8071,7 @@
     "brandId": "tata",
     "name": "Punch EV",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "electric-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -7994,8 +8082,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 989000,
+      "exShowroomMax": 1309000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -8007,11 +8095,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
+        "length": 3880,
+        "width": 1742,
+        "height": 1622,
         "wheelbase": null,
-        "groundClearance": null
+        "groundClearance": 195
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -8024,16 +8112,64 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-punch-ev-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "punch-ev-smart-30-ev",
+        "name": "Smart 30",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-30kwh",
+        "priceExShowroomINR": 989000,
+        "priceOnRoadINR": 1039849
+      },
+      {
+        "id": "punch-ev-smart-plus-30-ev",
+        "name": "Smart+ 30",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-30kwh",
+        "priceExShowroomINR": 1049000,
+        "priceOnRoadINR": 1112485
+      },
+      {
+        "id": "punch-ev-smart-plus-40-ev",
+        "name": "Smart+ 40",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-40kwh",
+        "priceExShowroomINR": 1129000,
+        "priceOnRoadINR": 1196147
+      },
+      {
+        "id": "punch-ev-adventure-40-ev",
+        "name": "Adventure 40",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-40kwh",
+        "priceExShowroomINR": 1204000,
+        "priceOnRoadINR": 1274580
+      },
+      {
+        "id": "punch-ev-empowered-40-ev",
+        "name": "Empowered 40",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-40kwh",
+        "priceExShowroomINR": 1279000,
+        "priceOnRoadINR": 1353013
+      },
+      {
+        "id": "punch-ev-empowered-plus-s-40-ev",
+        "name": "Empowered+ S 40",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "punch-ev-40kwh",
+        "priceExShowroomINR": 1309000,
+        "priceOnRoadINR": 1384386
       }
     ],
     "images": {
@@ -8053,26 +8189,62 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites and supplied sheet (no brochure). Motor output only published in bhp."
+    },
+    "powertrains": [
+      {
+        "id": "punch-ev-30kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 366,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "30 kWh",
+        "batteryKwh": 30,
+        "claimedRangeKm": 275
+      },
+      {
+        "id": "punch-ev-40kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 366,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "40 kWh",
+        "batteryKwh": 40,
+        "claimedRangeKm": 355
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -8080,7 +8252,7 @@
     "brandId": "tata",
     "name": "Curvv EV",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "electric-coupe-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -8091,8 +8263,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1729000,
+      "exShowroomMax": 1949000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -8104,11 +8276,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
+        "length": 4310,
+        "width": 1810,
+        "height": 1637,
         "wheelbase": null,
-        "groundClearance": null
+        "groundClearance": 186
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -8121,16 +8293,28 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-curvv-ev-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "curvv-ev-accomplished-x-55-ev",
+        "name": "Accomplished X 55",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "curvv-ev-55kwh",
+        "priceExShowroomINR": 1729000,
+        "priceOnRoadINR": 1823610
+      },
+      {
+        "id": "curvv-ev-empowered-x-55-ev",
+        "name": "Empowered X 55",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "curvv-ev-55kwh",
+        "priceExShowroomINR": 1949000,
+        "priceOnRoadINR": 2053679
       }
     ],
     "images": {
@@ -8150,26 +8334,49 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official EV website figures (supplied sheet) and other car websites."
+    },
+    "powertrains": [
+      {
+        "id": "curvv-ev-55kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": 123,
+        "maxPowerPs": null,
+        "maxTorque": 215,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "55 kWh",
+        "batteryKwh": 55,
+        "claimedRangeKm": 502,
+        "charging": {
+          "ac": "7.2 kW, 7.6 h (10-100%)",
+          "dc": "70 kW, 40 min (10-80%)"
+        }
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {

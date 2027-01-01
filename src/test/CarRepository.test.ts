@@ -11,8 +11,8 @@ const PRICED = [
   'maruti-suzuki-alto-k10', 'maruti-suzuki-baleno', 'maruti-suzuki-brezza', 'maruti-suzuki-celerio', 'maruti-suzuki-dzire',
   'maruti-suzuki-e-vitara', 'maruti-suzuki-ertiga', 'maruti-suzuki-fronx', 'maruti-suzuki-grand-vitara', 'maruti-suzuki-invicto',
   'maruti-suzuki-jimny', 'maruti-suzuki-s-presso', 'maruti-suzuki-swift', 'maruti-suzuki-victoris', 'maruti-suzuki-wagon-r',
-  'maruti-suzuki-xl6', 'tata-altroz', 'tata-curvv', 'tata-harrier', 'tata-nexon', 'tata-punch', 'tata-safari',
-  'tata-sierra', 'tata-tiago', 'tata-tiago-ev',
+  'maruti-suzuki-xl6', 'tata-altroz', 'tata-curvv', 'tata-curvv-ev', 'tata-harrier', 'tata-nexon', 'tata-nexon-ev',
+  'tata-punch', 'tata-punch-ev', 'tata-safari', 'tata-sierra', 'tata-tiago', 'tata-tiago-ev',
 ];
 
 describe('real dataset integration', () => {
