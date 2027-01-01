@@ -114,6 +114,6 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 
 ## Decision: brand visibility
 
-- Brands with no catalogue models are hidden (18 of 33 shown). Set `SHOW_BRANDS_WITHOUT_MODELS` in `src/constants/index.ts` to `true` to show all 33 again (update the two brand-count test assertions).
-- **Long-term goal:** every brand (all 33, including BMW, Audi and the rest) shows all of its current models. Data is added progressively, brand by brand, from official sources. A brand appears automatically once it has at least one model in `cars.json`, so no code change is needed as coverage grows. The flag stays `false` so that empty brand pages never show.
+- Brands with no catalogue models are hidden (18 of 33 shown). Set `HIDE_EMPTY_BRANDS` in `src/constants/index.ts` to `false` to show all 33 again (update the two brand-count test assertions).
+- **Long-term goal:** every brand (all 33, including BMW, Audi and the rest) shows all of its current models. Data is added progressively, brand by brand, from official sources. A brand appears automatically once it has at least one model in `cars.json`, so no code change is needed as coverage grows. The flag `HIDE_EMPTY_BRANDS` keeps empty brand pages hidden until then, and can be removed once every brand has models.
 - Focus order for data entry: Maruti Suzuki, Tata, Mahindra, Hyundai first (brochures in hand), then Toyota, Kia, Honda.
