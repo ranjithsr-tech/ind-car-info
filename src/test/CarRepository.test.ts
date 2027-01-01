@@ -9,7 +9,7 @@ import { buildFixture } from './fixtures';
 describe('real dataset integration', () => {
   it('loads every car and brand from the JSON files', () => {
     expect(carRepository.getAllCars()).toHaveLength(104);
-    expect(brandRepository.getAllBrands()).toHaveLength(33);
+    expect(brandRepository.getAllBrands()).toHaveLength(18);
     expect(dataset.rejectedCarIds).toEqual([]);
   });
 

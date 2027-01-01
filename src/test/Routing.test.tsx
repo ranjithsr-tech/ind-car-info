@@ -33,7 +33,7 @@ describe('routing', () => {
   it('home page renders catalogue stats from the dataset', async () => {
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: /find the right car/i })).toBeInTheDocument();
-    expect(screen.getByText(/Browse 104 models from 33 brands/)).toBeInTheDocument();
+    expect(screen.getByText(/Browse 104 models from 18 brands/)).toBeInTheDocument();
   });
 
   it('car listing reads filters from the URL', async () => {

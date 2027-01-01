@@ -111,3 +111,8 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 | Renamed CarVista India → CarLoverz; localStorage keys keep `carvista_` prefix | Name matches the domain; keeping keys avoids wiping saved cars/preview access |
 | Removed stock photos; illustrations everywhere | User plans AI-generated images; consistent placeholders until then |
 | Coming-soon gate via build flag + `?show=true` remembered in localStorage | Hide unfinished site from visitors while allowing previews; one-line launch switch |
+
+## Decision: brand visibility
+
+- Brands with no catalogue models are hidden (18 of 33 shown). Set `SHOW_BRANDS_WITHOUT_MODELS` in `src/constants/index.ts` to `true` to show all 33 again (update the two brand-count test assertions).
+- Focus order for data entry: Maruti Suzuki, Tata, Mahindra, Hyundai first (brochures in hand), then Toyota, Kia, Honda.

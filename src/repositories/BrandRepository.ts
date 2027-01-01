@@ -1,4 +1,5 @@
 import type { Brand } from '@/types';
+import { SHOW_BRANDS_WITHOUT_MODELS } from '@/constants';
 import { dataset } from './dataset';
 
 export interface IBrandRepository {
@@ -12,9 +13,13 @@ export interface IBrandRepository {
 class StaticBrandRepository implements IBrandRepository {
   private readonly counts: Map<string, number>;
 
-  constructor(private readonly brands: Brand[], carBrandIds: string[]) {
+  private readonly brands: Brand[];
+  constructor(allBrands: Brand[], carBrandIds: string[]) {
     this.counts = new Map();
     for (const id of carBrandIds) this.counts.set(id, (this.counts.get(id) ?? 0) + 1);
+    this.brands = SHOW_BRANDS_WITHOUT_MODELS
+      ? allBrands
+      : allBrands.filter(b => (this.counts.get(b.id) ?? 0) > 0);
   }
 
   getAllBrands(): Brand[] {

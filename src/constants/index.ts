@@ -1,5 +1,8 @@
 import type { BodyType, BudgetCategory, FuelType, SortOption, TransmissionGroup, TransmissionType } from '@/types';
 
+/** Brands with no catalogue models are hidden everywhere until this is set to true. */
+export const SHOW_BRANDS_WITHOUT_MODELS = false;
+
 export const BUDGET_CATEGORIES: BudgetCategory[] = [
   { id: 'under-5l',  label: 'Under ₹5 Lakh',  min: 0,       max: 500000 },
   { id: 'under-8l',  label: 'Under ₹8 Lakh',  min: 0,       max: 800000 },
