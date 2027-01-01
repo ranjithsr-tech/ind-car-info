@@ -6,7 +6,7 @@ Last updated after commit `4923a29`.
 
 Source order: official brochures first, then the user's data sheets, cross-checked against other car websites; where nothing official exists, the website value is used. Facts only, never copied wording; PDFs and website pages stay out of the repo (git-ignored `work/`). No source website is named in the repo.
 
-Progress: 11 models entered (Tata Nexon; Maruti Dzire, Alto K10, S-Presso, Wagon R, Celerio, Swift, Baleno, Brezza, Fronx, Grand Vitara), with per-variant ex-showroom and on-road prices. Next: remaining Maruti models (Victoris, Jimny, Ertiga, XL6, Invicto, e Vitara), then Tata, Mahindra, Hyundai as the user supplies sheets.
+Progress: 17 models entered (Tata Nexon; all 16 Maruti Suzuki models), with per-variant ex-showroom and on-road prices (e Vitara: ex-showroom only). Next: Tata, Mahindra, Hyundai, then the other brands, as the user supplies sheets.
 
 - [x] Per-engine schema (`powertrains`, variant `powertrainId`): types, mapper, details table, compare engine picker, tests.
 - [x] Brochure scan (`tools/pipeline/scan.mjs`): 25 brochures (Maruti, Tata, Mahindra, Hyundai) inventoried; findings in `docs/DATA_PIPELINE.md`.

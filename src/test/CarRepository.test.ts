@@ -7,7 +7,12 @@ import { getMinPrice } from '@/utils/carHelpers';
 import { buildFixture } from './fixtures';
 
 /** Models with entered prices and on-sale status (real dataset facts; update deliberately). */
-const PRICED = ['maruti-suzuki-alto-k10', 'maruti-suzuki-baleno', 'maruti-suzuki-brezza', 'maruti-suzuki-celerio', 'maruti-suzuki-dzire', 'maruti-suzuki-fronx', 'maruti-suzuki-grand-vitara', 'maruti-suzuki-s-presso', 'maruti-suzuki-swift', 'maruti-suzuki-wagon-r', 'tata-nexon'];
+const PRICED = [
+  'maruti-suzuki-alto-k10', 'maruti-suzuki-baleno', 'maruti-suzuki-brezza', 'maruti-suzuki-celerio', 'maruti-suzuki-dzire',
+  'maruti-suzuki-e-vitara', 'maruti-suzuki-ertiga', 'maruti-suzuki-fronx', 'maruti-suzuki-grand-vitara', 'maruti-suzuki-invicto',
+  'maruti-suzuki-jimny', 'maruti-suzuki-s-presso', 'maruti-suzuki-swift', 'maruti-suzuki-victoris', 'maruti-suzuki-wagon-r',
+  'maruti-suzuki-xl6', 'tata-nexon',
+];
 
 describe('real dataset integration', () => {
   it('loads every car and brand from the JSON files', () => {

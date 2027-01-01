@@ -2610,7 +2610,7 @@
     "brandId": "maruti-suzuki",
     "name": "Victoris",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "midsize-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -2620,12 +2620,13 @@
     ],
     "transmissionTypes": [
       "manual",
-      "automatic"
+      "automatic",
+      "cvt"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1059900,
+      "exShowroomMax": 1998900,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -2637,11 +2638,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 4360,
+        "width": 1795,
+        "height": 1655,
+        "wheelbase": 2600,
+        "groundClearance": 210
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -2654,16 +2655,199 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-victoris-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "victoris-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1059900,
+        "priceOnRoadINR": 1233051
+      },
+      {
+        "id": "victoris-lxi-cng-mt",
+        "name": "LXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "victoris-cng-mt",
+        "priceExShowroomINR": 1164900,
+        "priceOnRoadINR": 1353465
+      },
+      {
+        "id": "victoris-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1179900,
+        "priceOnRoadINR": 1370667
+      },
+      {
+        "id": "victoris-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "victoris-cng-mt",
+        "priceExShowroomINR": 1284900,
+        "priceOnRoadINR": 1491081
+      },
+      {
+        "id": "victoris-vxi-at",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-at",
+        "priceExShowroomINR": 1340900,
+        "priceOnRoadINR": 1555302
+      },
+      {
+        "id": "victoris-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1361900,
+        "priceOnRoadINR": 1579385
+      },
+      {
+        "id": "victoris-zxi-o-mt",
+        "name": "ZXi (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1369000,
+        "priceOnRoadINR": 1587527
+      },
+      {
+        "id": "victoris-zxi-cng-mt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "victoris-cng-mt",
+        "priceExShowroomINR": 1466900,
+        "priceOnRoadINR": 1699799
+      },
+      {
+        "id": "victoris-zxi-at",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-at",
+        "priceExShowroomINR": 1517900,
+        "priceOnRoadINR": 1758286
+      },
+      {
+        "id": "victoris-zxi-o-at",
+        "name": "ZXi (O)",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-at",
+        "priceExShowroomINR": 1525000,
+        "priceOnRoadINR": 1766428
+      },
+      {
+        "id": "victoris-zxi-plus-mt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1538900,
+        "priceOnRoadINR": 1782369
+      },
+      {
+        "id": "victoris-zxi-plus-o-mt",
+        "name": "ZXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "victoris-petrol-mt",
+        "priceExShowroomINR": 1548000,
+        "priceOnRoadINR": 1792805
+      },
+      {
+        "id": "victoris-vxi-hybrid-cvt",
+        "name": "VXi Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "victoris-strong-hybrid-cvt",
+        "priceExShowroomINR": 1642900,
+        "priceOnRoadINR": 1901636
+      },
+      {
+        "id": "victoris-zxi-plus-at",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-at",
+        "priceExShowroomINR": 1733900,
+        "priceOnRoadINR": 2005995
+      },
+      {
+        "id": "victoris-zxi-plus-o-at",
+        "name": "ZXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-at",
+        "priceExShowroomINR": 1743000,
+        "priceOnRoadINR": 2016431
+      },
+      {
+        "id": "victoris-zxi-hybrid-cvt",
+        "name": "ZXi Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "victoris-strong-hybrid-cvt",
+        "priceExShowroomINR": 1784900,
+        "priceOnRoadINR": 2064482
+      },
+      {
+        "id": "victoris-zxi-o-hybrid-cvt",
+        "name": "ZXi (O) Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "victoris-strong-hybrid-cvt",
+        "priceExShowroomINR": 1843900,
+        "priceOnRoadINR": 2132144
+      },
+      {
+        "id": "victoris-zxi-plus-awd-at",
+        "name": "ZXi+ AWD",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-awd-at",
+        "priceExShowroomINR": 1868900,
+        "priceOnRoadINR": 2160814
+      },
+      {
+        "id": "victoris-zxi-plus-o-awd-at",
+        "name": "ZXi+ (O) AWD",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "victoris-petrol-awd-at",
+        "priceExShowroomINR": 1926900,
+        "priceOnRoadINR": 2227328
+      },
+      {
+        "id": "victoris-zxi-plus-hybrid-cvt",
+        "name": "ZXi+ Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "victoris-strong-hybrid-cvt",
+        "priceExShowroomINR": 1951900,
+        "priceOnRoadINR": 2255998
+      },
+      {
+        "id": "victoris-zxi-plus-o-hybrid-cvt",
+        "name": "ZXi+ (O) Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "victoris-strong-hybrid-cvt",
+        "priceExShowroomINR": 1998900,
+        "priceOnRoadINR": 2309898
       }
     ],
     "images": {
@@ -2683,26 +2867,99 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet and other car websites (no brochure). Power only published in bhp. Hybrid torque 141 Nm is combined output, not stored."
+    },
+    "powertrains": [
+      {
+        "id": "victoris-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 439,
+        "fuelTankLitres": 45,
+        "claimedMileage": 21.18,
+        "realWorldMileage": null
+      },
+      {
+        "id": "victoris-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 439,
+        "fuelTankLitres": 45,
+        "claimedMileage": 21.06,
+        "realWorldMileage": null
+      },
+      {
+        "id": "victoris-petrol-awd-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 439,
+        "fuelTankLitres": 45,
+        "claimedMileage": 19.07,
+        "realWorldMileage": null,
+        "name": "Petrol 6AT AllGrip (AWD)"
+      },
+      {
+        "id": "victoris-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C CNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 121.5,
+        "bootSpaceLitres": 320,
+        "fuelTankLitres": 45,
+        "claimedMileage": 27.02,
+        "realWorldMileage": null
+      },
+      {
+        "id": "victoris-strong-hybrid-cvt",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "displacementCc": 1490,
+        "configuration": "M15D strong hybrid",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 45,
+        "claimedMileage": 28.65,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -2710,7 +2967,7 @@
     "brandId": "maruti-suzuki",
     "name": "Jimny",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "off-road-suv",
     "seatingCapacity": 4,
     "fuelTypes": [
@@ -2722,8 +2979,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1269000,
+      "exShowroomMax": 1461700,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -2735,11 +2992,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3985,
+        "width": 1645,
+        "height": 1720,
+        "wheelbase": 2590,
+        "groundClearance": 210
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -2752,16 +3009,46 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-jimny-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "jimny-zeta-mt",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "jimny-petrol-mt",
+        "priceExShowroomINR": 1269000,
+        "priceOnRoadINR": 1472847
+      },
+      {
+        "id": "jimny-alpha-mt",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "jimny-petrol-mt",
+        "priceExShowroomINR": 1371100,
+        "priceOnRoadINR": 1589936
+      },
+      {
+        "id": "jimny-zeta-at",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "jimny-petrol-at",
+        "priceExShowroomINR": 1375000,
+        "priceOnRoadINR": 1594408
+      },
+      {
+        "id": "jimny-alpha-at",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "jimny-petrol-at",
+        "priceExShowroomINR": 1461700,
+        "priceOnRoadINR": 1693836
       }
     ],
     "images": {
@@ -2781,26 +3068,57 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet and other car websites (no brochure)."
+    },
+    "powertrains": [
+      {
+        "id": "jimny-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15B, 4WD",
+        "maxPowerKw": null,
+        "maxPowerPs": 105,
+        "maxTorque": 134.2,
+        "bootSpaceLitres": 211,
+        "fuelTankLitres": 40,
+        "claimedMileage": 16.94,
+        "realWorldMileage": null
+      },
+      {
+        "id": "jimny-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15B, 4WD",
+        "maxPowerKw": null,
+        "maxPowerPs": 105,
+        "maxTorque": 134.2,
+        "bootSpaceLitres": 211,
+        "fuelTankLitres": 40,
+        "claimedMileage": 16.39,
+        "realWorldMileage": null,
+        "name": "Petrol 4AT (4WD)"
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -2808,7 +3126,7 @@
     "brandId": "maruti-suzuki",
     "name": "Ertiga",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "muv",
     "seatingCapacity": 7,
     "fuelTypes": [
@@ -2821,8 +3139,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 895000,
+      "exShowroomMax": 1319100,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -2834,10 +3152,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 4435,
+        "width": 1735,
+        "height": 1690,
+        "wheelbase": 2740,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -2851,16 +3169,91 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-ertiga-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "ertiga-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "ertiga-petrol-mt",
+        "priceExShowroomINR": 895000,
+        "priceOnRoadINR": 1008143
+      },
+      {
+        "id": "ertiga-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "ertiga-petrol-mt",
+        "priceExShowroomINR": 998800,
+        "priceOnRoadINR": 1123029
+      },
+      {
+        "id": "ertiga-vxi-at",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "ertiga-petrol-at",
+        "priceExShowroomINR": 1105720,
+        "priceOnRoadINR": 1285597
+      },
+      {
+        "id": "ertiga-zxi-plus-mt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "ertiga-petrol-mt",
+        "priceExShowroomINR": 1184100,
+        "priceOnRoadINR": 1375483
+      },
+      {
+        "id": "ertiga-zxi-cng-mt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "ertiga-cng-mt",
+        "priceExShowroomINR": 1205000,
+        "priceOnRoadINR": 1399452
+      },
+      {
+        "id": "ertiga-zxi-at",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "ertiga-petrol-at",
+        "priceExShowroomINR": 1241500,
+        "priceOnRoadINR": 1441310
+      },
+      {
+        "id": "ertiga-zxi-plus-at",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "ertiga-petrol-at",
+        "priceExShowroomINR": 1319100,
+        "priceOnRoadINR": 1530302
+      },
+      {
+        "id": "ertiga-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "ertiga-cng-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "ertiga-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "ertiga-petrol-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -2880,26 +3273,70 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet and other car websites (no brochure). Power only published in bhp."
+    },
+    "powertrains": [
+      {
+        "id": "ertiga-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 209,
+        "fuelTankLitres": 45,
+        "claimedMileage": 20.51,
+        "realWorldMileage": null
+      },
+      {
+        "id": "ertiga-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 209,
+        "fuelTankLitres": 45,
+        "claimedMileage": 20.3,
+        "realWorldMileage": null
+      },
+      {
+        "id": "ertiga-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C CNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 121.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 45,
+        "claimedMileage": 26.11,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -2907,7 +3344,7 @@
     "brandId": "maruti-suzuki",
     "name": "XL6",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "muv",
     "seatingCapacity": 6,
     "fuelTypes": [
@@ -2920,8 +3357,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1239100,
+      "exShowroomMax": 1457100,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -2933,10 +3370,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 4485,
+        "width": 1775,
+        "height": 1745,
+        "wheelbase": 2740,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -2950,16 +3387,73 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-xl6-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "xl6-alpha-mt",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "xl6-petrol-mt",
+        "priceExShowroomINR": 1239100,
+        "priceOnRoadINR": 1438558
+      },
+      {
+        "id": "xl6-zeta-at",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "xl6-petrol-at",
+        "priceExShowroomINR": 1302300,
+        "priceOnRoadINR": 1511036
+      },
+      {
+        "id": "xl6-alpha-plus-mt",
+        "name": "Alpha+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "xl6-petrol-mt",
+        "priceExShowroomINR": 1322100,
+        "priceOnRoadINR": 1533742
+      },
+      {
+        "id": "xl6-alpha-at",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "xl6-petrol-at",
+        "priceExShowroomINR": 1398800,
+        "priceOnRoadINR": 1621702
+      },
+      {
+        "id": "xl6-alpha-plus-at",
+        "name": "Alpha+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "xl6-petrol-at",
+        "priceExShowroomINR": 1457100,
+        "priceOnRoadINR": 1688561
+      },
+      {
+        "id": "xl6-zeta-mt",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "xl6-petrol-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "xl6-zeta-cng-mt",
+        "name": "Zeta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "xl6-cng-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -2979,26 +3473,71 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet (brochure power) and other car websites."
+    },
+    "powertrains": [
+      {
+        "id": "xl6-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": 75.8,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 209,
+        "fuelTankLitres": 45,
+        "claimedMileage": 20.9,
+        "realWorldMileage": null
+      },
+      {
+        "id": "xl6-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": 75.8,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 209,
+        "fuelTankLitres": 45,
+        "claimedMileage": 20.27,
+        "realWorldMileage": null
+      },
+      {
+        "id": "xl6-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C CNG",
+        "maxPowerKw": 64.6,
+        "maxPowerPs": null,
+        "maxTorque": 121.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 45,
+        "claimedMileage": 26.23,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -3006,19 +3545,19 @@
     "brandId": "maruti-suzuki",
     "name": "Invicto",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "premium-muv",
     "seatingCapacity": 7,
     "fuelTypes": [
       "strong-hybrid"
     ],
     "transmissionTypes": [
-      "automatic"
+      "cvt"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 2527400,
+      "exShowroomMax": 2562300,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -3030,11 +3569,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 4755,
+        "width": 1850,
+        "height": 1790,
+        "wheelbase": 2850,
+        "groundClearance": 185
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -3047,16 +3586,37 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-invicto-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "invicto-zeta-plus-7-seater-cvt",
+        "name": "Zeta+ 7-seater",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "invicto-strong-hybrid-cvt",
+        "priceExShowroomINR": 2527400,
+        "priceOnRoadINR": 2936899
+      },
+      {
+        "id": "invicto-zeta-plus-8-seater-cvt",
+        "name": "Zeta+ 8-seater",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "invicto-strong-hybrid-cvt",
+        "priceExShowroomINR": 2562300,
+        "priceOnRoadINR": 2976984
+      },
+      {
+        "id": "invicto-alpha-plus-7-seater-cvt",
+        "name": "Alpha+ 7-seater",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "invicto-strong-hybrid-cvt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -3076,26 +3636,42 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites (no brochure; sheet had none). Combined power only published in bhp."
+    },
+    "powertrains": [
+      {
+        "id": "invicto-strong-hybrid-cvt",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "displacementCc": 1987,
+        "configuration": "2.0L strong hybrid",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 239,
+        "fuelTankLitres": 52,
+        "claimedMileage": 22.16,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -3103,7 +3679,7 @@
     "brandId": "maruti-suzuki",
     "name": "e Vitara",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "electric-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -3114,8 +3690,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1619000,
+      "exShowroomMax": 1999000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -3127,11 +3703,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 4275,
+        "width": 1800,
+        "height": 1640,
+        "wheelbase": 2700,
+        "groundClearance": 185
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -3144,16 +3720,37 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-e-vitara-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "e-vitara-delta-ev",
+        "name": "Delta",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "e-vitara-49kwh",
+        "priceExShowroomINR": 1619000,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "e-vitara-zeta-ev",
+        "name": "Zeta",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "e-vitara-61kwh",
+        "priceExShowroomINR": 1794000,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "e-vitara-alpha-ev",
+        "name": "Alpha",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "e-vitara-61kwh",
+        "priceExShowroomINR": 1999000,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -3173,26 +3770,66 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites (no brochure; sheet had none). On-road prices not published."
+    },
+    "powertrains": [
+      {
+        "id": "e-vitara-49kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 310,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "49 kWh",
+        "batteryKwh": 49,
+        "claimedRangeKm": 440
+      },
+      {
+        "id": "e-vitara-61kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": 128,
+        "maxPowerPs": null,
+        "maxTorque": 193,
+        "bootSpaceLitres": 310,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "61 kWh",
+        "batteryKwh": 61,
+        "claimedRangeKm": 543,
+        "charging": {
+          "ac": "7.4 kW, 9 h (10-100%)",
+          "dc": "45 min (10-80%)"
+        }
+      }
+    ],
+    "safety": {
+      "airbags": 7,
+      "ncap": null
     }
   },
   {
