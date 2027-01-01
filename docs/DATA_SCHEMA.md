@@ -135,4 +135,4 @@ Prices: integer INR, ex-showroom. Dimensions: mm. Boot/fuel tank: litres (CNG ta
 
 ## On-road price
 
-On-road price is stored per variant as `priceOnRoadINR` with the `onRoadCity` it was shown for (a default city, not the user's). It is indicative only and always displayed with the city and the word \"indicative\". Ex-showroom and on-road stay separate fields. The city is a known weakness to refine later by cross-checking.
+On-road price is stored per variant as `priceOnRoadINR` with the `onRoadCity` it was shown for (a default city, not the user's). It is indicative only and always displayed with the city and the word "indicative". Ex-showroom and on-road stay separate fields. The city is a known weakness to refine later by cross-checking.
