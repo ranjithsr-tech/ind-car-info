@@ -4,7 +4,9 @@ Last updated after commit `4923a29`.
 
 ## Data entry pipeline (planned order)
 
-Source: official brochures + official price list (facts only, never copied wording; PDFs stay out of the repo).
+Source order: official brochures first, then the user's data sheets, cross-checked against other car websites; where nothing official exists, the website value is used. Facts only, never copied wording; PDFs and website pages stay out of the repo (git-ignored `work/`). No source website is named in the repo.
+
+Progress: 11 models entered (Tata Nexon; Maruti Dzire, Alto K10, S-Presso, Wagon R, Celerio, Swift, Baleno, Brezza, Fronx, Grand Vitara), with per-variant ex-showroom and on-road prices. Next: remaining Maruti models (Victoris, Jimny, Ertiga, XL6, Invicto, e Vitara), then Tata, Mahindra, Hyundai as the user supplies sheets.
 
 - [x] Per-engine schema (`powertrains`, variant `powertrainId`): types, mapper, details table, compare engine picker, tests.
 - [x] Brochure scan (`tools/pipeline/scan.mjs`): 25 brochures (Maruti, Tata, Mahindra, Hyundai) inventoried; findings in `docs/DATA_PIPELINE.md`.
@@ -14,10 +16,10 @@ Source: official brochures + official price list (facts only, never copied wordi
 - [ ] **Vision approach** on the pilot models (Dzire, Nexon, XUV 3XO) and the localhost review page.
 - [ ] After approaches are compared: delete rejected approach code (see cleanup rule in `DATA_PIPELINE.md`).
 - [ ] **Staging format**: one file per model, every extracted value with page number and the quoted source text (kept outside the repo or git-ignored), converted to `cars.json` entries only after review.
-- [ ] **Validation script** (`npm run validate:data`): types and units, ranges (power/torque/dimension sanity), CNG in km/kg, variant and engine ids resolve, no zeros, `sourceUrl` + `verifiedAt` present for every verified value.
+- [ ] **Validation script** (`npm run validate:data`): types and units, ranges (power/torque/dimension sanity), CNG in km/kg, variant and engine ids resolve, no zeros.
 - [ ] **Variant-level equipment and airbags**: features and airbag count currently live at model level; brochures list them per variant. Add `variants[].features` / `variants[].airbags` before entering feature data.
 - [ ] Pilot with 10–15 popular models (e.g. Swift, Creta, Nexon, Punch, Seltos, Fortuner), then update the dataset-fact assertions in the tests.
-- [ ] Prices separately, from the official price list, with `verifiedAt` (they change often).
+- [x] Per-variant prices: ex-showroom and on-road read from per-variant price breakups on other car websites (private helper in `work/`, not in the repo). Dual-tone duplicates of a trim are skipped. Revisit against official price lists later.
 
 ## Launch checklist
 

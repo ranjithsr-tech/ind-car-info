@@ -33,8 +33,9 @@ describe('budget recommendations', () => {
     expect(svc.getBudgetShortlists(500000)).toEqual([]);
   });
 
-  it('returns no budget matches on the real dataset (no verified prices yet)', () => {
-    expect(recommendationService.getBestCarsByBudget(2500000)).toEqual([]);
+  it('budget matches on the real dataset only include priced models', () => {
+    expect(recommendationService.getBestCarsByBudget(2500000).length).toBe(11);
+    expect(recommendationService.getBestCarsByBudget(340000)).toEqual([]);
   });
 });
 

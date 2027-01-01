@@ -98,6 +98,14 @@ Proposed, awaiting confirmation unless marked decided.
 | Vision: read page images, fill staging, you review | Next | Planned for tables, variant grids and image-only PDFs |
 | Official website HTML pages | Not tried | Candidate cross-check where a brand publishes HTML specs |
 
+## Prices and cross-checks (current practice)
+
+- Per-variant ex-showroom and on-road prices are read from rendered price-breakup pages (each variant row opened in turn). The helper lives in git-ignored `work/portal/`; raw output stays there.
+- Spec values: brochure first. User-supplied sheets fill gaps and are checked against the brochure and other car websites. Where they disagree, the brochure wins and the difference is reported to the user.
+- A trim's dual-tone (DT) price row is skipped when the plain trim exists; edition trims (Dark, CAMO) are not entered as separate variants.
+- Power is stored only in kW/PS as published. Websites that show only bhp leave `maxPowerKw` null.
+- One powertrain row per certified mileage figure: if MT mileage differs by trim, there are two MT rows named with their trims.
+
 ## Cleanup rule
 
 When the approaches are compared, delete every rejected approach folder and any helper used only by it. Keep the thin shared interface only if more than one approach remains or a future one is planned; otherwise remove it too. Update this page and `docs/ROADMAP.md` in the same commit.

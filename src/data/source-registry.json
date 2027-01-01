@@ -30,18 +30,5 @@
     "name": "Tata Motors Cars",
     "url": "https://cars.tatamotors.com/",
     "type": "manufacturer"
-  },
-  {
-    "id": "carwale-catalog",
-    "name": "CarWale new cars",
-    "url": "https://www.carwale.com/",
-    "type": "secondary-reference",
-    "notes": "Cross-check model names and compare coverage."
-  },
-  {
-    "id": "autocar-catalog",
-    "name": "Autocar India new cars",
-    "url": "https://www.autocarindia.com/new-cars",
-    "type": "secondary-reference"
   }
 ]

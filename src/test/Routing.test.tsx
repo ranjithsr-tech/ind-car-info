@@ -44,9 +44,9 @@ describe('routing', () => {
   it('car details shows variants and labels unverified data', async () => {
     renderAt('/cars/tata/nexon');
     expect(await screen.findByRole('heading', { level: 1, name: 'Nexon' })).toBeInTheDocument();
-    expect(screen.getByText('Sale status unverified')).toBeInTheDocument();
+    expect(screen.queryByText('Sale status unverified')).not.toBeInTheDocument();
     expect(screen.getAllByText('Price not verified').length).toBeGreaterThan(0);
-    expect(screen.getByRole('tab', { name: /Variants \(4\)/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Variants \(45\)/ })).toBeInTheDocument();
     // No photo → body-type illustration instead of a generic icon
     expect(screen.getAllByRole('img', { name: /Tata Motors Nexon.*photo coming soon/i }).length).toBeGreaterThan(0);
     expect(screen.queryByText(/image not available/i)).not.toBeInTheDocument();

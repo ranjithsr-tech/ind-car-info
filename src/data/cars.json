@@ -4,7 +4,7 @@
     "brandId": "maruti-suzuki",
     "name": "Alto K10",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -17,8 +17,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 369900,
+      "exShowroomMax": 544900,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -30,10 +30,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3530,
+        "width": 1490,
+        "height": 1520,
+        "wheelbase": 2380,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -47,16 +47,64 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-alto-k10-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "alto-k10-std-o-mt",
+        "name": "Std (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "alto-k10-petrol-mt",
+        "priceExShowroomINR": 369900,
+        "priceOnRoadINR": 408357
+      },
+      {
+        "id": "alto-k10-lxi-o-mt",
+        "name": "LXi (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "alto-k10-petrol-mt",
+        "priceExShowroomINR": 399900,
+        "priceOnRoadINR": 440608
+      },
+      {
+        "id": "alto-k10-vxi-o-amt",
+        "name": "VXi (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "alto-k10-petrol-amt",
+        "priceExShowroomINR": 497400,
+        "priceOnRoadINR": 547426
+      },
+      {
+        "id": "alto-k10-vxi-plus-o-mt",
+        "name": "VXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "alto-k10-petrol-mt",
+        "priceExShowroomINR": 499900,
+        "priceOnRoadINR": 550114
+      },
+      {
+        "id": "alto-k10-vxi-o-cng-mt",
+        "name": "VXi (O) CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "alto-k10-cng-mt",
+        "priceExShowroomINR": 534400,
+        "priceOnRoadINR": 587203
+      },
+      {
+        "id": "alto-k10-vxi-plus-o-amt",
+        "name": "VXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "alto-k10-petrol-amt",
+        "priceExShowroomINR": 544900,
+        "priceOnRoadINR": 598491
       }
     ],
     "images": {
@@ -76,34 +124,75 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p5) and supplied sheet; prices cross-checked."
+    },
+    "powertrains": [
+      {
+        "id": "alto-k10-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": null,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 214,
+        "fuelTankLitres": 27,
+        "claimedMileage": 24.39,
+        "realWorldMileage": null
+      },
+      {
+        "id": "alto-k10-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": null,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 214,
+        "fuelTankLitres": 27,
+        "claimedMileage": 24.9,
+        "realWorldMileage": null
+      },
+      {
+        "id": "alto-k10-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C CNG",
+        "maxPowerKw": 41.7,
+        "maxPowerPs": null,
+        "maxTorque": 82.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 27,
+        "claimedMileage": 33.4,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      }
+    ]
   },
   {
     "id": "maruti-suzuki-s-presso",
     "brandId": "maruti-suzuki",
     "name": "S-Presso",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -116,8 +205,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 349900,
+      "exShowroomMax": 532400,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -129,10 +218,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3565,
+        "width": 1520,
+        "height": 1567,
+        "wheelbase": 2380,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -146,16 +235,73 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-s-presso-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "s-presso-std-o-mt",
+        "name": "Std (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "s-presso-petrol-mt-std-lxi",
+        "priceExShowroomINR": 349900,
+        "priceOnRoadINR": 386856
+      },
+      {
+        "id": "s-presso-lxi-o-mt",
+        "name": "LXi (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "s-presso-petrol-mt-std-lxi",
+        "priceExShowroomINR": 387400,
+        "priceOnRoadINR": 427170
+      },
+      {
+        "id": "s-presso-lxi-o-cng-mt",
+        "name": "LXi (O) CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "s-presso-cng-mt",
+        "priceExShowroomINR": 469400,
+        "priceOnRoadINR": 517324
+      },
+      {
+        "id": "s-presso-vxi-o-amt",
+        "name": "VXi (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "s-presso-petrol-amt",
+        "priceExShowroomINR": 482400,
+        "priceOnRoadINR": 531300
+      },
+      {
+        "id": "s-presso-vxi-plus-o-mt",
+        "name": "VXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "s-presso-petrol-mt-vxi",
+        "priceExShowroomINR": 487400,
+        "priceOnRoadINR": 536675
+      },
+      {
+        "id": "s-presso-vxi-o-cng-mt",
+        "name": "VXi (O) CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "s-presso-cng-mt",
+        "priceExShowroomINR": 519400,
+        "priceOnRoadINR": 571077
+      },
+      {
+        "id": "s-presso-vxi-plus-o-amt",
+        "name": "VXi+ (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "s-presso-petrol-amt",
+        "priceExShowroomINR": 532400,
+        "priceOnRoadINR": 585053
       }
     ],
     "images": {
@@ -175,34 +321,91 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p5); prices cross-checked. Height 1553 mm on Std/LXi, 1567 mm on VXi."
+    },
+    "powertrains": [
+      {
+        "id": "s-presso-petrol-mt-std-lxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.524,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 27,
+        "claimedMileage": 24.12,
+        "realWorldMileage": null,
+        "name": "Petrol 5MT (Std, LXi)"
+      },
+      {
+        "id": "s-presso-petrol-mt-vxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.524,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 27,
+        "claimedMileage": 24.76,
+        "realWorldMileage": null,
+        "name": "Petrol 5MT (VXi, VXi+)"
+      },
+      {
+        "id": "s-presso-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.524,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 27,
+        "claimedMileage": 25.3,
+        "realWorldMileage": null
+      },
+      {
+        "id": "s-presso-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C CNG",
+        "maxPowerKw": 41.7,
+        "maxPowerPs": 56.696,
+        "maxTorque": 82.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 27,
+        "claimedMileage": 32.73,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      }
+    ]
   },
   {
     "id": "maruti-suzuki-wagon-r",
     "brandId": "maruti-suzuki",
     "name": "Wagon R",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -215,8 +418,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 498900,
+      "exShowroomMax": 688900,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -228,10 +431,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3655,
+        "width": 1620,
+        "height": 1675,
+        "wheelbase": 2435,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -245,16 +448,91 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "VDA",
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-wagon-r-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "wagon-r-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.0-petrol-mt",
+        "priceExShowroomINR": 498900,
+        "priceOnRoadINR": 549039
+      },
+      {
+        "id": "wagon-r-lxi-cng-mt",
+        "name": "LXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.0-cng-mt",
+        "priceExShowroomINR": 598900,
+        "priceOnRoadINR": 656544
+      },
+      {
+        "id": "wagon-r-vxi-amt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "wagon-r-1.0-petrol-amt",
+        "priceExShowroomINR": 599400,
+        "priceOnRoadINR": 657081
+      },
+      {
+        "id": "wagon-r-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.2-petrol-mt",
+        "priceExShowroomINR": 599900,
+        "priceOnRoadINR": 663528
+      },
+      {
+        "id": "wagon-r-zxi-plus-mt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.2-petrol-mt",
+        "priceExShowroomINR": 643900,
+        "priceOnRoadINR": 730225
+      },
+      {
+        "id": "wagon-r-zxi-amt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "wagon-r-1.2-petrol-amt",
+        "priceExShowroomINR": 645900,
+        "priceOnRoadINR": 732438
+      },
+      {
+        "id": "wagon-r-zxi-plus-amt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "wagon-r-1.2-petrol-amt",
+        "priceExShowroomINR": 688900,
+        "priceOnRoadINR": 780031
+      },
+      {
+        "id": "wagon-r-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.0-petrol-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "wagon-r-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "wagon-r-1.0-cng-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -274,34 +552,103 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p5); prices cross-checked. LXi/VXi use the 1.0L, ZXi/ZXi+ the 1.2L. Flex-fuel variant not included."
+    },
+    "powertrains": [
+      {
+        "id": "wagon-r-1.0-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C (1.0L)",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.5,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 335,
+        "fuelTankLitres": 32,
+        "claimedMileage": 24.35,
+        "realWorldMileage": null
+      },
+      {
+        "id": "wagon-r-1.0-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 998,
+        "configuration": "K10C (1.0L)",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.5,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 335,
+        "fuelTankLitres": 32,
+        "claimedMileage": 25.19,
+        "realWorldMileage": null
+      },
+      {
+        "id": "wagon-r-1.0-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C CNG (1.0L)",
+        "maxPowerKw": 41.7,
+        "maxPowerPs": 56.6,
+        "maxTorque": 82.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 32,
+        "claimedMileage": 33.47,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      },
+      {
+        "id": "wagon-r-1.2-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "K12N (1.2L)",
+        "maxPowerKw": 66.9,
+        "maxPowerPs": 90.9,
+        "maxTorque": 113.7,
+        "bootSpaceLitres": 335,
+        "fuelTankLitres": 32,
+        "claimedMileage": 23.56,
+        "realWorldMileage": null
+      },
+      {
+        "id": "wagon-r-1.2-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "K12N (1.2L)",
+        "maxPowerKw": 66.9,
+        "maxPowerPs": 90.9,
+        "maxTorque": 113.7,
+        "bootSpaceLitres": 335,
+        "fuelTankLitres": 32,
+        "claimedMileage": 24.43,
+        "realWorldMileage": null
+      }
+    ]
   },
   {
     "id": "maruti-suzuki-celerio",
     "brandId": "maruti-suzuki",
     "name": "Celerio",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -314,8 +661,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 469900,
+      "exShowroomMax": 675400,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -327,10 +674,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3695,
+        "width": 1655,
+        "height": 1555,
+        "wheelbase": 2435,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -344,16 +691,82 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "VDA",
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-celerio-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "celerio-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "celerio-petrol-mt-lxi",
+        "priceExShowroomINR": 469900,
+        "priceOnRoadINR": 517862
+      },
+      {
+        "id": "celerio-vxi-amt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "celerio-petrol-amt",
+        "priceExShowroomINR": 563400,
+        "priceOnRoadINR": 618380
+      },
+      {
+        "id": "celerio-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "celerio-petrol-mt",
+        "priceExShowroomINR": 573400,
+        "priceOnRoadINR": 629130
+      },
+      {
+        "id": "celerio-zxi-amt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "celerio-petrol-amt",
+        "priceExShowroomINR": 618400,
+        "priceOnRoadINR": 696059
+      },
+      {
+        "id": "celerio-zxi-plus-mt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "celerio-petrol-mt",
+        "priceExShowroomINR": 630400,
+        "priceOnRoadINR": 709320
+      },
+      {
+        "id": "celerio-zxi-plus-amt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "celerio-petrol-amt",
+        "priceExShowroomINR": 675400,
+        "priceOnRoadINR": 759048
+      },
+      {
+        "id": "celerio-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "celerio-petrol-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "celerio-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "celerio-cng-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -373,34 +786,91 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p15); prices cross-checked."
+    },
+    "powertrains": [
+      {
+        "id": "celerio-petrol-mt-lxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.5,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 292,
+        "fuelTankLitres": 32,
+        "claimedMileage": 25.24,
+        "realWorldMileage": null,
+        "name": "Petrol 5MT (LXi)"
+      },
+      {
+        "id": "celerio-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.5,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 292,
+        "fuelTankLitres": 32,
+        "claimedMileage": 24.97,
+        "realWorldMileage": null,
+        "name": "Petrol 5MT (VXi, ZXi, ZXi+)"
+      },
+      {
+        "id": "celerio-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 998,
+        "configuration": "K10C",
+        "maxPowerKw": 50.4,
+        "maxPowerPs": 68.5,
+        "maxTorque": 91.1,
+        "bootSpaceLitres": 292,
+        "fuelTankLitres": 32,
+        "claimedMileage": 26,
+        "realWorldMileage": null
+      },
+      {
+        "id": "celerio-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "K10C CNG",
+        "maxPowerKw": 41.7,
+        "maxPowerPs": 56.6,
+        "maxTorque": 82.1,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 32,
+        "claimedMileage": 34.43,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      }
+    ]
   },
   {
     "id": "maruti-suzuki-swift",
     "brandId": "maruti-suzuki",
     "name": "Swift",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -413,8 +883,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 583900,
+      "exShowroomMax": 896400,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -426,11 +896,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3860,
+        "width": 1735,
+        "height": 1520,
+        "wheelbase": 2450,
+        "groundClearance": 163
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -443,16 +913,145 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-swift-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "swift-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "swift-petrol-mt",
+        "priceExShowroomINR": 583900,
+        "priceOnRoadINR": 646300
+      },
+      {
+        "id": "swift-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "swift-petrol-mt",
+        "priceExShowroomINR": 667900,
+        "priceOnRoadINR": 756788
+      },
+      {
+        "id": "swift-vxi-o-mt",
+        "name": "VXi (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "swift-petrol-mt",
+        "priceExShowroomINR": 693900,
+        "priceOnRoadINR": 785565
+      },
+      {
+        "id": "swift-vxi-amt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "swift-petrol-amt",
+        "priceExShowroomINR": 712900,
+        "priceOnRoadINR": 806594
+      },
+      {
+        "id": "swift-vxi-o-amt",
+        "name": "VXi (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "swift-petrol-amt",
+        "priceExShowroomINR": 738900,
+        "priceOnRoadINR": 835371
+      },
+      {
+        "id": "swift-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "swift-cng-mt",
+        "priceExShowroomINR": 757400,
+        "priceOnRoadINR": 855847
+      },
+      {
+        "id": "swift-vxi-o-cng-mt",
+        "name": "VXi (O) CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "swift-cng-mt",
+        "priceExShowroomINR": 783400,
+        "priceOnRoadINR": 884624
+      },
+      {
+        "id": "swift-vxi-cng-amt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "swift-cng-amt",
+        "priceExShowroomINR": 802400,
+        "priceOnRoadINR": 905653
+      },
+      {
+        "id": "swift-zxi-amt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "swift-petrol-amt",
+        "priceExShowroomINR": 806900,
+        "priceOnRoadINR": 910634
+      },
+      {
+        "id": "swift-vxi-o-cng-amt",
+        "name": "VXi (O) CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "swift-cng-amt",
+        "priceExShowroomINR": 828400,
+        "priceOnRoadINR": 934430
+      },
+      {
+        "id": "swift-zxi-plus-mt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "swift-petrol-mt",
+        "priceExShowroomINR": 828900,
+        "priceOnRoadINR": 934983
+      },
+      {
+        "id": "swift-zxi-plus-amt",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "swift-petrol-amt",
+        "priceExShowroomINR": 873900,
+        "priceOnRoadINR": 984789
+      },
+      {
+        "id": "swift-zxi-cng-amt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "swift-cng-amt",
+        "priceExShowroomINR": 896400,
+        "priceOnRoadINR": 1009692
+      },
+      {
+        "id": "swift-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "swift-petrol-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "swift-zxi-cng-mt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "swift-cng-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -472,34 +1071,90 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p6); prices cross-checked."
+    },
+    "powertrains": [
+      {
+        "id": "swift-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 61,
+        "maxPowerPs": 82.93,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 265,
+        "fuelTankLitres": 37,
+        "claimedMileage": 25.35,
+        "realWorldMileage": null
+      },
+      {
+        "id": "swift-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 61,
+        "maxPowerPs": 82.93,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 265,
+        "fuelTankLitres": 37,
+        "claimedMileage": 26.25,
+        "realWorldMileage": null
+      },
+      {
+        "id": "swift-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 51.3,
+        "maxPowerPs": 69.75,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "claimedMileage": 35.07,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      },
+      {
+        "id": "swift-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E with ISS",
+        "maxPowerKw": 51.3,
+        "maxPowerPs": 69.75,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "claimedMileage": 35.34,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      }
+    ]
   },
   {
     "id": "maruti-suzuki-baleno",
     "brandId": "maruti-suzuki",
     "name": "Baleno",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "premium-hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -512,8 +1167,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 598900,
+      "exShowroomMax": 999000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -525,10 +1180,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3990,
+        "width": 1745,
+        "height": 1500,
+        "wheelbase": 2520,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -542,16 +1197,127 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-baleno-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "baleno-sigma-mt",
+        "name": "Sigma",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "baleno-petrol-mt",
+        "priceExShowroomINR": 598900,
+        "priceOnRoadINR": 662452
+      },
+      {
+        "id": "baleno-delta-mt",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "baleno-petrol-mt",
+        "priceExShowroomINR": 699900,
+        "priceOnRoadINR": 792206
+      },
+      {
+        "id": "baleno-delta-amt",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "baleno-petrol-amt",
+        "priceExShowroomINR": 749900,
+        "priceOnRoadINR": 847546
+      },
+      {
+        "id": "baleno-delta-cng-mt",
+        "name": "Delta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "baleno-cng-mt",
+        "priceExShowroomINR": 792400,
+        "priceOnRoadINR": 894585
+      },
+      {
+        "id": "baleno-zeta-mt",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "baleno-petrol-mt",
+        "priceExShowroomINR": 799900,
+        "priceOnRoadINR": 902886
+      },
+      {
+        "id": "baleno-delta-cng-amt",
+        "name": "Delta CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "baleno-cng-amt",
+        "priceExShowroomINR": 842400,
+        "priceOnRoadINR": 949925
+      },
+      {
+        "id": "baleno-zeta-amt",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "baleno-petrol-amt",
+        "priceExShowroomINR": 849900,
+        "priceOnRoadINR": 958226
+      },
+      {
+        "id": "baleno-zeta-cng-mt",
+        "name": "Zeta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "baleno-cng-mt",
+        "priceExShowroomINR": 892400,
+        "priceOnRoadINR": 1005265
+      },
+      {
+        "id": "baleno-alpha-mt",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "baleno-petrol-mt",
+        "priceExShowroomINR": 909900,
+        "priceOnRoadINR": 1024634
+      },
+      {
+        "id": "baleno-zeta-cng-amt",
+        "name": "Zeta CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "baleno-cng-amt",
+        "priceExShowroomINR": 942400,
+        "priceOnRoadINR": 1060605
+      },
+      {
+        "id": "baleno-alpha-o-mt",
+        "name": "Alpha (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "baleno-petrol-mt",
+        "priceExShowroomINR": 949900,
+        "priceOnRoadINR": 1068906
+      },
+      {
+        "id": "baleno-alpha-amt",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "baleno-petrol-amt",
+        "priceExShowroomINR": 959900,
+        "priceOnRoadINR": 1079974
+      },
+      {
+        "id": "baleno-alpha-o-amt",
+        "name": "Alpha (O)",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "baleno-petrol-amt",
+        "priceExShowroomINR": 999000,
+        "priceOnRoadINR": 1123250
       }
     ],
     "images": {
@@ -571,26 +1337,86 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet, cross-checked with other car websites (no brochure). CNG power not confirmed in kW."
+    },
+    "powertrains": [
+      {
+        "id": "baleno-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E",
+        "maxPowerKw": 61,
+        "maxPowerPs": null,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 318,
+        "fuelTankLitres": 37,
+        "claimedMileage": 23.8,
+        "realWorldMileage": null
+      },
+      {
+        "id": "baleno-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E",
+        "maxPowerKw": 61,
+        "maxPowerPs": null,
+        "maxTorque": 112.4,
+        "bootSpaceLitres": 318,
+        "fuelTankLitres": 37,
+        "claimedMileage": 24.77,
+        "realWorldMileage": null
+      },
+      {
+        "id": "baleno-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "Z12E",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "claimedMileage": 33.61,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      },
+      {
+        "id": "baleno-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "Z12E",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 101.8,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "claimedMileage": 34.47,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -598,7 +1424,7 @@
     "brandId": "maruti-suzuki",
     "name": "Dzire",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "sedan",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -611,8 +1437,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 633600,
+      "exShowroomMax": 963700,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -652,7 +1478,8 @@
         "fuel": "petrol",
         "transmission": "manual",
         "powertrainId": "dzire-petrol-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 633600,
+        "priceOnRoadINR": 718825
       },
       {
         "id": "dzire-vxi-mt",
@@ -660,7 +1487,8 @@
         "fuel": "petrol",
         "transmission": "manual",
         "powertrainId": "dzire-petrol-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 730100,
+        "priceOnRoadINR": 825631
       },
       {
         "id": "dzire-vxi-amt",
@@ -668,7 +1496,8 @@
         "fuel": "petrol",
         "transmission": "amt",
         "powertrainId": "dzire-petrol-amt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 775100,
+        "priceOnRoadINR": 875437
       },
       {
         "id": "dzire-zxi-mt",
@@ -676,7 +1505,8 @@
         "fuel": "petrol",
         "transmission": "manual",
         "powertrainId": "dzire-petrol-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 830700,
+        "priceOnRoadINR": 936975
       },
       {
         "id": "dzire-zxi-amt",
@@ -684,7 +1514,8 @@
         "fuel": "petrol",
         "transmission": "amt",
         "powertrainId": "dzire-petrol-amt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 875700,
+        "priceOnRoadINR": 986782
       },
       {
         "id": "dzire-zxi-plus-mt",
@@ -692,7 +1523,8 @@
         "fuel": "petrol",
         "transmission": "manual",
         "powertrainId": "dzire-petrol-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 899300,
+        "priceOnRoadINR": 1012902
       },
       {
         "id": "dzire-zxi-plus-amt",
@@ -700,7 +1532,8 @@
         "fuel": "petrol",
         "transmission": "amt",
         "powertrainId": "dzire-petrol-amt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 944300,
+        "priceOnRoadINR": 1062708
       },
       {
         "id": "dzire-vxi-cng-mt",
@@ -708,7 +1541,8 @@
         "fuel": "cng",
         "transmission": "manual",
         "powertrainId": "dzire-cng-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 821100,
+        "priceOnRoadINR": 926350
       },
       {
         "id": "dzire-vxi-cng-amt",
@@ -716,7 +1550,8 @@
         "fuel": "cng",
         "transmission": "amt",
         "powertrainId": "dzire-cng-amt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 863100,
+        "priceOnRoadINR": 972836
       },
       {
         "id": "dzire-zxi-cng-mt",
@@ -724,7 +1559,8 @@
         "fuel": "cng",
         "transmission": "manual",
         "powertrainId": "dzire-cng-mt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 921700,
+        "priceOnRoadINR": 1037694
       },
       {
         "id": "dzire-zxi-cng-amt",
@@ -732,7 +1568,8 @@
         "fuel": "cng",
         "transmission": "amt",
         "powertrainId": "dzire-cng-amt",
-        "priceExShowroomINR": null
+        "priceExShowroomINR": 963700,
+        "priceOnRoadINR": 1084180
       }
     ],
     "images": {
@@ -770,7 +1607,7 @@
         "airbags"
       ],
       "unverifiedFields": [
-        "price",
+        "prices (cross-checked, not official)",
         "features",
         "safety rating",
         "images"
@@ -848,7 +1685,7 @@
     "brandId": "maruti-suzuki",
     "name": "Brezza",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "compact-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -861,8 +1698,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 754900,
+      "exShowroomMax": 1359900,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -874,10 +1711,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3995,
+        "width": 1790,
+        "height": 1685,
+        "wheelbase": 2500,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -891,16 +1728,127 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-brezza-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "brezza-lxi-turbo-mt",
+        "name": "LXi Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.0-turbo-mt-lxi-vxi",
+        "priceExShowroomINR": 754900,
+        "priceOnRoadINR": 846899
+      },
+      {
+        "id": "brezza-lxi-mt",
+        "name": "LXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.5-petrol-mt-lxi-vxi",
+        "priceExShowroomINR": 839900,
+        "priceOnRoadINR": 947158
+      },
+      {
+        "id": "brezza-vxi-turbo-mt",
+        "name": "VXi Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.0-turbo-mt-lxi-vxi",
+        "priceExShowroomINR": 869900,
+        "priceOnRoadINR": 973980
+      },
+      {
+        "id": "brezza-vxi-mt",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.5-petrol-mt-lxi-vxi",
+        "priceExShowroomINR": 930900,
+        "priceOnRoadINR": 1047877
+      },
+      {
+        "id": "brezza-lxi-cng-mt",
+        "name": "LXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "brezza-cng-mt",
+        "priceExShowroomINR": 944900,
+        "priceOnRoadINR": 1063372
+      },
+      {
+        "id": "brezza-zxi-turbo-mt",
+        "name": "ZXi Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.0-turbo-mt-zxi",
+        "priceExShowroomINR": 998900,
+        "priceOnRoadINR": 1116532
+      },
+      {
+        "id": "brezza-vxi-cng-mt",
+        "name": "VXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "brezza-cng-mt",
+        "priceExShowroomINR": 999000,
+        "priceOnRoadINR": 1123250
+      },
+      {
+        "id": "brezza-zxi-mt",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.5-petrol-mt-zxi",
+        "priceExShowroomINR": 1059900,
+        "priceOnRoadINR": 1233051
+      },
+      {
+        "id": "brezza-vxi-at",
+        "name": "VXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "brezza-1.5-petrol-at",
+        "priceExShowroomINR": 1060900,
+        "priceOnRoadINR": 1234197
+      },
+      {
+        "id": "brezza-zxi-plus-turbo-mt",
+        "name": "ZXi+ Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "brezza-1.0-turbo-mt-zxi",
+        "priceExShowroomINR": 1130900,
+        "priceOnRoadINR": 1307635
+      },
+      {
+        "id": "brezza-zxi-cng-mt",
+        "name": "ZXi CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "brezza-cng-mt",
+        "priceExShowroomINR": 1164900,
+        "priceOnRoadINR": 1353465
+      },
+      {
+        "id": "brezza-zxi-at",
+        "name": "ZXi",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "brezza-1.5-petrol-at",
+        "priceExShowroomINR": 1189900,
+        "priceOnRoadINR": 1382135
+      },
+      {
+        "id": "brezza-zxi-plus-at",
+        "name": "ZXi+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "brezza-1.5-petrol-at",
+        "priceExShowroomINR": 1359900,
+        "priceOnRoadINR": 1577091
       }
     ],
     "images": {
@@ -920,26 +1868,117 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet and other car websites (no brochure). Sheet predates the 1.0 turbo; power in kW not confirmed."
+    },
+    "powertrains": [
+      {
+        "id": "brezza-1.5-petrol-mt-lxi-vxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 328,
+        "fuelTankLitres": 48,
+        "claimedMileage": 21.09,
+        "realWorldMileage": null,
+        "name": "1.5 Petrol 5MT (LXi, VXi)"
+      },
+      {
+        "id": "brezza-1.5-petrol-mt-zxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 328,
+        "fuelTankLitres": 48,
+        "claimedMileage": 20.81,
+        "realWorldMileage": null,
+        "name": "1.5 Petrol 5MT (ZXi, ZXi+)"
+      },
+      {
+        "id": "brezza-1.5-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 328,
+        "fuelTankLitres": 48,
+        "claimedMileage": 20.17,
+        "realWorldMileage": null
+      },
+      {
+        "id": "brezza-1.0-turbo-mt-lxi-vxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "1.0L turbo",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 328,
+        "fuelTankLitres": 48,
+        "claimedMileage": 20.47,
+        "realWorldMileage": null,
+        "name": "1.0 Turbo 5MT (LXi, VXi)"
+      },
+      {
+        "id": "brezza-1.0-turbo-mt-zxi",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "1.0L turbo",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 328,
+        "fuelTankLitres": 48,
+        "claimedMileage": 19.96,
+        "realWorldMileage": null,
+        "name": "1.0 Turbo 5MT (ZXi, ZXi+)"
+      },
+      {
+        "id": "brezza-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C CNG",
+        "maxPowerKw": 64.6,
+        "maxPowerPs": null,
+        "maxTorque": 121.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 48,
+        "claimedMileage": 26.9,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -947,7 +1986,7 @@
     "brandId": "maruti-suzuki",
     "name": "Fronx",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "crossover",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -961,8 +2000,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 694900,
+      "exShowroomMax": 1193900,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -974,10 +2013,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3995,
+        "width": 1765,
+        "height": 1550,
+        "wheelbase": 2520,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -991,16 +2030,118 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-fronx-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "fronx-sigma-mt",
+        "name": "Sigma",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.2-petrol-mt",
+        "priceExShowroomINR": 694900,
+        "priceOnRoadINR": 786672
+      },
+      {
+        "id": "fronx-delta-mt",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.2-petrol-mt",
+        "priceExShowroomINR": 779900,
+        "priceOnRoadINR": 880750
+      },
+      {
+        "id": "fronx-sigma-cng-mt",
+        "name": "Sigma CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.2-cng-mt",
+        "priceExShowroomINR": 798900,
+        "priceOnRoadINR": 901779
+      },
+      {
+        "id": "fronx-delta-amt",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "fronx-1.2-petrol-amt",
+        "priceExShowroomINR": 829900,
+        "priceOnRoadINR": 936090
+      },
+      {
+        "id": "fronx-delta-plus-amt",
+        "name": "Delta+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "fronx-1.2-petrol-amt",
+        "priceExShowroomINR": 869500,
+        "priceOnRoadINR": 979919
+      },
+      {
+        "id": "fronx-delta-plus-turbo-mt",
+        "name": "Delta+ Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.0-turbo-mt",
+        "priceExShowroomINR": 901900,
+        "priceOnRoadINR": 1009342
+      },
+      {
+        "id": "fronx-zeta-turbo-mt",
+        "name": "Zeta Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.0-turbo-mt",
+        "priceExShowroomINR": 980900,
+        "priceOnRoadINR": 1096641
+      },
+      {
+        "id": "fronx-alpha-turbo-mt",
+        "name": "Alpha Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.0-turbo-mt",
+        "priceExShowroomINR": 1065900,
+        "priceOnRoadINR": 1233207
+      },
+      {
+        "id": "fronx-zeta-turbo-at",
+        "name": "Zeta Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "fronx-1.0-turbo-at",
+        "priceExShowroomINR": 1108900,
+        "priceOnRoadINR": 1282444
+      },
+      {
+        "id": "fronx-alpha-turbo-at",
+        "name": "Alpha Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "fronx-1.0-turbo-at",
+        "priceExShowroomINR": 1193900,
+        "priceOnRoadINR": 1379774
+      },
+      {
+        "id": "fronx-delta-plus-mt",
+        "name": "Delta+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.2-petrol-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "fronx-delta-cng-mt",
+        "name": "Delta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "fronx-1.2-cng-mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -1020,26 +2161,99 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet, cross-checked with other car websites (no brochure)."
+    },
+    "powertrains": [
+      {
+        "id": "fronx-1.2-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "1.2L",
+        "maxPowerKw": 66,
+        "maxPowerPs": null,
+        "maxTorque": 113,
+        "bootSpaceLitres": 308,
+        "fuelTankLitres": 37,
+        "claimedMileage": 21.79,
+        "realWorldMileage": null
+      },
+      {
+        "id": "fronx-1.2-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1197,
+        "configuration": "1.2L",
+        "maxPowerKw": 66,
+        "maxPowerPs": null,
+        "maxTorque": 113,
+        "bootSpaceLitres": 308,
+        "fuelTankLitres": 37,
+        "claimedMileage": 22.89,
+        "realWorldMileage": null
+      },
+      {
+        "id": "fronx-1.2-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1197,
+        "configuration": "1.2L CNG",
+        "maxPowerKw": 57,
+        "maxPowerPs": null,
+        "maxTorque": 98.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 37,
+        "claimedMileage": 28.51,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      },
+      {
+        "id": "fronx-1.0-turbo-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 998,
+        "configuration": "1.0L turbo",
+        "maxPowerKw": 73.6,
+        "maxPowerPs": null,
+        "maxTorque": 147.6,
+        "bootSpaceLitres": 308,
+        "fuelTankLitres": 37,
+        "claimedMileage": 21.5,
+        "realWorldMileage": null
+      },
+      {
+        "id": "fronx-1.0-turbo-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 998,
+        "configuration": "1.0L turbo",
+        "maxPowerKw": 73.6,
+        "maxPowerPs": null,
+        "maxTorque": 147.6,
+        "bootSpaceLitres": 308,
+        "fuelTankLitres": 37,
+        "claimedMileage": 20.01,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -1047,7 +2261,7 @@
     "brandId": "maruti-suzuki",
     "name": "Grand Vitara",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "midsize-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -1057,12 +2271,13 @@
     ],
     "transmissionTypes": [
       "manual",
-      "automatic"
+      "automatic",
+      "cvt"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1076500,
+      "exShowroomMax": 1962000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -1074,11 +2289,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 4345,
+        "width": 1795,
+        "height": 1645,
+        "wheelbase": 2600,
+        "groundClearance": 210
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -1091,16 +2306,190 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "maruti-suzuki-grand-vitara-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
+        "id": "grand-vitara-sigma-mt",
+        "name": "Sigma",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1076500,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "grand-vitara-delta-mt",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1214700,
+        "priceOnRoadINR": 1410576
+      },
+      {
+        "id": "grand-vitara-delta-at",
+        "name": "Delta",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-at",
+        "priceExShowroomINR": 1349700,
+        "priceOnRoadINR": 1565394
+      },
+      {
+        "id": "grand-vitara-zeta-mt",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1385000,
+        "priceOnRoadINR": 1605876
+      },
+      {
+        "id": "grand-vitara-zeta-o-mt",
+        "name": "Zeta (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1389100,
+        "priceOnRoadINR": 1610578
+      },
+      {
+        "id": "grand-vitara-zeta-cng-mt",
+        "name": "Zeta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-cng-mt",
+        "priceExShowroomINR": 1465000,
+        "priceOnRoadINR": 1697620
+      },
+      {
+        "id": "grand-vitara-zeta-at",
+        "name": "Zeta",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-at",
+        "priceExShowroomINR": 1520000,
+        "priceOnRoadINR": 1760694
+      },
+      {
+        "id": "grand-vitara-zeta-o-at",
+        "name": "Zeta (O)",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-at",
+        "priceExShowroomINR": 1524100,
+        "priceOnRoadINR": 1765396
+      },
+      {
+        "id": "grand-vitara-alpha-mt",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1534700,
+        "priceOnRoadINR": 1777552
+      },
+      {
+        "id": "grand-vitara-alpha-o-mt",
+        "name": "Alpha (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-petrol-mt",
+        "priceExShowroomINR": 1538700,
+        "priceOnRoadINR": 1782140
+      },
+      {
+        "id": "grand-vitara-delta-plus-hybrid-cvt",
+        "name": "Delta+ Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "grand-vitara-strong-hybrid-cvt",
+        "priceExShowroomINR": 1668300,
+        "priceOnRoadINR": 1930765
+      },
+      {
+        "id": "grand-vitara-alpha-at",
+        "name": "Alpha",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-at",
+        "priceExShowroomINR": 1669700,
+        "priceOnRoadINR": 1932371
+      },
+      {
+        "id": "grand-vitara-alpha-o-at",
+        "name": "Alpha (O)",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-at",
+        "priceExShowroomINR": 1673700,
+        "priceOnRoadINR": 1936958
+      },
+      {
+        "id": "grand-vitara-zeta-plus-hybrid-cvt",
+        "name": "Zeta+ Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "grand-vitara-strong-hybrid-cvt",
+        "priceExShowroomINR": 1796600,
+        "priceOnRoadINR": 2077900
+      },
+      {
+        "id": "grand-vitara-alpha-awd-at",
+        "name": "Alpha AWD",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-awd-at",
+        "priceExShowroomINR": 1804700,
+        "priceOnRoadINR": 2087189
+      },
+      {
+        "id": "grand-vitara-zeta-plus-o-hybrid-cvt",
+        "name": "Zeta+ (O) Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "grand-vitara-strong-hybrid-cvt",
+        "priceExShowroomINR": 1855300,
+        "priceOnRoadINR": 2145217
+      },
+      {
+        "id": "grand-vitara-alpha-awd-o-at",
+        "name": "Alpha AWD (O)",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "grand-vitara-petrol-awd-at",
+        "priceExShowroomINR": 1862600,
+        "priceOnRoadINR": 2153589
+      },
+      {
+        "id": "grand-vitara-alpha-plus-hybrid-cvt",
+        "name": "Alpha+ Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "grand-vitara-strong-hybrid-cvt",
+        "priceExShowroomINR": 1955200,
+        "priceOnRoadINR": 2259783
+      },
+      {
+        "id": "grand-vitara-alpha-plus-o-hybrid-cvt",
+        "name": "Alpha+ (O) Hybrid",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "powertrainId": "grand-vitara-strong-hybrid-cvt",
+        "priceExShowroomINR": 1962000,
+        "priceOnRoadINR": 2267581
+      },
+      {
+        "id": "grand-vitara-delta-cng-mt",
+        "name": "Delta CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "grand-vitara-cng-mt",
         "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -1120,26 +2509,100 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: supplied sheet, cross-checked with other car websites (no brochure). Strong-hybrid power is combined system output."
+    },
+    "powertrains": [
+      {
+        "id": "grand-vitara-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": 75.8,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 373,
+        "fuelTankLitres": 45,
+        "claimedMileage": 21.11,
+        "realWorldMileage": null
+      },
+      {
+        "id": "grand-vitara-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": 75.8,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 373,
+        "fuelTankLitres": 45,
+        "claimedMileage": 20.58,
+        "realWorldMileage": null
+      },
+      {
+        "id": "grand-vitara-petrol-awd-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1462,
+        "configuration": "K15C smart hybrid",
+        "maxPowerKw": 75.8,
+        "maxPowerPs": null,
+        "maxTorque": 139,
+        "bootSpaceLitres": 373,
+        "fuelTankLitres": 45,
+        "claimedMileage": 19.2,
+        "realWorldMileage": null,
+        "name": "Petrol 6AT AllGrip (AWD)"
+      },
+      {
+        "id": "grand-vitara-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1462,
+        "configuration": "K15C CNG",
+        "maxPowerKw": 64.6,
+        "maxPowerPs": null,
+        "maxTorque": 121.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 45,
+        "claimedMileage": 26.6,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 55
+      },
+      {
+        "id": "grand-vitara-strong-hybrid-cvt",
+        "fuel": "strong-hybrid",
+        "transmission": "cvt",
+        "displacementCc": 1490,
+        "configuration": "Strong hybrid, 85 kW combined",
+        "maxPowerKw": 85,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 265,
+        "fuelTankLitres": 45,
+        "claimedMileage": 27.97,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -2955,7 +4418,7 @@
     "brandId": "tata",
     "name": "Nexon",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "compact-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -2966,13 +4429,12 @@
     "transmissionTypes": [
       "manual",
       "amt",
-      "dct",
-      "automatic"
+      "dct"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 744990,
+      "exShowroomMax": 1426990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -2984,11 +4446,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3995,
+        "width": 1804,
+        "height": 1620,
+        "wheelbase": 2498,
+        "groundClearance": 208
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -3001,36 +4463,415 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "ISO V215",
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "nexon-smart",
+        "id": "nexon-smart-5mt",
         "name": "Smart",
         "fuel": "petrol",
         "transmission": "manual",
-        "priceExShowroomINR": null
+        "powertrainId": "nexon-petrol-5mt",
+        "priceExShowroomINR": 744990,
+        "priceOnRoadINR": 842111
       },
       {
-        "id": "nexon-pure",
-        "name": "Pure",
+        "id": "nexon-smart-cng-6mt",
+        "name": "Smart CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 839990,
+        "priceOnRoadINR": 947257
+      },
+      {
+        "id": "nexon-smart-plus-5mt",
+        "name": "Smart +",
         "fuel": "petrol",
         "transmission": "manual",
-        "priceExShowroomINR": null
+        "powertrainId": "nexon-petrol-5mt",
+        "priceExShowroomINR": 826990,
+        "priceOnRoadINR": 932869
       },
       {
-        "id": "nexon-creative",
+        "id": "nexon-smart-plus-6amt",
+        "name": "Smart +",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 896990,
+        "priceOnRoadINR": 1010345
+      },
+      {
+        "id": "nexon-smart-plus-diesel-6mt",
+        "name": "Smart + Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 931990,
+        "priceOnRoadINR": 1074713
+      },
+      {
+        "id": "nexon-smart-plus-cng-6mt",
+        "name": "Smart + CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 931990,
+        "priceOnRoadINR": 1049083
+      },
+      {
+        "id": "nexon-smart-plus-s-5mt",
+        "name": "Smart + S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-5mt",
+        "priceExShowroomINR": 856990,
+        "priceOnRoadINR": 966073
+      },
+      {
+        "id": "nexon-smart-plus-s-diesel-6mt",
+        "name": "Smart + S Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 961990,
+        "priceOnRoadINR": 1108742
+      },
+      {
+        "id": "nexon-smart-plus-s-cng-6mt",
+        "name": "Smart + S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 961990,
+        "priceOnRoadINR": 1082287
+      },
+      {
+        "id": "nexon-pure-plus-6mt",
+        "name": "Pure +",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 911990,
+        "priceOnRoadINR": 1026947
+      },
+      {
+        "id": "nexon-pure-plus-6amt",
+        "name": "Pure +",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 976990,
+        "priceOnRoadINR": 1098889
+      },
+      {
+        "id": "nexon-pure-plus-diesel-6mt",
+        "name": "Pure + Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1026990,
+        "priceOnRoadINR": 1231252
+      },
+      {
+        "id": "nexon-pure-plus-diesel-6amt",
+        "name": "Pure + Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1091990,
+        "priceOnRoadINR": 1308070
+      },
+      {
+        "id": "nexon-pure-plus-cng-6mt",
+        "name": "Pure + CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1004990,
+        "priceOnRoadINR": 1170079
+      },
+      {
+        "id": "nexon-pure-plus-s-6mt",
+        "name": "Pure + S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 941990,
+        "priceOnRoadINR": 1060151
+      },
+      {
+        "id": "nexon-pure-plus-s-6amt",
+        "name": "Pure + S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 1004990,
+        "priceOnRoadINR": 1170079
+      },
+      {
+        "id": "nexon-pure-plus-s-diesel-6mt",
+        "name": "Pure + S Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1056990,
+        "priceOnRoadINR": 1266707
+      },
+      {
+        "id": "nexon-pure-plus-s-diesel-6amt",
+        "name": "Pure + S Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "nexon-pure-plus-s-cng-6mt",
+        "name": "Pure + S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1026990,
+        "priceOnRoadINR": 1195308
+      },
+      {
+        "id": "nexon-pure-plus-ps-6mt",
+        "name": "Pure + PS",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 976990,
+        "priceOnRoadINR": 1098889
+      },
+      {
+        "id": "nexon-pure-plus-ps-6amt",
+        "name": "Pure + PS",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 1031990,
+        "priceOnRoadINR": 1201042
+      },
+      {
+        "id": "nexon-pure-plus-ps-diesel-6mt",
+        "name": "Pure + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1076990,
+        "priceOnRoadINR": 1290343
+      },
+      {
+        "id": "nexon-pure-plus-ps-diesel-6amt",
+        "name": "Pure + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1141990,
+        "priceOnRoadINR": 1367160
+      },
+      {
+        "id": "nexon-pure-plus-ps-cng-6mt",
+        "name": "Pure + PS CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1066990,
+        "priceOnRoadINR": 1241181
+      },
+      {
+        "id": "nexon-creative-6mt",
         "name": "Creative",
         "fuel": "petrol",
         "transmission": "manual",
-        "priceExShowroomINR": null
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 1021990,
+        "priceOnRoadINR": 1189574
       },
       {
-        "id": "nexon-fearless",
-        "name": "Fearless",
+        "id": "nexon-creative-6amt",
+        "name": "Creative",
         "fuel": "petrol",
-        "transmission": "automatic",
-        "priceExShowroomINR": null
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 1091990,
+        "priceOnRoadINR": 1269851
+      },
+      {
+        "id": "nexon-creative-dca",
+        "name": "Creative",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "nexon-petrol-dca",
+        "priceExShowroomINR": 1146990,
+        "priceOnRoadINR": 1332925
+      },
+      {
+        "id": "nexon-creative-diesel-6mt",
+        "name": "Creative Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1141990,
+        "priceOnRoadINR": 1367160
+      },
+      {
+        "id": "nexon-creative-diesel-6amt",
+        "name": "Creative Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1201990,
+        "priceOnRoadINR": 1438068
+      },
+      {
+        "id": "nexon-creative-cng-6mt",
+        "name": "Creative CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1126990,
+        "priceOnRoadINR": 1309989
+      },
+      {
+        "id": "nexon-creative-plus-s-6mt",
+        "name": "Creative + S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 1051990,
+        "priceOnRoadINR": 1223978
+      },
+      {
+        "id": "nexon-creative-plus-s-6amt",
+        "name": "Creative + S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "nexon-petrol-6amt",
+        "priceExShowroomINR": 1121990,
+        "priceOnRoadINR": 1304255
+      },
+      {
+        "id": "nexon-creative-plus-s-diesel-6mt",
+        "name": "Creative + S Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1166990,
+        "priceOnRoadINR": 1396705
+      },
+      {
+        "id": "nexon-creative-plus-s-diesel-6amt",
+        "name": "Creative + S Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1231990,
+        "priceOnRoadINR": 1473522
+      },
+      {
+        "id": "nexon-creative-plus-s-cng-6mt",
+        "name": "Creative + S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1156990,
+        "priceOnRoadINR": 1344393
+      },
+      {
+        "id": "nexon-creative-plus-ps-6mt",
+        "name": "Creative + PS",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 1151990,
+        "priceOnRoadINR": 1338659
+      },
+      {
+        "id": "nexon-creative-plus-ps-dca",
+        "name": "Creative + PS",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "nexon-petrol-dca",
+        "priceExShowroomINR": 1271990,
+        "priceOnRoadINR": 1476275
+      },
+      {
+        "id": "nexon-creative-plus-ps-diesel-6mt",
+        "name": "Creative + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": 1266990,
+        "priceOnRoadINR": 1514885
+      },
+      {
+        "id": "nexon-creative-plus-ps-diesel-6amt",
+        "name": "Creative + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1331990,
+        "priceOnRoadINR": 1591702
+      },
+      {
+        "id": "nexon-creative-plus-ps-cng-6mt",
+        "name": "Creative + PS CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1251990,
+        "priceOnRoadINR": 1453339
+      },
+      {
+        "id": "nexon-fearless-plus-ps-6mt",
+        "name": "Fearless + PS",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "nexon-petrol-6mt",
+        "priceExShowroomINR": 1246990,
+        "priceOnRoadINR": 1447605
+      },
+      {
+        "id": "nexon-fearless-plus-ps-dca",
+        "name": "Fearless + PS",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "nexon-petrol-dca",
+        "priceExShowroomINR": 1381990,
+        "priceOnRoadINR": 1602423
+      },
+      {
+        "id": "nexon-fearless-plus-ps-diesel-6mt",
+        "name": "Fearless + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "nexon-diesel-6mt",
+        "priceExShowroomINR": null,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "nexon-fearless-plus-ps-diesel-6amt",
+        "name": "Fearless + PS Diesel",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "powertrainId": "nexon-diesel-6amt",
+        "priceExShowroomINR": 1426990,
+        "priceOnRoadINR": 1703973
+      },
+      {
+        "id": "nexon-fearless-plus-ps-cng-6mt",
+        "name": "Fearless + PS CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "nexon-cng-6mt",
+        "priceExShowroomINR": 1346990,
+        "priceOnRoadINR": 1562285
       }
     ],
     "images": {
@@ -3050,26 +4891,132 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
         "fuelTypes",
         "transmissionTypes"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "claimed mileage",
+        "power (PS)",
+        "CNG tank",
+        "variant list",
         "features",
-        "images"
+        "safety rating",
+        "images",
+        "prices (cross-checked, not official)",
+        "prices (cross-checked, not official)"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Extracted from the official brochure and cross-checked; awaiting manual review."
+    },
+    "powertrains": [
+      {
+        "id": "nexon-petrol-5mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "Revotron turbocharged, 3-cylinder",
+        "maxPowerKw": 88.2,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 17.44,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-petrol-6mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "Revotron turbocharged, 3-cylinder",
+        "maxPowerKw": 88.2,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 17.44,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-petrol-6amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "Revotron turbocharged, 3-cylinder",
+        "maxPowerKw": 88.2,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 17.18,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-petrol-dca",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "displacementCc": 1199,
+        "configuration": "Revotron turbocharged, 3-cylinder",
+        "maxPowerKw": 88.2,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 17.01,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-diesel-6mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1497,
+        "configuration": "Revotorq turbocharged, 4-cylinder",
+        "maxPowerKw": 84.5,
+        "maxPowerPs": null,
+        "maxTorque": 260,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 23.23,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-diesel-6amt",
+        "fuel": "diesel",
+        "transmission": "amt",
+        "displacementCc": 1497,
+        "configuration": "Revotorq turbocharged, 4-cylinder",
+        "maxPowerKw": 84.5,
+        "maxPowerPs": null,
+        "maxTorque": 260,
+        "bootSpaceLitres": 382,
+        "fuelTankLitres": 44,
+        "claimedMileage": 24.08,
+        "realWorldMileage": null
+      },
+      {
+        "id": "nexon-cng-6mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "Revotron turbocharged, 3-cylinder, twin CNG cylinders",
+        "maxPowerKw": 73.52,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 321,
+        "fuelTankLitres": 44,
+        "cngTankWaterLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {

@@ -6,6 +6,9 @@ import { DEFAULT_FILTERS } from '@/hooks/useCarFilters';
 import { getMinPrice } from '@/utils/carHelpers';
 import { buildFixture } from './fixtures';
 
+/** Models with entered prices and on-sale status (real dataset facts; update deliberately). */
+const PRICED = ['maruti-suzuki-alto-k10', 'maruti-suzuki-baleno', 'maruti-suzuki-brezza', 'maruti-suzuki-celerio', 'maruti-suzuki-dzire', 'maruti-suzuki-fronx', 'maruti-suzuki-grand-vitara', 'maruti-suzuki-s-presso', 'maruti-suzuki-swift', 'maruti-suzuki-wagon-r', 'tata-nexon'];
+
 describe('real dataset integration', () => {
   it('loads every car and brand from the JSON files', () => {
     expect(carRepository.getAllCars()).toHaveLength(104);
@@ -19,17 +22,20 @@ describe('real dataset integration', () => {
     expect(new Set(cars.map(c => `${c.brandSlug}/${c.slug}`)).size).toBe(cars.length);
   });
 
-  it('never presents an unverified car as on sale', () => {
-    expect(carRepository.getAllCars().every(c => c.saleStatus === 'unverified')).toBe(true);
+  it('marks only the data-entered models as on sale; the rest stay unverified', () => {
+    expect(carRepository.getAllCars().filter(c => c.saleStatus === 'on-sale').map(c => c.id).sort()).toEqual(PRICED);
+    expect(carRepository.getAllCars().filter(c => !PRICED.includes(c.id)).every(c => c.saleStatus === 'unverified')).toBe(true);
   });
 
-  it('keeps unverified prices as null', () => {
-    expect(carRepository.getAllCars().every(c => getMinPrice(c) === null)).toBe(true);
+  it('only data-entered models have prices; every other model stays null', () => {
+    expect(carRepository.getAllCars().filter(c => getMinPrice(c) !== null).map(c => c.id).sort()).toEqual(PRICED);
+    expect(getMinPrice(carRepository.getCarById('maruti-suzuki-s-presso')!)).toBe(349900);
+    expect(getMinPrice(carRepository.getCarById('tata-nexon')!)).toBe(744990);
   });
 
   it('exposes the five models that have variant records', () => {
     const withVariants = carRepository.getAllCars().filter(c => c.variants.length > 0).map(c => c.id).sort();
-    expect(withVariants).toEqual(['hyundai-creta', 'mahindra-xuv-3xo', 'maruti-suzuki-dzire', 'tata-nexon', 'toyota-urban-cruiser-hyryder']);
+    expect(withVariants).toEqual([...PRICED, 'hyundai-creta', 'mahindra-xuv-3xo', 'toyota-urban-cruiser-hyryder'].sort());
   });
 
   it('finds a car by brand and model slug', () => {
@@ -46,8 +52,9 @@ describe('real dataset integration', () => {
     expect(evs.every(c => c.fuelTypes.includes('Electric'))).toBe(true);
   });
 
-  it('budget queries return nothing while no price is verified', () => {
-    expect(carRepository.getCarsByBudget(0, 10000000)).toEqual([]);
+  it('budget queries return only priced models', () => {
+    expect(carRepository.getCarsByBudget(0, 10000000).map(c => c.id).sort()).toEqual(PRICED);
+    expect(carRepository.getCarsByBudget(0, 340000)).toEqual([]);
   });
 });
 
