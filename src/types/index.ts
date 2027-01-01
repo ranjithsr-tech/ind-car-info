@@ -106,6 +106,9 @@ export interface Variant {
   fuel: FuelType | null;
   transmission: TransmissionType | null;
   exShowroomPrice: number | null;
+  /** Indicative on-road price for onRoadCity only; varies by city. */
+  onRoadPrice: number | null;
+  onRoadCity: string | null;
   priceVerifiedAt: string | null;
   /** Engine + gearbox this variant is sold with, when the data says so. */
   powertrainId: string | null;

@@ -108,6 +108,7 @@ const CarDetailsPage: React.FC = () => {
   const selectedPowertrain = resolvePowertrain(car, null, variant);
   const efficiency = claimedEfficiency(car, selectedPowertrain);
   const efficiencyTitle = efficiency?.kind === 'range' || (!efficiency && isElectric(car)) ? 'Claimed range' : 'Claimed mileage';
+  const showOnRoadColumn = car.variants.some(v => v.onRoadPrice !== null);
   const showEngineColumn = car.variants.some(v => v.powertrainId !== null);
   const shortlists = catalogueRepository.getRecommendationCollections().filter(r => r.carIds.includes(car.id));
   const f = car.features;
@@ -146,7 +147,7 @@ const CarDetailsPage: React.FC = () => {
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase tracking-wide text-text-muted">
-              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th>{showEngineColumn && <th className="px-4 py-2.5">Engine</th>}<th className="px-4 py-2.5 text-right">Ex-showroom</th></tr>
+              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th>{showEngineColumn && <th className="px-4 py-2.5">Engine</th>}<th className="px-4 py-2.5 text-right">Ex-showroom</th>{showOnRoadColumn && <th className="px-4 py-2.5 text-right">On-road (indicative)</th>}</tr>
             </thead>
             <tbody>
               {car.variants.map(v => (
@@ -160,6 +161,13 @@ const CarDetailsPage: React.FC = () => {
                     </td>
                   )}
                   <td className={`px-4 py-2.5 text-right ${v.exShowroomPrice === null ? 'italic text-text-muted' : 'font-medium'}`}>{formatPrice(v.exShowroomPrice)}</td>
+                  {showOnRoadColumn && (
+                    <td className={`px-4 py-2.5 text-right ${v.onRoadPrice === null ? 'italic text-text-muted' : ''}`}>
+                      {v.onRoadPrice !== null
+                        ? <>{formatPrice(v.onRoadPrice)}{v.onRoadCity && <span className="block text-xs text-text-muted">{v.onRoadCity}</span>}</>
+                        : NOT_AVAILABLE}
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -278,7 +286,9 @@ const CarDetailsPage: React.FC = () => {
               </p>
               <p className="mt-0.5 text-xs text-text-muted">
                 {car.price.verifiedAt ? `Verified ${formatDate(car.price.verifiedAt)}. ` : ''}
-                On-road price varies by city and is not included.
+                {variant?.onRoadPrice != null
+                  ? `Indicative on-road price ${formatPrice(variant.onRoadPrice)}${variant.onRoadCity ? ` in ${variant.onRoadCity}` : ''}; varies by city.`
+                  : 'On-road price varies by city and is not included.'}
               </p>
             </div>
 

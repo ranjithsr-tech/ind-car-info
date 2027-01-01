@@ -102,7 +102,7 @@ A model usually has several engine + gearbox combinations, each with its own pow
   }
 ]
 // and, on a variant, the engine it is sold with:
-"variants": [{ "id": "…", "name": "…", "fuel": "petrol", "transmission": "manual", "powertrainId": "nexon-1.2-petrol-mt", "priceExShowroomINR": null }]
+"variants": [{ "id": "…", "name": "…", "fuel": "petrol", "transmission": "manual", "powertrainId": "nexon-1.2-petrol-mt", "priceExShowroomINR": null, "priceOnRoadINR": null, "onRoadCity": null }]
 ```
 
 How the app uses it:
@@ -132,3 +132,7 @@ Currently empty. The Jeep Compass and Toyota Fortuner stock photos were removed;
 ## Units
 
 Prices: integer INR, ex-showroom. Dimensions: mm. Boot/fuel tank: litres (CNG tank: water-filling litres). Power: kW and PS as published (no bhp, no conversion). Torque: Nm. Mileage: km/l (claimed and real-world kept separate). Range: km. Battery: kWh.
+
+## On-road price
+
+On-road price is stored per variant as `priceOnRoadINR` with the `onRoadCity` it was shown for (a default city, not the user's). It is indicative only and always displayed with the city and the word \"indicative\". Ex-showroom and on-road stay separate fields. The city is a known weakness to refine later by cross-checking.

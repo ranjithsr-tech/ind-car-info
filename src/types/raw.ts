@@ -105,6 +105,9 @@ export interface RawVariant {
   /** Id of an entry in the car's `powertrains`. */
   powertrainId?: string | null;
   priceExShowroomINR: number | null;
+  /** On-road price as shown for a default city (see onRoadCity). Indicative only. */
+  priceOnRoadINR?: number | null;
+  onRoadCity?: string | null;
   dataStatus?: string;
   priceVerifiedAt?: string | null;
 }
