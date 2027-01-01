@@ -11,7 +11,7 @@ const PRICED = [
   'maruti-suzuki-alto-k10', 'maruti-suzuki-baleno', 'maruti-suzuki-brezza', 'maruti-suzuki-celerio', 'maruti-suzuki-dzire',
   'maruti-suzuki-e-vitara', 'maruti-suzuki-ertiga', 'maruti-suzuki-fronx', 'maruti-suzuki-grand-vitara', 'maruti-suzuki-invicto',
   'maruti-suzuki-jimny', 'maruti-suzuki-s-presso', 'maruti-suzuki-swift', 'maruti-suzuki-victoris', 'maruti-suzuki-wagon-r',
-  'maruti-suzuki-xl6', 'tata-nexon',
+  'maruti-suzuki-xl6', 'tata-altroz', 'tata-curvv', 'tata-nexon', 'tata-punch', 'tata-sierra', 'tata-tiago',
 ];
 
 describe('real dataset integration', () => {
@@ -53,7 +53,7 @@ describe('real dataset integration', () => {
     expect(carRepository.getCarsByBrand('hyundai').every(c => c.brandId === 'hyundai')).toBe(true);
     expect(carRepository.getCarsByBodyType('MUV').every(c => c.bodyType === 'MUV')).toBe(true);
     const evs = carRepository.getCarsByFuelType('Electric');
-    expect(evs.length).toBe(23);
+    expect(evs.length).toBe(22); // Tiago petrol/CNG no longer mislabelled as electric (Tiago EV is its own model)
     expect(evs.every(c => c.fuelTypes.includes('Electric'))).toBe(true);
   });
 

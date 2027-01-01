@@ -4756,23 +4756,21 @@
     "brandId": "tata",
     "name": "Tiago",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
       "petrol",
-      "cng",
-      "electric"
+      "cng"
     ],
     "transmissionTypes": [
       "manual",
-      "amt",
-      "automatic"
+      "amt"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 479990,
+      "exShowroomMax": 866990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -4784,10 +4782,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 3813,
+        "width": 1684,
+        "height": 1535,
+        "wheelbase": 2400,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -4801,16 +4799,190 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-tiago-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "tiago-smart-mt",
+        "name": "Smart",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 479990,
+        "priceOnRoadINR": 534408
+      },
+      {
+        "id": "tiago-pure-mt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 559990,
+        "priceOnRoadINR": 620553
+      },
+      {
+        "id": "tiago-smart-cng-mt",
+        "name": "Smart CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "tiago-cng-mt",
+        "priceExShowroomINR": 589990,
+        "priceOnRoadINR": 652857
+      },
+      {
+        "id": "tiago-pure-amt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "tiago-petrol-amt",
+        "priceExShowroomINR": 599990,
+        "priceOnRoadINR": 663625
+      },
+      {
+        "id": "tiago-pure-plus-mt",
+        "name": "Pure+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 599990,
+        "priceOnRoadINR": 663625
+      },
+      {
+        "id": "tiago-pure-plus-a-mt",
+        "name": "Pure+ A",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 660990,
+        "priceOnRoadINR": 749140
+      },
+      {
+        "id": "tiago-pure-cng-mt",
+        "name": "Pure CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "tiago-cng-mt",
+        "priceExShowroomINR": 660990,
+        "priceOnRoadINR": 749140
+      },
+      {
+        "id": "tiago-pure-plus-amt",
+        "name": "Pure+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "tiago-petrol-amt",
+        "priceExShowroomINR": 669990,
+        "priceOnRoadINR": 759101
+      },
+      {
+        "id": "tiago-creative-mt",
+        "name": "Creative",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 710990,
+        "priceOnRoadINR": 804480
+      },
+      {
+        "id": "tiago-pure-plus-a-amt",
+        "name": "Pure+ A",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "tiago-petrol-amt",
+        "priceExShowroomINR": 715990,
+        "priceOnRoadINR": 810014
+      },
+      {
+        "id": "tiago-pure-cng-amt",
+        "name": "Pure CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "tiago-cng-amt",
+        "priceExShowroomINR": 715990,
+        "priceOnRoadINR": 810014
+      },
+      {
+        "id": "tiago-pure-plus-cng-mt",
+        "name": "Pure+ CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "tiago-cng-mt",
+        "priceExShowroomINR": 715990,
+        "priceOnRoadINR": 810014
+      },
+      {
+        "id": "tiago-creative-plus-mt",
+        "name": "Creative+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "tiago-petrol-mt",
+        "priceExShowroomINR": 740990,
+        "priceOnRoadINR": 837684
+      },
+      {
+        "id": "tiago-pure-plus-a-cng-mt",
+        "name": "Pure+ A CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "tiago-cng-mt",
+        "priceExShowroomINR": 761990,
+        "priceOnRoadINR": 860927
+      },
+      {
+        "id": "tiago-creative-amt",
+        "name": "Creative",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "tiago-petrol-amt",
+        "priceExShowroomINR": 765990,
+        "priceOnRoadINR": 865354
+      },
+      {
+        "id": "tiago-pure-plus-cng-amt",
+        "name": "Pure+ CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "tiago-cng-amt",
+        "priceExShowroomINR": 770990,
+        "priceOnRoadINR": 870888
+      },
+      {
+        "id": "tiago-creative-plus-amt",
+        "name": "Creative+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "tiago-petrol-amt",
+        "priceExShowroomINR": 795990,
+        "priceOnRoadINR": 898558
+      },
+      {
+        "id": "tiago-creative-cng-mt",
+        "name": "Creative CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "tiago-cng-mt",
+        "priceExShowroomINR": 811990,
+        "priceOnRoadINR": 916267
+      },
+      {
+        "id": "tiago-pure-plus-a-cng-amt",
+        "name": "Pure+ A CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "tiago-cng-amt",
+        "priceExShowroomINR": 816990,
+        "priceOnRoadINR": 921801
+      },
+      {
+        "id": "tiago-creative-cng-amt",
+        "name": "Creative CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "tiago-cng-amt",
+        "priceExShowroomINR": 866990,
+        "priceOnRoadINR": 977141
       }
     ],
     "images": {
@@ -4830,26 +5002,86 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites and supplied sheet (no brochure). Power only published in bhp; claimed mileage not published for the 2026 facelift."
+    },
+    "powertrains": [
+      {
+        "id": "tiago-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 113,
+        "bootSpaceLitres": 242,
+        "fuelTankLitres": 35,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "tiago-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 113,
+        "bootSpaceLitres": 242,
+        "fuelTankLitres": 35,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "tiago-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 96.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 35,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      },
+      {
+        "id": "tiago-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 96.5,
+        "bootSpaceLitres": null,
+        "fuelTankLitres": 35,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -4956,7 +5188,7 @@
     "brandId": "tata",
     "name": "Punch",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "micro-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -4969,8 +5201,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 579990,
+      "exShowroomMax": 1083990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -4982,11 +5214,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3876,
+        "width": 1742,
+        "height": 1615,
+        "wheelbase": 2445,
+        "groundClearance": 193
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -4999,16 +5231,244 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-punch-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "punch-smart-mt",
+        "name": "Smart",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 579990,
+        "priceOnRoadINR": 642089
+      },
+      {
+        "id": "punch-pure-mt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 669990,
+        "priceOnRoadINR": 759101
+      },
+      {
+        "id": "punch-smart-cng-mt",
+        "name": "Smart CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 689990,
+        "priceOnRoadINR": 781237
+      },
+      {
+        "id": "punch-pure-plus-mt",
+        "name": "Pure+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 721990,
+        "priceOnRoadINR": 816655
+      },
+      {
+        "id": "punch-pure-plus-s-mt",
+        "name": "Pure+ S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 756990,
+        "priceOnRoadINR": 855393
+      },
+      {
+        "id": "punch-pure-cng-mt",
+        "name": "Pure CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 773990,
+        "priceOnRoadINR": 874208
+      },
+      {
+        "id": "punch-pure-plus-amt",
+        "name": "Pure+",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "punch-petrol-amt",
+        "priceExShowroomINR": 779990,
+        "priceOnRoadINR": 880849
+      },
+      {
+        "id": "punch-adventure-mt",
+        "name": "Adventure",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 781990,
+        "priceOnRoadINR": 883063
+      },
+      {
+        "id": "punch-pure-plus-s-amt",
+        "name": "Pure+ S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "punch-petrol-amt",
+        "priceExShowroomINR": 814990,
+        "priceOnRoadINR": 919587
+      },
+      {
+        "id": "punch-adventure-s-mt",
+        "name": "Adventure S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 816990,
+        "priceOnRoadINR": 921801
+      },
+      {
+        "id": "punch-pure-plus-cng-mt",
+        "name": "Pure+ CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 825990,
+        "priceOnRoadINR": 931762
+      },
+      {
+        "id": "punch-adventure-amt",
+        "name": "Adventure",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "punch-petrol-amt",
+        "priceExShowroomINR": 839990,
+        "priceOnRoadINR": 947257
+      },
+      {
+        "id": "punch-accomplished-mt",
+        "name": "Accomplished",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 851990,
+        "priceOnRoadINR": 960539
+      },
+      {
+        "id": "punch-adventure-turbo-mt",
+        "name": "Adventure Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-turbo-mt",
+        "priceExShowroomINR": 851990,
+        "priceOnRoadINR": 960539
+      },
+      {
+        "id": "punch-pure-plus-s-cng-mt",
+        "name": "Pure+ S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 860990,
+        "priceOnRoadINR": 970500
+      },
+      {
+        "id": "punch-pure-plus-cng-amt",
+        "name": "Pure+ CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "punch-cng-amt",
+        "priceExShowroomINR": 883990,
+        "priceOnRoadINR": 995957
+      },
+      {
+        "id": "punch-adventure-cng-mt",
+        "name": "Adventure CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 885990,
+        "priceOnRoadINR": 998170
+      },
+      {
+        "id": "punch-accomplished-amt",
+        "name": "Accomplished",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "punch-petrol-amt",
+        "priceExShowroomINR": 909990,
+        "priceOnRoadINR": 1024734
+      },
+      {
+        "id": "punch-adventure-s-cng-mt",
+        "name": "Adventure S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 920990,
+        "priceOnRoadINR": 1036908
+      },
+      {
+        "id": "punch-accomplished-plus-s-mt",
+        "name": "Accomplished+ S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-petrol-mt",
+        "priceExShowroomINR": 921990,
+        "priceOnRoadINR": 1038015
+      },
+      {
+        "id": "punch-adventure-cng-amt",
+        "name": "Adventure CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "punch-cng-amt",
+        "priceExShowroomINR": 943990,
+        "priceOnRoadINR": 1062365
+      },
+      {
+        "id": "punch-accomplished-cng-mt",
+        "name": "Accomplished CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "punch-cng-mt",
+        "priceExShowroomINR": 955990,
+        "priceOnRoadINR": 1075646
+      },
+      {
+        "id": "punch-adventure-s-cng-amt",
+        "name": "Adventure S CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "punch-cng-amt",
+        "priceExShowroomINR": 978990,
+        "priceOnRoadINR": 1101103
+      },
+      {
+        "id": "punch-accomplished-plus-s-amt",
+        "name": "Accomplished+ S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "punch-petrol-amt",
+        "priceExShowroomINR": 979990,
+        "priceOnRoadINR": 1102210
+      },
+      {
+        "id": "punch-accomplished-plus-s-turbo-mt",
+        "name": "Accomplished+ S Turbo",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "punch-turbo-mt",
+        "priceExShowroomINR": 999990,
+        "priceOnRoadINR": 1124346
+      },
+      {
+        "id": "punch-accomplished-plus-s-cng-amt",
+        "name": "Accomplished+ S CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "punch-cng-amt",
+        "priceExShowroomINR": 1083990,
+        "priceOnRoadINR": 1260676
       }
     ],
     "images": {
@@ -5028,26 +5488,100 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites and supplied sheet (no brochure). Power only published in bhp; claimed mileage not published for the 2026 facelift."
+    },
+    "powertrains": [
+      {
+        "id": "punch-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 366,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "punch-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 366,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "punch-turbo-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L turbo",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 366,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "punch-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 103,
+        "bootSpaceLitres": 210,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      },
+      {
+        "id": "punch-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 103,
+        "bootSpaceLitres": 210,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -5661,7 +6195,7 @@
     "brandId": "tata",
     "name": "Curvv",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "coupe-suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -5670,13 +6204,12 @@
     ],
     "transmissionTypes": [
       "manual",
-      "dct",
-      "automatic"
+      "dct"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 999990,
+      "exShowroomMax": 1884990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -5688,10 +6221,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 4308,
+        "width": 1810,
+        "height": 1630,
+        "wheelbase": 2560,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -5705,16 +6238,145 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-curvv-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "curvv-smart-x-mt",
+        "name": "Smart X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "curvv-turbo-mt",
+        "priceExShowroomINR": 999990,
+        "priceOnRoadINR": 1124346
+      },
+      {
+        "id": "curvv-pure-x-mt",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "curvv-turbo-mt",
+        "priceExShowroomINR": 1109990,
+        "priceOnRoadINR": 1290493
+      },
+      {
+        "id": "curvv-pure-x-plus-mt",
+        "name": "Pure X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "curvv-turbo-mt",
+        "priceExShowroomINR": 1189990,
+        "priceOnRoadINR": 1382237
+      },
+      {
+        "id": "curvv-pure-x-dct",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "curvv-turbo-dct",
+        "priceExShowroomINR": 1239990,
+        "priceOnRoadINR": 1439577
+      },
+      {
+        "id": "curvv-pure-x-diesel-mt",
+        "name": "Pure X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "curvv-diesel-mt",
+        "priceExShowroomINR": 1239990,
+        "priceOnRoadINR": 1482976
+      },
+      {
+        "id": "curvv-creative-x-plus-mt",
+        "name": "Creative X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "curvv-turbo-mt",
+        "priceExShowroomINR": 1300990,
+        "priceOnRoadINR": 1509532
+      },
+      {
+        "id": "curvv-pure-x-plus-dct",
+        "name": "Pure X+",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "curvv-turbo-dct",
+        "priceExShowroomINR": 1319990,
+        "priceOnRoadINR": 1531322
+      },
+      {
+        "id": "curvv-pure-x-plus-diesel-mt",
+        "name": "Pure X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "curvv-diesel-mt",
+        "priceExShowroomINR": 1319990,
+        "priceOnRoadINR": 1577521
+      },
+      {
+        "id": "curvv-accomplished-x-mt",
+        "name": "Accomplished X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "curvv-turbo-mt",
+        "priceExShowroomINR": 1409990,
+        "priceOnRoadINR": 1634534
+      },
+      {
+        "id": "curvv-creative-x-plus-dct",
+        "name": "Creative X+",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "curvv-turbo-dct",
+        "priceExShowroomINR": 1430990,
+        "priceOnRoadINR": 1658617
+      },
+      {
+        "id": "curvv-creative-x-plus-diesel-mt",
+        "name": "Creative X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "curvv-diesel-mt",
+        "priceExShowroomINR": 1430990,
+        "priceOnRoadINR": 1708701
+      },
+      {
+        "id": "curvv-accomplished-x-dct",
+        "name": "Accomplished X",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "curvv-turbo-dct",
+        "priceExShowroomINR": 1539990,
+        "priceOnRoadINR": 1783618
+      },
+      {
+        "id": "curvv-accomplished-x-diesel-mt",
+        "name": "Accomplished X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "curvv-diesel-mt",
+        "priceExShowroomINR": 1539990,
+        "priceOnRoadINR": 1837517
+      },
+      {
+        "id": "curvv-accomplished-x-plus-t-gdi-dct",
+        "name": "Accomplished X+ T-GDi",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "curvv-tgdi-dct",
+        "priceExShowroomINR": 1859990,
+        "priceOnRoadINR": 2150595
+      },
+      {
+        "id": "curvv-accomplished-x-plus-diesel-dct",
+        "name": "Accomplished X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "dct",
+        "powertrainId": "curvv-diesel-dct",
+        "priceExShowroomINR": 1884990,
+        "priceOnRoadINR": 2245239
       }
     ],
     "images": {
@@ -5734,26 +6396,98 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites (no brochure; sheet had none). Power only published in bhp; claimed mileage not published."
+    },
+    "powertrains": [
+      {
+        "id": "curvv-turbo-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L turbo",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "curvv-turbo-dct",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "displacementCc": 1199,
+        "configuration": "1.2L turbo",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 170,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "curvv-tgdi-dct",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "displacementCc": null,
+        "configuration": "Hyperion T-GDi",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "curvv-diesel-mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1497,
+        "configuration": "1.5L Kryojet",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 260,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": 44,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "curvv-diesel-dct",
+        "fuel": "diesel",
+        "transmission": "dct",
+        "displacementCc": 1497,
+        "configuration": "1.5L Kryojet",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 260,
+        "bootSpaceLitres": 500,
+        "fuelTankLitres": 44,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -5761,22 +6495,23 @@
     "brandId": "tata",
     "name": "Altroz",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "premium-hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
       "petrol",
-      "diesel",
-      "cng"
+      "cng",
+      "diesel"
     ],
     "transmissionTypes": [
       "manual",
+      "amt",
       "dct"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 599990,
+      "exShowroomMax": 1092990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -5788,11 +6523,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 3990,
+        "width": 1755,
+        "height": 1523,
+        "wheelbase": 2501,
+        "groundClearance": 165
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -5805,16 +6540,253 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-altroz-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "altroz-smart-mt",
+        "name": "Smart",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 599990,
+        "priceOnRoadINR": 663625
+      },
+      {
+        "id": "altroz-pure-mt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 717990,
+        "priceOnRoadINR": 812227
+      },
+      {
+        "id": "altroz-smart-cng-mt",
+        "name": "Smart CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 729990,
+        "priceOnRoadINR": 825509
+      },
+      {
+        "id": "altroz-pure-s-mt",
+        "name": "Pure S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 747990,
+        "priceOnRoadINR": 845432
+      },
+      {
+        "id": "altroz-pure-amt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "altroz-petrol-amt",
+        "priceExShowroomINR": 774990,
+        "priceOnRoadINR": 875315
+      },
+      {
+        "id": "altroz-pure-s-amt",
+        "name": "Pure S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "altroz-petrol-amt",
+        "priceExShowroomINR": 804990,
+        "priceOnRoadINR": 908519
+      },
+      {
+        "id": "altroz-creative-mt",
+        "name": "Creative",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 812990,
+        "priceOnRoadINR": 917374
+      },
+      {
+        "id": "altroz-pure-cng-mt",
+        "name": "Pure CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 822990,
+        "priceOnRoadINR": 928442
+      },
+      {
+        "id": "altroz-pure-diesel-mt",
+        "name": "Pure Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "altroz-diesel-mt",
+        "priceExShowroomINR": 832990,
+        "priceOnRoadINR": 962417
+      },
+      {
+        "id": "altroz-creative-s-mt",
+        "name": "Creative S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 847990,
+        "priceOnRoadINR": 956112
+      },
+      {
+        "id": "altroz-pure-s-cng-mt",
+        "name": "Pure S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 852990,
+        "priceOnRoadINR": 961646
+      },
+      {
+        "id": "altroz-creative-amt",
+        "name": "Creative",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "altroz-petrol-amt",
+        "priceExShowroomINR": 869990,
+        "priceOnRoadINR": 980461
+      },
+      {
+        "id": "altroz-pure-cng-amt",
+        "name": "Pure CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "altroz-cng-amt",
+        "priceExShowroomINR": 877990,
+        "priceOnRoadINR": 989316
+      },
+      {
+        "id": "altroz-creative-s-amt",
+        "name": "Creative S",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "powertrainId": "altroz-petrol-amt",
+        "priceExShowroomINR": 904990,
+        "priceOnRoadINR": 1019200
+      },
+      {
+        "id": "altroz-pure-s-cng-amt",
+        "name": "Pure S CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "altroz-cng-amt",
+        "priceExShowroomINR": 907990,
+        "priceOnRoadINR": 1022520
+      },
+      {
+        "id": "altroz-creative-cng-mt",
+        "name": "Creative CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 917990,
+        "priceOnRoadINR": 1033588
+      },
+      {
+        "id": "altroz-accomplished-s-mt",
+        "name": "Accomplished S",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "altroz-petrol-mt",
+        "priceExShowroomINR": 932990,
+        "priceOnRoadINR": 1050190
+      },
+      {
+        "id": "altroz-creative-s-cng-mt",
+        "name": "Creative S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 952990,
+        "priceOnRoadINR": 1072326
+      },
+      {
+        "id": "altroz-creative-s-diesel-mt",
+        "name": "Creative S Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "altroz-diesel-mt",
+        "priceExShowroomINR": 962990,
+        "priceOnRoadINR": 1109876
+      },
+      {
+        "id": "altroz-creative-s-dct",
+        "name": "Creative S",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "altroz-petrol-dct",
+        "priceExShowroomINR": 967990,
+        "priceOnRoadINR": 1088928
+      },
+      {
+        "id": "altroz-creative-cng-amt",
+        "name": "Creative CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "altroz-cng-amt",
+        "priceExShowroomINR": 972990,
+        "priceOnRoadINR": 1094462
+      },
+      {
+        "id": "altroz-creative-s-cng-amt",
+        "name": "Creative S CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "altroz-cng-amt",
+        "priceExShowroomINR": 1007990,
+        "priceOnRoadINR": 1173519
+      },
+      {
+        "id": "altroz-accomplished-s-cng-mt",
+        "name": "Accomplished S CNG",
+        "fuel": "cng",
+        "transmission": "manual",
+        "powertrainId": "altroz-cng-mt",
+        "priceExShowroomINR": 1037990,
+        "priceOnRoadINR": 1207923
+      },
+      {
+        "id": "altroz-accomplished-s-diesel-mt",
+        "name": "Accomplished S Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "altroz-diesel-mt",
+        "priceExShowroomINR": 1047990,
+        "priceOnRoadINR": 1256070
+      },
+      {
+        "id": "altroz-accomplished-s-dct",
+        "name": "Accomplished S",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "altroz-petrol-dct",
+        "priceExShowroomINR": 1052990,
+        "priceOnRoadINR": 1225125
+      },
+      {
+        "id": "altroz-accomplished-plus-s-dct",
+        "name": "Accomplished+ S",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "altroz-petrol-dct",
+        "priceExShowroomINR": 1077990,
+        "priceOnRoadINR": 1253795
+      },
+      {
+        "id": "altroz-accomplished-s-cng-amt",
+        "name": "Accomplished S CNG",
+        "fuel": "cng",
+        "transmission": "amt",
+        "powertrainId": "altroz-cng-amt",
+        "priceExShowroomINR": 1092990,
+        "priceOnRoadINR": 1270997
       }
     ],
     "images": {
@@ -5834,26 +6806,114 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites (no brochure; sheet had none). Power only published in bhp; claimed mileage not published."
+    },
+    "powertrains": [
+      {
+        "id": "altroz-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 345,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "altroz-petrol-amt",
+        "fuel": "petrol",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 345,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "altroz-petrol-dct",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 345,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "altroz-cng-mt",
+        "fuel": "cng",
+        "transmission": "manual",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 103,
+        "bootSpaceLitres": 210,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      },
+      {
+        "id": "altroz-cng-amt",
+        "fuel": "cng",
+        "transmission": "amt",
+        "displacementCc": 1199,
+        "configuration": "1.2L Revotron iCNG",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 103,
+        "bootSpaceLitres": 210,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "cngTankWaterLitres": 60
+      },
+      {
+        "id": "altroz-diesel-mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1497,
+        "configuration": "1.5L diesel",
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": 200,
+        "bootSpaceLitres": 345,
+        "fuelTankLitres": 37,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
@@ -6542,7 +7602,7 @@
     "brandId": "tata",
     "name": "Sierra",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "suv",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -6551,12 +7611,13 @@
     ],
     "transmissionTypes": [
       "manual",
+      "dct",
       "automatic"
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1159000,
+      "exShowroomMax": 2139000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -6568,11 +7629,11 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
-        "groundClearance": null
+        "length": 4340,
+        "width": 1841,
+        "height": 1715,
+        "wheelbase": 2730,
+        "groundClearance": 205
       },
       "bootSpaceLitres": null,
       "fuelTankLitres": null,
@@ -6585,16 +7646,334 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-sierra-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "sierra-smart-plus-mt",
+        "name": "Smart+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1159000,
+        "priceOnRoadINR": 1346699
+      },
+      {
+        "id": "sierra-smart-plus-l-mt",
+        "name": "Smart+ L",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1209000,
+        "priceOnRoadINR": 1404039
+      },
+      {
+        "id": "sierra-smart-plus-diesel-mt",
+        "name": "Smart+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1309000,
+        "priceOnRoadINR": 1564534
+      },
+      {
+        "id": "sierra-pure-mt",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1324000,
+        "priceOnRoadINR": 1535921
+      },
+      {
+        "id": "sierra-smart-plus-l-diesel-mt",
+        "name": "Smart+ L Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1359000,
+        "priceOnRoadINR": 1623624
+      },
+      {
+        "id": "sierra-pure-l-mt",
+        "name": "Pure L",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1389000,
+        "priceOnRoadINR": 1610463
+      },
+      {
+        "id": "sierra-pure-l-o-mt",
+        "name": "Pure L (O)",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1439000,
+        "priceOnRoadINR": 1667803
+      },
+      {
+        "id": "sierra-pure-dct",
+        "name": "Pure",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1459000,
+        "priceOnRoadINR": 1690739
+      },
+      {
+        "id": "sierra-pure-diesel-mt",
+        "name": "Pure Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1469000,
+        "priceOnRoadINR": 1753622
+      },
+      {
+        "id": "sierra-pure-l-dct",
+        "name": "Pure L",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1509000,
+        "priceOnRoadINR": 1748080
+      },
+      {
+        "id": "sierra-pure-plus-l-mt",
+        "name": "Pure+ L",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1509000,
+        "priceOnRoadINR": 1748080
+      },
+      {
+        "id": "sierra-pure-l-diesel-mt",
+        "name": "Pure L Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1534000,
+        "priceOnRoadINR": 1830440
+      },
+      {
+        "id": "sierra-pure-l-o-dct",
+        "name": "Pure L (O)",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1569000,
+        "priceOnRoadINR": 1816888
+      },
+      {
+        "id": "sierra-pure-l-o-diesel-mt",
+        "name": "Pure L (O) Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1584000,
+        "priceOnRoadINR": 1889530
+      },
+      {
+        "id": "sierra-pure-diesel-at",
+        "name": "Pure Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1609000,
+        "priceOnRoadINR": 1919075
+      },
+      {
+        "id": "sierra-adventure-plus-mt",
+        "name": "Adventure+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1624000,
+        "priceOnRoadINR": 1879962
+      },
+      {
+        "id": "sierra-pure-plus-l-dct",
+        "name": "Pure+ L",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1639000,
+        "priceOnRoadINR": 1897164
+      },
+      {
+        "id": "sierra-pure-plus-l-diesel-mt",
+        "name": "Pure+ L Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1654000,
+        "priceOnRoadINR": 1972256
+      },
+      {
+        "id": "sierra-adventure-plus-l-mt",
+        "name": "Adventure+ L",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1709000,
+        "priceOnRoadINR": 1977440
+      },
+      {
+        "id": "sierra-pure-l-o-diesel-at",
+        "name": "Pure L (O) Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1709000,
+        "priceOnRoadINR": 2037255
+      },
+      {
+        "id": "sierra-adventure-plus-diesel-mt",
+        "name": "Adventure+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1744000,
+        "priceOnRoadINR": 2078618
+      },
+      {
+        "id": "sierra-adventure-plus-dct",
+        "name": "Adventure+",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1754000,
+        "priceOnRoadINR": 2029046
+      },
+      {
+        "id": "sierra-pure-plus-l-diesel-at",
+        "name": "Pure+ L Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1784000,
+        "priceOnRoadINR": 2125890
+      },
+      {
+        "id": "sierra-accomplished-mt",
+        "name": "Accomplished",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "sierra-petrol-mt",
+        "priceExShowroomINR": 1809000,
+        "priceOnRoadINR": 2092120
+      },
+      {
+        "id": "sierra-adventure-plus-turbo-at",
+        "name": "Adventure+ Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "sierra-tgdi-at",
+        "priceExShowroomINR": 1824000,
+        "priceOnRoadINR": 2109322
+      },
+      {
+        "id": "sierra-adventure-plus-l-diesel-mt",
+        "name": "Adventure+ L Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1829000,
+        "priceOnRoadINR": 2179071
+      },
+      {
+        "id": "sierra-adventure-plus-l-dct",
+        "name": "Adventure+ L",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "powertrainId": "sierra-petrol-dct",
+        "priceExShowroomINR": 1839000,
+        "priceOnRoadINR": 2126524
+      },
+      {
+        "id": "sierra-adventure-plus-diesel-at",
+        "name": "Adventure+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1874000,
+        "priceOnRoadINR": 2232252
+      },
+      {
+        "id": "sierra-adventure-plus-l-turbo-at",
+        "name": "Adventure+ L Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "sierra-tgdi-at",
+        "priceExShowroomINR": 1909000,
+        "priceOnRoadINR": 2206801
+      },
+      {
+        "id": "sierra-accomplished-diesel-mt",
+        "name": "Accomplished Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 1909000,
+        "priceOnRoadINR": 2273616
+      },
+      {
+        "id": "sierra-adventure-plus-l-diesel-at",
+        "name": "Adventure+ L Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1959000,
+        "priceOnRoadINR": 2332706
+      },
+      {
+        "id": "sierra-accomplished-diesel-at",
+        "name": "Accomplished Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 1999990,
+        "priceOnRoadINR": 2381146
+      },
+      {
+        "id": "sierra-accomplished-turbo-at",
+        "name": "Accomplished Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "sierra-tgdi-at",
+        "priceExShowroomINR": 2009000,
+        "priceOnRoadINR": 2321481
+      },
+      {
+        "id": "sierra-accomplished-plus-diesel-mt",
+        "name": "Accomplished+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "sierra-diesel-mt",
+        "priceExShowroomINR": 2039000,
+        "priceOnRoadINR": 2427250
+      },
+      {
+        "id": "sierra-accomplished-plus-turbo-at",
+        "name": "Accomplished+ Turbo",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "sierra-tgdi-at",
+        "priceExShowroomINR": 2109000,
+        "priceOnRoadINR": 2436161
+      },
+      {
+        "id": "sierra-accomplished-plus-diesel-at",
+        "name": "Accomplished+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "sierra-diesel-at",
+        "priceExShowroomINR": 2139000,
+        "priceOnRoadINR": 2545430
       }
     ],
     "images": {
@@ -6614,26 +7993,98 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p31, p34); prices cross-checked. Brochure gives PS only; claimed mileage not published."
+    },
+    "powertrains": [
+      {
+        "id": "sierra-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1498,
+        "configuration": "1.5L NA Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": 106,
+        "maxTorque": 145,
+        "bootSpaceLitres": 622,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "sierra-petrol-dct",
+        "fuel": "petrol",
+        "transmission": "dct",
+        "displacementCc": 1498,
+        "configuration": "1.5L NA Revotron",
+        "maxPowerKw": null,
+        "maxPowerPs": 106,
+        "maxTorque": 145,
+        "bootSpaceLitres": 622,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "sierra-tgdi-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1498,
+        "configuration": "1.5L TGDi Hyperion",
+        "maxPowerKw": null,
+        "maxPowerPs": 160,
+        "maxTorque": 255,
+        "bootSpaceLitres": 622,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "sierra-diesel-mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1497,
+        "configuration": "1.5L Kryojet",
+        "maxPowerKw": null,
+        "maxPowerPs": 118,
+        "maxTorque": 260,
+        "bootSpaceLitres": 622,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "sierra-diesel-at",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "displacementCc": 1497,
+        "configuration": "1.5L Kryojet",
+        "maxPowerKw": null,
+        "maxPowerPs": 118,
+        "maxTorque": 280,
+        "bootSpaceLitres": 622,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {

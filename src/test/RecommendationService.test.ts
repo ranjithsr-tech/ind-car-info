@@ -34,7 +34,7 @@ describe('budget recommendations', () => {
   });
 
   it('budget matches on the real dataset only include priced models', () => {
-    expect(recommendationService.getBestCarsByBudget(2500000).length).toBe(16);
+    expect(recommendationService.getBestCarsByBudget(2500000).length).toBe(21);
     expect(recommendationService.getBestCarsByBudget(340000)).toEqual([]);
   });
 });
@@ -67,7 +67,7 @@ describe('family and use-case recommendations', () => {
   it('electric list = curated EVs + every electric car, without duplicates', () => {
     const ids = recommendationService.getBestElectricCars().cars.map(r => r.car.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBe(23);
+    expect(ids.length).toBe(22);
   });
 
   it('city and highway lists come from the dataset collections', () => {
