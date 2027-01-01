@@ -27,6 +27,7 @@ Live visitors see `pages/ComingSoon` (name + "Launching soon" only; never add pr
 - Keep claimed vs real-world mileage, ex-showroom vs on-road price (on-road is stored per variant as `priceOnRoadINR`; no city is mentioned in the UI for now), model vs variant data separate.
 - Unverified sale status must be labelled; never present such cars as on sale.
 - No safety/family scores without documented methodology + data.
+- NCAP ratings: only from the official Bharat NCAP (bncap.in) and Global NCAP (globalncap.org) results, never from car websites or user sheets. Store agency, adult and child stars, test protocol/year, tested variant and the official result URL. Both sites render with JavaScript: read them with headless Chrome.
 - Upcoming cars stay separate from the catalogue and carry Confirmed / Media report / Estimate labels.
 - Images: only show a photo on the model it depicts. Otherwise the body-type `CarIllustration`. No images from other car portals. Self-hosted images go in `public/images/cars/` + `src/data/image-overrides.json` (currently empty).
 - The current dataset has 0 verified prices/specs; 5 models with variants; 0 with photos (all body-type illustrations; final images planned as AI-generated, must be labelled "AI-generated image"); 15 brands with no models.

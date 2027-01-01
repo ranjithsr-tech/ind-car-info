@@ -19,6 +19,7 @@ Progress: 22 models entered (all 16 Maruti Suzuki; Tata Nexon, Tiago, Punch, Alt
 - [ ] **Validation script** (`npm run validate:data`): types and units, ranges (power/torque/dimension sanity), CNG in km/kg, variant and engine ids resolve, no zeros.
 - [ ] **Variant-level equipment and airbags**: features and airbag count currently live at model level; brochures list them per variant. Add `variants[].features` / `variants[].airbags` before entering feature data.
 - [ ] Pilot with 10–15 popular models (e.g. Swift, Creta, Nexon, Punch, Seltos, Fortuner), then update the dataset-fact assertions in the tests.
+- [ ] **NCAP ratings** for entered models: read the official Bharat NCAP (bncap.in) and Global NCAP (globalncap.org) results pages with headless Chrome; store agency, adult/child stars, protocol and year, tested variant and result URL. Car-website or sheet ratings are not used.
 - [x] Per-variant prices: ex-showroom and on-road read from per-variant price breakups on other car websites (private helper in `work/`, not in the repo). Dual-tone duplicates of a trim are skipped. Revisit against official price lists later.
 
 ## Launch checklist
