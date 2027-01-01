@@ -147,7 +147,7 @@ const CarDetailsPage: React.FC = () => {
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-sm">
             <thead className="bg-surface-muted text-left text-xs uppercase tracking-wide text-text-muted">
-              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th>{showEngineColumn && <th className="px-4 py-2.5">Engine</th>}<th className="px-4 py-2.5 text-right">Ex-showroom</th>{showOnRoadColumn && <th className="px-4 py-2.5 text-right">On-road (indicative)</th>}</tr>
+              <tr><th className="px-4 py-2.5">Variant</th><th className="px-4 py-2.5">Fuel</th><th className="px-4 py-2.5">Transmission</th>{showEngineColumn && <th className="px-4 py-2.5">Engine</th>}<th className="px-4 py-2.5 text-right">Ex-showroom</th>{showOnRoadColumn && <th className="px-4 py-2.5 text-right">On-road price</th>}</tr>
             </thead>
             <tbody>
               {car.variants.map(v => (
@@ -164,7 +164,7 @@ const CarDetailsPage: React.FC = () => {
                   {showOnRoadColumn && (
                     <td className={`px-4 py-2.5 text-right ${v.onRoadPrice === null ? 'italic text-text-muted' : ''}`}>
                       {v.onRoadPrice !== null
-                        ? <>{formatPrice(v.onRoadPrice)}{v.onRoadCity && <span className="block text-xs text-text-muted">{v.onRoadCity}</span>}</>
+                        ? <>{formatPrice(v.onRoadPrice)}</>
                         : NOT_AVAILABLE}
                     </td>
                   )}
@@ -287,8 +287,8 @@ const CarDetailsPage: React.FC = () => {
               <p className="mt-0.5 text-xs text-text-muted">
                 {car.price.verifiedAt ? `Verified ${formatDate(car.price.verifiedAt)}. ` : ''}
                 {variant?.onRoadPrice != null
-                  ? `Indicative on-road price ${formatPrice(variant.onRoadPrice)}${variant.onRoadCity ? ` in ${variant.onRoadCity}` : ''}; varies by city.`
-                  : 'On-road price varies by city and is not included.'}
+                  ? `On-road price ${formatPrice(variant.onRoadPrice)}.`
+                  : 'On-road price not available.'}
               </p>
             </div>
 

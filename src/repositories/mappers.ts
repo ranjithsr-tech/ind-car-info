@@ -238,7 +238,6 @@ function mapVariant(raw: RawVariant, powertrainIds: Set<string>): Variant | null
     transmission: mapTransmission(raw.transmission),
     exShowroomPrice: posNum(raw.priceExShowroomINR),
     onRoadPrice: posNum(raw.priceOnRoadINR),
-    onRoadCity: posNum(raw.priceOnRoadINR) ? str(raw.onRoadCity) : null,
     priceVerifiedAt: str(raw.priceVerifiedAt),
     // A link to an unknown powertrain is dropped rather than guessed.
     powertrainId: powertrainId && powertrainIds.has(powertrainId) ? powertrainId : null,

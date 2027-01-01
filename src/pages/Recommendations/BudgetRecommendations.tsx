@@ -54,7 +54,7 @@ const BudgetRecommendationsPage: React.FC = () => {
     <div className="py-6">
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Recommendations', href: ROUTES.RECOMMENDATIONS }, { label: 'By budget' }]} />
       <h1 className="mt-3 text-2xl font-bold sm:text-3xl">Best cars by budget</h1>
-      <p className="mt-1 text-sm text-text-secondary">Based on verified ex-showroom starting prices. On-road prices are higher and vary by city.</p>
+      <p className="mt-1 text-sm text-text-secondary">Based on verified ex-showroom starting prices. On-road prices are higher.</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
         {BUDGET_CATEGORIES.map(c => {

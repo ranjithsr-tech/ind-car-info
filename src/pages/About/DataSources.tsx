@@ -11,7 +11,7 @@ import DataNotice from '@/components/common/DataNotice';
 
 const RULES = [
   'Missing values are shown as “Not Available” and never as zero or an estimate.',
-  'Ex-showroom prices are kept separate from on-road prices, which vary by city and are not shown.',
+  'Ex-showroom prices are kept separate from on-road prices.',
   'Claimed mileage (manufacturer / ARAI) is kept separate from real-world mileage.',
   'Variant-specific details are only shown for variants that exist in the data.',
   'Cars whose sale status is unverified are labelled and are never described as currently on sale.',
