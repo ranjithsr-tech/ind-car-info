@@ -6921,10 +6921,11 @@
     "brandId": "tata",
     "name": "Harrier",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "suv",
     "seatingCapacity": 5,
     "fuelTypes": [
+      "petrol",
       "diesel"
     ],
     "transmissionTypes": [
@@ -6933,8 +6934,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1299990,
+      "exShowroomMax": 2557990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -6946,10 +6947,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 4605,
+        "width": 1922,
+        "height": 1718,
+        "wheelbase": 2741,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -6963,16 +6964,244 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "VDA V210",
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-harrier-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "harrier-smart-mt",
+        "name": "Smart",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 1299990,
+        "priceOnRoadINR": 1508385
+      },
+      {
+        "id": "harrier-smart-diesel-mt",
+        "name": "Smart Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 1399990,
+        "priceOnRoadINR": 1690997
+      },
+      {
+        "id": "harrier-pure-x-mt",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 1651990,
+        "priceOnRoadINR": 1912060
+      },
+      {
+        "id": "harrier-adventure-x-mt",
+        "name": "Adventure X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 1736990,
+        "priceOnRoadINR": 2009538
+      },
+      {
+        "id": "harrier-pure-x-diesel-mt",
+        "name": "Pure X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 1757990,
+        "priceOnRoadINR": 2114712
+      },
+      {
+        "id": "harrier-pure-x-at",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 1801990,
+        "priceOnRoadINR": 2084080
+      },
+      {
+        "id": "harrier-adventure-x-plus-mt",
+        "name": "Adventure X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 1821990,
+        "priceOnRoadINR": 2107016
+      },
+      {
+        "id": "harrier-adventure-x-diesel-mt",
+        "name": "Adventure X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 1857990,
+        "priceOnRoadINR": 2233068
+      },
+      {
+        "id": "harrier-adventure-x-at",
+        "name": "Adventure X",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 1896990,
+        "priceOnRoadINR": 2193027
+      },
+      {
+        "id": "harrier-pure-x-diesel-at",
+        "name": "Pure X Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 1907990,
+        "priceOnRoadINR": 2292246
+      },
+      {
+        "id": "harrier-adventure-x-plus-at",
+        "name": "Adventure X+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 1931990,
+        "priceOnRoadINR": 2233165
+      },
+      {
+        "id": "harrier-adventure-x-plus-diesel-mt",
+        "name": "Adventure X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 1947990,
+        "priceOnRoadINR": 2339589
+      },
+      {
+        "id": "harrier-adventure-x-diesel-at",
+        "name": "Adventure X Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 2007990,
+        "priceOnRoadINR": 2410603
+      },
+      {
+        "id": "harrier-fearless-x-mt",
+        "name": "Fearless X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 2036990,
+        "priceOnRoadINR": 2353579
+      },
+      {
+        "id": "harrier-adventure-x-plus-diesel-at",
+        "name": "Adventure X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 2052990,
+        "priceOnRoadINR": 2463863
+      },
+      {
+        "id": "harrier-fearless-x-diesel-mt",
+        "name": "Fearless X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 2152990,
+        "priceOnRoadINR": 2582219
+      },
+      {
+        "id": "harrier-fearless-x-at",
+        "name": "Fearless X",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 2211990,
+        "priceOnRoadINR": 2554269
+      },
+      {
+        "id": "harrier-fearless-x-plus-mt",
+        "name": "Fearless X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 2246990,
+        "priceOnRoadINR": 2594407
+      },
+      {
+        "id": "harrier-fearless-ultra-mt",
+        "name": "Fearless Ultra",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "harrier-petrol-mt",
+        "priceExShowroomINR": 2306990,
+        "priceOnRoadINR": 2663216
+      },
+      {
+        "id": "harrier-fearless-x-diesel-at",
+        "name": "Fearless X Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 2307990,
+        "priceOnRoadINR": 2765671
+      },
+      {
+        "id": "harrier-fearless-x-plus-diesel-mt",
+        "name": "Fearless X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 2352990,
+        "priceOnRoadINR": 2818932
+      },
+      {
+        "id": "harrier-fearless-x-plus-at",
+        "name": "Fearless X+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 2391990,
+        "priceOnRoadINR": 2760694
+      },
+      {
+        "id": "harrier-fearless-ultra-diesel-mt",
+        "name": "Fearless Ultra Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "harrier-diesel-mt",
+        "priceExShowroomINR": 2412990,
+        "priceOnRoadINR": 2889945
+      },
+      {
+        "id": "harrier-fearless-ultra-at",
+        "name": "Fearless Ultra",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "harrier-petrol-at",
+        "priceExShowroomINR": 2451990,
+        "priceOnRoadINR": 2829502
+      },
+      {
+        "id": "harrier-fearless-x-plus-diesel-at",
+        "name": "Fearless X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 2497990,
+        "priceOnRoadINR": 2990548
+      },
+      {
+        "id": "harrier-fearless-ultra-diesel-at",
+        "name": "Fearless Ultra Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "harrier-diesel-at",
+        "priceExShowroomINR": 2557990,
+        "priceOnRoadINR": 3061562
       }
     ],
     "images": {
@@ -6992,37 +7221,92 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p20); mileage from supplied sheet; prices cross-checked."
+    },
+    "powertrains": [
+      {
+        "id": "harrier-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1498,
+        "configuration": "1.5L Hyperion turbo GDi",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 280,
+        "bootSpaceLitres": 445,
+        "fuelTankLitres": 50,
+        "claimedMileage": 14.5,
+        "realWorldMileage": null
+      },
+      {
+        "id": "harrier-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1498,
+        "configuration": "1.5L Hyperion turbo GDi",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 280,
+        "bootSpaceLitres": 445,
+        "fuelTankLitres": 50,
+        "claimedMileage": 13.8,
+        "realWorldMileage": null
+      },
+      {
+        "id": "harrier-diesel-mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1956,
+        "configuration": "2.0L Kryotec turbo diesel",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 350,
+        "bootSpaceLitres": 445,
+        "fuelTankLitres": 50,
+        "claimedMileage": 16.8,
+        "realWorldMileage": null
+      },
+      {
+        "id": "harrier-diesel-at",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "displacementCc": 1956,
+        "configuration": "2.0L Kryotec turbo diesel",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 350,
+        "bootSpaceLitres": 445,
+        "fuelTankLitres": 50,
+        "claimedMileage": 14.6,
+        "realWorldMileage": null
+      }
+    ]
   },
   {
     "id": "tata-safari",
     "brandId": "tata",
     "name": "Safari",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "suv",
     "seatingCapacity": 6,
     "fuelTypes": [
+      "petrol",
       "diesel"
     ],
     "transmissionTypes": [
@@ -7031,8 +7315,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 1339990,
+      "exShowroomMax": 2637990,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -7044,10 +7328,10 @@
         "maxTorque": null
       },
       "dimensionsMm": {
-        "length": null,
-        "width": null,
-        "height": null,
-        "wheelbase": null,
+        "length": 4668,
+        "width": 1922,
+        "height": 1795,
+        "wheelbase": 2741,
         "groundClearance": null
       },
       "bootSpaceLitres": null,
@@ -7061,16 +7345,280 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": "VDA V211 (third row up)",
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-safari-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "safari-smart-mt",
+        "name": "Smart",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 1339990,
+        "priceOnRoadINR": 1554258
+      },
+      {
+        "id": "safari-smart-diesel-mt",
+        "name": "Smart Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 1484990,
+        "priceOnRoadINR": 1791600
+      },
+      {
+        "id": "safari-pure-x-mt",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 1696990,
+        "priceOnRoadINR": 1963666
+      },
+      {
+        "id": "safari-pure-x-diesel-mt",
+        "name": "Pure X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 1802990,
+        "priceOnRoadINR": 2167972
+      },
+      {
+        "id": "safari-adventure-x-plus-mt",
+        "name": "Adventure X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 1826990,
+        "priceOnRoadINR": 2112750
+      },
+      {
+        "id": "safari-pure-x-at",
+        "name": "Pure X",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 1846990,
+        "priceOnRoadINR": 2135686
+      },
+      {
+        "id": "safari-adventure-x-plus-diesel-mt",
+        "name": "Adventure X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 1947990,
+        "priceOnRoadINR": 2339589
+      },
+      {
+        "id": "safari-pure-x-diesel-at",
+        "name": "Pure X Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 1952990,
+        "priceOnRoadINR": 2345507
+      },
+      {
+        "id": "safari-adventure-x-plus-at",
+        "name": "Adventure X+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 1991990,
+        "priceOnRoadINR": 2301973
+      },
+      {
+        "id": "safari-adventure-x-plus-diesel-at",
+        "name": "Adventure X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2112990,
+        "priceOnRoadINR": 2534877
+      },
+      {
+        "id": "safari-accomplished-x-mt",
+        "name": "Accomplished X",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 2141990,
+        "priceOnRoadINR": 2473993
+      },
+      {
+        "id": "safari-accomplished-x-diesel-mt",
+        "name": "Accomplished X Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 2242990,
+        "priceOnRoadINR": 2688740
+      },
+      {
+        "id": "safari-accomplished-x-at",
+        "name": "Accomplished X",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 2301990,
+        "priceOnRoadINR": 2657482
+      },
+      {
+        "id": "safari-accomplished-x-plus-mt",
+        "name": "Accomplished X+",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 2316990,
+        "priceOnRoadINR": 2674684
+      },
+      {
+        "id": "safari-accomplished-x-plus-6-seater-mt",
+        "name": "Accomplished X+ 6-seater",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 2326990,
+        "priceOnRoadINR": 2686152
+      },
+      {
+        "id": "safari-accomplished-ultra-mt",
+        "name": "Accomplished Ultra",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 2376990,
+        "priceOnRoadINR": 2743492
+      },
+      {
+        "id": "safari-accomplished-ultra-6-seater-mt",
+        "name": "Accomplished Ultra 6-seater",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "powertrainId": "safari-petrol-mt",
+        "priceExShowroomINR": 2386990,
+        "priceOnRoadINR": 2754960
+      },
+      {
+        "id": "safari-accomplished-x-diesel-at",
+        "name": "Accomplished X Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2407990,
+        "priceOnRoadINR": 2884028
+      },
+      {
+        "id": "safari-accomplished-x-plus-diesel-mt",
+        "name": "Accomplished X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 2422990,
+        "priceOnRoadINR": 2901781
+      },
+      {
+        "id": "safari-accomplished-x-plus-6-seater-diesel-mt",
+        "name": "Accomplished X+ 6-seater Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 2432990,
+        "priceOnRoadINR": 2913617
+      },
+      {
+        "id": "safari-accomplished-x-plus-6-seater-at",
+        "name": "Accomplished X+ 6-seater",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 2471990,
+        "priceOnRoadINR": 2852438
+      },
+      {
+        "id": "safari-accomplished-ultra-diesel-mt",
+        "name": "Accomplished Ultra Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 2482990,
+        "priceOnRoadINR": 2972795
+      },
+      {
+        "id": "safari-accomplished-ultra-6-seater-diesel-mt",
+        "name": "Accomplished Ultra 6-seater Diesel",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "powertrainId": "safari-diesel-mt",
+        "priceExShowroomINR": 2492990,
+        "priceOnRoadINR": 2984630
+      },
+      {
+        "id": "safari-accomplished-x-plus-at",
+        "name": "Accomplished X+",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 2496990,
+        "priceOnRoadINR": 2881108
+      },
+      {
+        "id": "safari-accomplished-ultra-at",
+        "name": "Accomplished Ultra",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 2521990,
+        "priceOnRoadINR": 2909778
+      },
+      {
+        "id": "safari-accomplished-ultra-6-seater-at",
+        "name": "Accomplished Ultra 6-seater",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "powertrainId": "safari-petrol-at",
+        "priceExShowroomINR": 2531990,
+        "priceOnRoadINR": 2921246
+      },
+      {
+        "id": "safari-accomplished-x-plus-6-seater-diesel-at",
+        "name": "Accomplished X+ 6-seater Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2577990,
+        "priceOnRoadINR": 3085233
+      },
+      {
+        "id": "safari-accomplished-x-plus-diesel-at",
+        "name": "Accomplished X+ Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2602990,
+        "priceOnRoadINR": 3114822
+      },
+      {
+        "id": "safari-accomplished-ultra-diesel-at",
+        "name": "Accomplished Ultra Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2627990,
+        "priceOnRoadINR": 3144411
+      },
+      {
+        "id": "safari-accomplished-ultra-6-seater-diesel-at",
+        "name": "Accomplished Ultra 6-seater Diesel",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "powertrainId": "safari-diesel-at",
+        "priceExShowroomINR": 2637990,
+        "priceOnRoadINR": 3156247
       }
     ],
     "images": {
@@ -7090,34 +7638,88 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
-    }
+      "lastChecked": "2027-01-01",
+      "note": "Specs: official brochure (p36); prices cross-checked. 6-seater on Accomplished X+ onwards. Claimed mileage not published."
+    },
+    "powertrains": [
+      {
+        "id": "safari-petrol-mt",
+        "fuel": "petrol",
+        "transmission": "manual",
+        "displacementCc": 1498,
+        "configuration": "1.5L Hyperion turbo GDi",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 280,
+        "bootSpaceLitres": 420,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "safari-petrol-at",
+        "fuel": "petrol",
+        "transmission": "automatic",
+        "displacementCc": 1498,
+        "configuration": "1.5L Hyperion turbo GDi",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 280,
+        "bootSpaceLitres": 420,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "safari-diesel-mt",
+        "fuel": "diesel",
+        "transmission": "manual",
+        "displacementCc": 1956,
+        "configuration": "2.0L Kryotec turbo diesel",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 350,
+        "bootSpaceLitres": 420,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      },
+      {
+        "id": "safari-diesel-at",
+        "fuel": "diesel",
+        "transmission": "automatic",
+        "displacementCc": 1956,
+        "configuration": "2.0L Kryotec turbo diesel",
+        "maxPowerKw": 125,
+        "maxPowerPs": 170,
+        "maxTorque": 350,
+        "bootSpaceLitres": 420,
+        "fuelTankLitres": 50,
+        "claimedMileage": null,
+        "realWorldMileage": null
+      }
+    ]
   },
   {
     "id": "tata-tiago-ev",
     "brandId": "tata",
     "name": "Tiago EV",
     "modelYear": null,
-    "marketStatus": "verify-current-sale-status",
+    "marketStatus": "on-sale",
     "bodyType": "electric-hatchback",
     "seatingCapacity": 5,
     "fuelTypes": [
@@ -7128,8 +7730,8 @@
     ],
     "price": {
       "currency": "INR",
-      "exShowroomMin": null,
-      "exShowroomMax": null,
+      "exShowroomMin": 699000,
+      "exShowroomMax": 1019000,
       "priceLastVerified": null,
       "cityDependent": true
     },
@@ -7158,16 +7760,46 @@
           "ac": null,
           "dc": null
         }
-      }
+      },
+      "bootSpaceMethod": null,
+      "verifiedAt": null
     },
     "variants": [
       {
-        "id": "tata-tiago-ev-variant-data-pending",
-        "name": null,
-        "fuel": null,
-        "transmission": null,
-        "priceExShowroomINR": null,
-        "dataStatus": "populate-from-current-official-brochure"
+        "id": "tiago-ev-smart-mr-ev",
+        "name": "Smart MR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "tiago-ev-19kwh",
+        "priceExShowroomINR": 699000,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "tiago-ev-pure-plus-mr-ev",
+        "name": "Pure+ MR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "tiago-ev-19kwh",
+        "priceExShowroomINR": 874000,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "tiago-ev-pure-plus-lr-ev",
+        "name": "Pure+ LR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "tiago-ev-24kwh",
+        "priceExShowroomINR": 974000,
+        "priceOnRoadINR": null
+      },
+      {
+        "id": "tiago-ev-creative-plus-lr-ev",
+        "name": "Creative+ LR",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "powertrainId": "tiago-ev-24kwh",
+        "priceExShowroomINR": 1019000,
+        "priceOnRoadINR": null
       }
     ],
     "images": {
@@ -7187,26 +7819,66 @@
       "bestFor": []
     },
     "dataQuality": {
-      "status": "catalog-seed-only",
+      "status": "extracted-pending-review",
       "verifiedFields": [
         "brand",
         "model",
         "bodyType",
-        "seatingCapacity",
-        "fuelTypes",
-        "transmissionTypes"
+        "seatingCapacity"
       ],
       "unverifiedFields": [
-        "price",
-        "variant names",
-        "engine output",
-        "mileage",
-        "dimensions",
-        "safety rating",
+        "prices (cross-checked, not official)",
+        "specifications",
         "features",
+        "safety rating",
         "images"
       ],
-      "lastChecked": "2026-12-25"
+      "lastChecked": "2027-01-01",
+      "note": "Specs: other car websites (sheet listed the previous model). Motor power only published in bhp. On-road prices not published."
+    },
+    "powertrains": [
+      {
+        "id": "tiago-ev-19kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 240,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "19.2 kWh (Medium Range)",
+        "batteryKwh": 19.2,
+        "claimedRangeKm": 226
+      },
+      {
+        "id": "tiago-ev-24kwh",
+        "fuel": "electric",
+        "transmission": "automatic",
+        "displacementCc": null,
+        "configuration": null,
+        "maxPowerKw": null,
+        "maxPowerPs": null,
+        "maxTorque": null,
+        "bootSpaceLitres": 240,
+        "fuelTankLitres": null,
+        "claimedMileage": null,
+        "realWorldMileage": null,
+        "name": "24 kWh (Long Range)",
+        "batteryKwh": 24,
+        "claimedRangeKm": 285,
+        "charging": {
+          "ac": "7.2 kW, 2.6 h (10-100%)",
+          "dc": "30 kW, 35 min (10-80%)"
+        }
+      }
+    ],
+    "safety": {
+      "airbags": 6,
+      "ncap": null
     }
   },
   {
