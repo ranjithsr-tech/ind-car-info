@@ -20,9 +20,9 @@ The public site stays on "Launching soon" until the owner confirms the launch (s
 - The repo becomes private. Cloudflare Pages connects to the private GitHub repo on the free plan.
 - Build settings: `npm run build`, output folder `dist`, base path `/` (no `VITE_BASE`).
 - Free plan limits that matter (checked on the Cloudflare docs): 20,000 files per site, 25 MiB per file, 500 builds per month. The planned site is well inside these.
-- Environment variable `VITE_COMING_SOON=true` must be set for **both production and preview** builds. Preview URLs (`*.pages.dev`) are public, so a preview without the flag would show the full app.
-- Add `public/_redirects` with `/* /index.html 200` so deep links such as `/cars/tata/nexon` return the app with status 200 (replaces the GitHub Pages `404.html` trick).
-- Add `public/_headers` for security headers (content security policy, frame options, referrer policy) and long caching for hashed `assets/*`.
+- Environment variables: `NODE_VERSION=22` and `VITE_COMING_SOON=true` for **both production and preview** builds. Preview URLs (`*.pages.dev`) are public. The gate is also fail-safe: every production build shows "Launching soon" unless `VITE_COMING_SOON` is exactly `false`, so a missing variable cannot expose the site.
+- Deep links: no `_redirects` file. When the build has no `404.html`, Cloudflare Pages serves `index.html` for unknown paths with status 200 (a `/* /index.html 200` rule is flagged by Cloudflare as a possible infinite loop). Done.
+- `public/_headers` (done): content security policy, frame options, referrer and permissions policy, long caching for hashed `assets/*`. Tested locally in headless Chrome with no violations. When Supabase or R2 are added, extend `connect-src` / `img-src`.
 - Domain: point carloverz.in and www to Cloudflare Pages, either by changing the DNS records at Hostinger or by moving the domain's nameservers to Cloudflare. Then switch off GitHub Pages and remove `.github/workflows/deploy-pages.yml`.
 - Owner does: create the Cloudflare account, connect the repo, set the environment variable, change DNS. The agent prepares files, settings and a checklist.
 

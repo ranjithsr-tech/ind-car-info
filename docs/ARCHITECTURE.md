@@ -80,7 +80,8 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 - Limit: this hides nothing from someone who looks for it. The GitHub repo is public and the app files are normal static files, so a determined competitor can read them. For real secrecy use a private repo and different hosting (see ROADMAP).
 - `utils/previewAccess.ts`: `?show=true` stores `carvista_preview=1` (keys keep the pre-rename prefix) in localStorage; `?show=false` removes it. Not security: code and data are public.
 - The coming-soon page adds `<meta name="robots" content="noindex, nofollow">`.
-- Launch: set `VITE_COMING_SOON` to `'false'` (or remove it) in the deploy workflow and push.
+- Fail-safe: `COMING_SOON = import.meta.env.PROD && VITE_COMING_SOON !== 'false'`. Every production build shows the gate unless the variable is exactly `false`; dev and tests never do. The HTML title plugin in `vite.config.ts` follows the same rule.
+- Launch (only when the owner confirms): set `VITE_COMING_SOON` to `'false'` in the hosting build settings and redeploy.
 
 ## Base path / deployment
 - Planned move to Cloudflare Pages (base `/`, `_redirects` SPA fallback, `_headers`, `VITE_COMING_SOON=true` on production and preview builds): see [PLATFORM_PLAN.md](PLATFORM_PLAN.md#1-hosting-cloudflare-pages).
