@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets hosting for the built site (see docs/PLATFORM_PLAN.md).
+// Build in CI: `npm run build` (writes dist/). Deploy: `npx wrangler deploy`.
+// Build-time variables (NODE_VERSION, VITE_COMING_SOON) are set in the dashboard:
+// Settings > Build > Build variables and secrets. They are not read from this file.
+{
+  "name": "ind-car-info",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist/",
+    // Unknown paths (deep links such as /cars/tata/nexon) get index.html with 200 OK.
+    "not_found_handling": "single-page-application"
+  }
+}

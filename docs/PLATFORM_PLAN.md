@@ -17,6 +17,8 @@ The public site stays on "Launching soon" until the owner confirms the launch (s
 
 ## 1. Hosting: Cloudflare Pages
 
+**Update:** the Cloudflare dashboard now offers **Workers (static assets)** first; it does the same job as Pages. The repo supports it with `wrangler.jsonc` (serves `dist/`, `not_found_handling: single-page-application` so deep links get `index.html` with 200). Dashboard settings: build command `npm run build`, deploy command `npx wrangler deploy`, build variables `NODE_VERSION=22` and `VITE_COMING_SOON=true` under Settings > Build > Build variables and secrets. `public/_headers` works for both, and adds `noindex` on `*.workers.dev` URLs. The notes below that mention Pages apply equally.
+
 - The repo becomes private. Cloudflare Pages connects to the private GitHub repo on the free plan.
 - Build settings: `npm run build`, output folder `dist`, base path `/` (no `VITE_BASE`).
 - Free plan limits that matter (checked on the Cloudflare docs): 20,000 files per site, 25 MiB per file, 500 builds per month. The planned site is well inside these.
