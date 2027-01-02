@@ -65,6 +65,7 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 - Routes are lazy-loaded in `App.tsx` (one chunk per page).
 
 ## Images
+- Planned (see [PLATFORM_PLAN.md](PLATFORM_PLAN.md#5-images)): one AI-generated main photo per model, labelled "AI-generated image", stored as WebP in `public/images/cars/`, later Cloudflare R2.
 
 - Car images come from `cars.json` (`images.*`, HTTPS only) and `src/data/image-overrides.json` → files in `public/images/cars/` (currently empty; the two stock photos were removed).
 - Missing/broken images render `CarIllustration` — a neutral SVG per body type, never another model's photo.
@@ -82,6 +83,7 @@ Both classes take repositories in the constructor (defaults to the singletons), 
 - Launch: set `VITE_COMING_SOON` to `'false'` (or remove it) in the deploy workflow and push.
 
 ## Base path / deployment
+- Planned move to Cloudflare Pages (base `/`, `_redirects` SPA fallback, `_headers`, `VITE_COMING_SOON=true` on production and preview builds): see [PLATFORM_PLAN.md](PLATFORM_PLAN.md#1-hosting-cloudflare-pages).
 
 - `vite.config.ts` reads `VITE_BASE` (default `/`). CI takes it from `actions/configure-pages` (`base_path`): `/` with the custom domain `carloverz.in`, `/ind-car-info/` if the custom domain is ever removed.
 - `main.tsx` passes the base to `BrowserRouter basename`.

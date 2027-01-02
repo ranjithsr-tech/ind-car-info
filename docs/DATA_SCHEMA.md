@@ -123,6 +123,10 @@ How the app uses it:
 - **Missing means `null`.** Never estimate, never use 0.
 - **Keep source PDFs out of the repository** (copyright and size); store only the extracted values and the link.
 
+## Database readiness
+
+The JSON is kept shaped like the planned PostgreSQL tables (stable ids as primary keys, units in field names, same validation rules). Draft table list: [PLATFORM_PLAN.md](PLATFORM_PLAN.md#planned-tables-draft).
+
 ## Temporary images
 
 `image-overrides.json` maps a car id to files in `public/images/` (paths like `images/cars/jeep-compass.jpg`, resolved against the deploy base path). Only plain `images/...` paths with jpg/png/webp/avif extensions are accepted. Images from `cars.json` always come first, so adding a licensed URL there takes precedence automatically. To retire a temporary photo, delete its entry and file.

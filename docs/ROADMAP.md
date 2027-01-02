@@ -26,7 +26,8 @@ Progress: 28 models entered (all 16 Maruti Suzuki; Tata Nexon, Tiago, Punch, Alt
 
 - [ ] Real data in place (prices, specs, images) — see *Blocked on data*.
 - [x] Final name: **CarLoverz** (matches carloverz.in).
-- [ ] Set `VITE_COMING_SOON: 'false'` in `.github/workflows/deploy-pages.yml` and push.
+- [ ] Set `VITE_COMING_SOON: 'false'` in `.github/workflows/deploy-pages.yml` and push (after the Cloudflare move: in the Cloudflare Pages project settings). Only when the owner confirms the launch.
+- [ ] Before accounts go public: Supabase Pro, privacy policy, consent and account deletion (DPDP Act 2023). See PLATFORM_PLAN.md.
 
 ## Security
 
@@ -75,6 +76,9 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 - [ ] Pre-render or server fallback so deep links return HTTP 200 (better SEO than the Pages `404.html` trick); `sitemap.xml`, `robots.txt`.
 - [ ] Coverage reporting (`@vitest/coverage-v8`) and a coverage gate in CI.
 
+## Platform plan
+Hosting on Cloudflare Pages with a private repo, Supabase PostgreSQL + Auth when visitor accounts are built, AI-generated images in the repo then R2: see [PLATFORM_PLAN.md](PLATFORM_PLAN.md) (planned, may change).
+
 ## Hosting on own web server
 
 1. `npm run build` (no `VITE_BASE` → base `/`). If hosting in a sub-folder, set `VITE_BASE=/folder/`.
@@ -105,7 +109,7 @@ When data lands, update the dataset-fact assertions in `src/test/CarRepository.t
 | Mapper validates and normalises; rejected records are listed | Bad data can't crash the UI and isn't silently lost |
 | Shared localStorage store via `useSyncExternalStore` | Separate `useState` copies caused compare badge/tray to desync |
 | Filters in URL query params | Shareable, back-button friendly, SEO-friendly listing URLs |
-| Repo is **public** | GitHub Pages is free only for public repos |
+| Repo is **public** (planned: private, on Cloudflare Pages) | GitHub Pages is free only for public repos; see PLATFORM_PLAN.md |
 | `VITE_BASE` + router basename | Same build works at a sub-path or at the root |
 | Custom domain `carloverz.in` on GitHub Pages (DNS at Hostinger) | Own domain without paying for hosting; base path read from `configure-pages` so switching needs no code change |
 | Temporary photos committed to `public/images/` via `image-overrides.json` | User wanted visuals now; override file keeps `cars.json` untouched and is easy to remove |

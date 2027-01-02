@@ -12,7 +12,7 @@ Indian car discovery & comparison web app. React 18 + TypeScript (strict) + Vite
 - Repo: https://github.com/ranjithsr-tech/ind-car-info (public, branch `main`)
 - Local path: `d:\Projects\indian-car-website`
 
-Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/ROADMAP.md` (to-do list, known issues, decision log).
+Read before non-trivial work: `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_SCHEMA.md`, `docs/ROADMAP.md` (to-do list, known issues, decision log), `docs/PLATFORM_PLAN.md` (planned hosting, database, accounts, images; keep new data work database-ready).
 
 ## Coming-soon mode (currently ON)
 

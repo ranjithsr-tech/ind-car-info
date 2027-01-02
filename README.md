@@ -62,7 +62,7 @@ The UI never invents values: missing data shows "Not Available" / "Price not ver
 
 Every push to `main` runs `.github/workflows/deploy-pages.yml`: `npm ci` → lint → tests → `configure-pages` (reports the base path: `/` for the custom domain) → build with that `VITE_BASE` → copy `index.html` to `404.html` → deploy to GitHub Pages. A failing lint or test blocks the deploy.
 
-To deploy to your own web server later: run `npm run build` (base defaults to `/`), upload `dist/`, and configure the server to serve `index.html` for unknown paths (Apache: `.htaccess` rewrite; Nginx: `try_files $uri /index.html;`). See [docs/ROADMAP.md](docs/ROADMAP.md#hosting-on-own-web-server).
+Planned: move hosting to Cloudflare Pages with a private repo (see [docs/PLATFORM_PLAN.md](docs/PLATFORM_PLAN.md)). To deploy to your own web server instead: run `npm run build` (base defaults to `/`), upload `dist/`, and configure the server to serve `index.html` for unknown paths (Apache: `.htaccess` rewrite; Nginx: `try_files $uri /index.html;`). See [docs/ROADMAP.md](docs/ROADMAP.md#hosting-on-own-web-server).
 
 ## Documentation
 
@@ -71,6 +71,7 @@ To deploy to your own web server later: run `npm run build` (base defaults to `/
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layers, data flow, key modules, conventions, how to extend |
 | [docs/DATA_SCHEMA.md](docs/DATA_SCHEMA.md) | JSON files, mapping rules, optional fields, units, temporary images |
 | [docs/DATA_PIPELINE.md](docs/DATA_PIPELINE.md) | Brochure-to-JSON pipeline: rules, scan tool, findings, approach log |
+| [docs/PLATFORM_PLAN.md](docs/PLATFORM_PLAN.md) | Planned hosting (Cloudflare Pages), database and accounts (Supabase), images (repo, later R2), costs |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | To-do list, known issues, tech debt, decision log |
 | [.kiro/specs/](.kiro/specs/) | Original requirements, design and task list |
 | [.kiro/steering/project-context.md](.kiro/steering/project-context.md) | Working rules for AI-assisted development (loaded automatically by Kiro) |
